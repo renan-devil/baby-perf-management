@@ -1,5 +1,5 @@
 import { PAL, tufts } from '../lib.mjs';
-import { beast, beauty, castle, compose, dot, father, place, roseBush, sparkles } from './characters.mjs';
+import { beast, beauty, castle, compose, father, place, roseBush, sparkles } from './characters.mjs';
 
 // Beauty and the Beast, 5: one month later, Beauty and her father arrive at the castle, which glows
 // with light in every window. Beauty, trembling a little, curtsies, holding out her skirt; her father
@@ -37,11 +37,11 @@ export default compose({
         tilt: -8,
         bow: 14,
         arms: [
-          [[-32, -122, 15], [-50, -104, 14], [-62, -86, 13], [-68, -80, 13]],
+          [[-32, -122, 15], [-52, -110, 14], [-66, -102, 13], [-74, -100, 13]],
           [[32, -122, 15], [36, -100, 14], [18, -94, 13], [8, -98, 13]],
         ],
       }),
-      'translate(228 278) scale(0.86)',
+      'translate(244 278) scale(0.86)',
     ),
     sparkles([
       [262, 50, 5],

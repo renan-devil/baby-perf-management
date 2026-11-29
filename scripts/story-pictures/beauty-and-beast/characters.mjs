@@ -188,7 +188,7 @@ export function beauty({ mood = 'happy', look = 0, up = 0, tilt = 0, arms = B_AR
   if (upper) body = 'M-8 -84C-14 -82 -16 -76 -16 -68C-16 -62 -17 -54 -18 -48L18 -48C17 -54 16 -62 16 -68C16 -76 14 -82 8 -84';
   else if (kneel) body = 'M-8 -50C-14 -48 -16 -42 -16 -34C-16 -28 -18 -22 -22 -16C-32 -12 -40 -6 -42 -1C-20 3 20 3 42 -1C40 -6 32 -12 22 -16C18 -22 16 -28 16 -34C16 -42 14 -48 8 -50';
   else body = 'M-8 -84C-14 -82 -16 -76 -16 -68C-16 -60 -18 -50 -20 -40C-22 -28 -26 -16 -30 -6C-10 -1 10 -1 30 -6C26 -16 22 -28 20 -40C18 -50 16 -60 16 -68C16 -76 14 -82 8 -84';
-  const fill = upper ? Z(body) : Z(body);
+  const fill = Z(body);
   const sashD = `M-16 ${-62 + dy}C-5 ${-59 + dy} 5 ${-59 + dy} 16 ${-62 + dy}L16.4 ${-56 + dy}C5 ${-53 + dy} -5 ${-53 + dy} -16.4 ${-56 + dy}Z`;
   const folds = kneel ? 'M-10 -14q-10 6 -20 12M0 -14l0 14M10 -14q10 6 20 12' : upper ? '' : 'M-8 -50q-6 20 -14 42M8 -50q6 20 14 42';
   if (!upper && !kneel) {
@@ -401,7 +401,22 @@ export function beastHead({ mood = 'gentle', look = 0, up = 0 } = {}) {
   };
 }
 /** The fine red coat (Beast's size): neckline at the bottom of the mane, hem at y = -44. */
-export function beastCoat() {
+export function beastCoat({ upper = false } = {}) {
+  if (upper) {
+    // only the part above y = -66 (behind a table)
+    const side = 'M38.6 -66L38 -96C38 -108 36 -116 30 -122C20 -116 10 -112 0 -112C-10 -112 -20 -116 -30 -122C-36 -116 -38 -108 -38 -96L-38.6 -66';
+    const cravat = 'M-11 -113C-6 -110 6 -110 11 -113L6 -96C3 -98 -3 -98 -6 -96Z';
+    const button = oval(0, -90, 2.4, 2.4) + oval(0, -76, 2.4, 2.4);
+    return {
+      lines: [side],
+      fine: ['M-14 -113L-1 -86M14 -113L1 -86', cravat, 'M0 -86L0 -66', button],
+      washes: [
+        { c: PAL.red, o: 0.8, d: Z(side) },
+        { c: PAL.ochre, o: 1, d: button },
+      ],
+      whites: [cravat],
+    };
+  }
   const coat = 'M-30 -122C-20 -116 -10 -112 0 -112C10 -112 20 -116 30 -122C36 -116 38 -108 38 -96C38 -80 40 -62 44 -44C14 -38 -14 -38 -44 -44C-40 -62 -38 -80 -38 -96C-38 -108 -36 -116 -30 -122Z';
   const trim = 'M-43.2 -50C-14 -44 14 -44 43.2 -50L44 -44C14 -38 -14 -38 -44 -44Z';
   const lapels = 'M-14 -113L0 -84L14 -113';
@@ -429,7 +444,7 @@ export function beast({ mood = 'gentle', look = 0, up = 0, tilt = 0, arms = BT_A
   }
   // bow: the body above the waist leans forward to our left by that many degrees (the legs stay)
   const top = merge(
-    beastCoat(),
+    beastCoat({ upper }),
     ...arms.map((a) => arm(a, SLEEVE, { hand: 7.5, skin: FUR[0], cuff: CUFF, paw: true })),
     place(beastHead({ mood, look, up }), `translate(${BT_HEAD[0]} ${BT_HEAD[1]}) rotate(${tilt})`),
   );
@@ -440,7 +455,8 @@ export function beast({ mood = 'gentle', look = 0, up = 0, tilt = 0, arms = BT_A
 // =============================================================================================
 // THE PRINCE (feet at 0,0), about 140 tall: a young man with tousled ochre-and-terracotta hair (the
 // colour of the Beast's fur), the same kind eyes, and the Beast's very coat: red with ochre trim and
-// buttons and a white cravat; slate breeches and slate boots. Head at P_HEAD; arms from (±20,-100).
+// buttons and a white cravat; slate breeches and slate boots, and a little gold crown. Head at
+// P_HEAD; arms from the shoulders (±20,-100).
 // =============================================================================================
 export const P_HEAD = [0, -124];
 export const P_ARMS = {
@@ -454,12 +470,16 @@ export function princeHead({ mood = 'happy', look = 0 } = {}) {
   const faceFill = `${face}C10 -8 6 -10 0 -8C-5 -10 -10 -8 -13 -2Z`;
   const hair = 'M-15 4C-20 -4 -17 -12 -12 -16C-10 -22 -2 -24 2 -21C8 -24 16 -20 16 -13C20 -8 18 0 15 4C14 -3 11 -7 7 -7C4 -11 -3 -11 -6 -7C-10 -8 -13 -4 -15 4Z';
   const m = faceMarks({ mood, ex: 5, ey: 0, my: 7.5, r: 1.8, w: 4, look });
+  // a little gold crown with three points, set on his hair
+  const crown = 'M-9 -18L-11 -30L-5 -24L0 -33L5 -24L11 -30L9 -18C3 -20 -3 -20 -9 -18Z';
   return {
-    lines: [face, hair],
+    lines: [face, hair, crown],
     fine: ['M-9 -15q-2 3 -1 6M8 -16q3 3 2 6M0 -20q1 4 -1 7', 'M0.5 2.4c1.5 1.1 1.5 2.3 -0.5 2.6', ...m.fine],
     washes: [
       { c: PAL.rose, o: 0.33, d: faceFill },
       ...FUR.map((w) => ({ ...w, d: hair })),
+      { c: PAL.ochre, o: 1, d: crown },
+      { c: PAL.red, o: 0.9, d: dot(0, -22.5, 1.8) },
       { c: PAL.rose, o: 0.6, d: dot(-8.5, 5.5, 2.4) + dot(8.5, 5.5, 2.4) },
       ...m.washes,
     ],

@@ -1,5 +1,5 @@
 import { PAL, hatch } from '../lib.mjs';
-import { candle, compose, dot, father, oval, place, star5 } from './characters.mjs';
+import { candle, compose, father, oval, place, star5 } from './characters.mjs';
 
 // Beauty and the Beast, 3: the empty castle. Lost in the snow, the father has found the castle open;
 // he stands by a big crackling fireplace and holds out a hand to warm it, smiling, his eyes shut.
