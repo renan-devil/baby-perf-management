@@ -13,8 +13,8 @@ const bank = 'M0 236C50 234 110 234 156 238C166 250 168 270 164 300';
 const surface = 'M160 240C220 236 320 238 400 236';
 const waves = 'M196 262c8 -5 16 -5 24 0M300 258c8 -5 16 -5 24 0M352 280c8 -5 16 -5 24 0M220 286c8 -5 16 -5 24 0';
 const bush = 'M8 236C-4 222 4 200 22 200C24 182 46 176 58 186C68 172 94 176 98 192C114 192 124 210 116 222C124 230 120 236 112 236Z';
-const splash = 'M206 236C200 224 196 214 198 204M222 232C222 216 226 204 232 196M284 234C290 222 296 214 304 208M272 232C274 216 272 204 266 194';
-const drops = [[194, 192, 3], [214, 180, 3.4], [240, 176, 2.6], [286, 186, 3], [306, 198, 2.6], [258, 168, 2.4], [318, 222, 2.4]];
+const splash = 'M194 240C186 226 182 210 190 198C194 214 202 228 212 238ZM270 238C276 222 286 210 298 206C292 220 286 232 280 240ZM214 236C212 222 214 210 220 202C222 214 224 226 226 236Z';
+const drops = [[180, 190, 3.6], [198, 178, 3.4], [214, 190, 2.8], [300, 192, 3.4], [310, 210, 2.8], [174, 214, 2.8], [290, 176, 2.6]];
 const dropD = drops.map(([x, y, r]) => dot(x, y, r)).join('');
 
 export default compose({
@@ -23,7 +23,7 @@ export default compose({
   washes: [
     { c: PAL.green, o: 0.45, d: `${bank}L0 300Z` },
     { c: PAL.sky, o: 0.6, d: `${surface}L400 300L164 300C168 270 166 250 160 240Z` },
-    { c: PAL.sky, o: 0.6, d: dropD },
+    { c: PAL.sky, o: 0.7, d: dropD + splash },
   ],
   after: [{ c: PAL.green, o: 0.75, d: bush }, { c: PAL.sky, o: 0.45, d: 'M192 236C200 228 220 224 240 226C262 222 290 226 304 236Z' }],
   lines: [bank, surface, bush],
@@ -40,7 +40,7 @@ export default compose({
   parts: [
     place(mother({ body: false, look: 1.6 }), 'translate(50 290) scale(0.88)'),
     place(kid({ body: false, look: 1.6 }), 'translate(98 240) scale(1.05)'),
-    place(wolf({ arms: TUMBLE, eyes: 'wide', mouth: 'oops' }), 'translate(207 128) rotate(160)'),
+    place(wolf({ arms: TUMBLE, eyes: 'wide', mouth: 'oops' }), 'translate(203 116) rotate(160) scale(1.15)'),
     place(sack({ kind: 'stones' }), 'translate(366 266) rotate(-53) scale(0.9)'),
   ],
 });

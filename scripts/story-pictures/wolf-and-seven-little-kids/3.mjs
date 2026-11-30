@@ -1,5 +1,5 @@
 import { PAL, hatch } from '../lib.mjs';
-import { W_ARMS, at, compose, dot, limb, oval, place, wolf } from './characters.mjs';
+import { at, compose, dot, limb, oval, place, wolf } from './characters.mjs';
 
 // The Wolf and the Seven Little Kids, 3: at the bakery. The wolf holds out his big black paw, and
 // the round little baker, trembling, shakes white flour all over it from his scoop.
