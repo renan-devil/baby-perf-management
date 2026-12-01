@@ -549,23 +549,30 @@ export function cloud(cx, cy, rx, ry, n = 7) {
   return d;
 }
 
-/** A leafy oak (trunk base at 0,0), about 220 tall; trunk from (0,0) up to the crown at (0,-150). */
-export function oak({ roots = true } = {}) {
-  const trunk = 'M-14 0C-12 -40 -14 -90 -10 -130L10 -130C14 -90 12 -40 14 0';
-  const branches = 'M-6 -120C-20 -140 -40 -150 -58 -150M4 -124C18 -146 36 -156 56 -156M0 -130C0 -150 -4 -170 -2 -190';
-  const crown = cloud(0, -160, 82, 62, 9);
-  const acorns = dot(-40, -150, 3) + dot(30, -170, 3) + dot(50, -140, 3) + dot(-20, -190, 3);
+/** A leafy oak (trunk base at 0,0); the trunk is h long, the crown above it is about 165 wide and 125 tall. */
+export function oak({ h = 130, roots = true, nuts = true } = {}) {
+  const trunk = `M-14 0C-12 ${-h * 0.3} -14 ${-h * 0.7} -10 ${-h}L10 ${-h}C14 ${-h * 0.7} 12 ${-h * 0.3} 14 0`;
+  const y = -h - 30;
+  const branches = `M-6 ${y + 40}C-20 ${y + 20} -40 ${y + 10} -58 ${y + 10}M4 ${y + 36}C18 ${y + 14} 36 ${y + 4} 56 ${y + 4}M0 ${y + 30}C0 ${y + 10} -4 ${y - 10} -2 ${y - 30}`;
+  const crown = cloud(0, y, 82, 62, 9);
+  const acorns = dot(-40, y + 10, 3) + dot(30, y - 10, 3) + dot(50, y + 20, 3) + dot(-20, y - 30, 3);
   return {
-    lines: [trunk, crown, ...(roots ? ['M-14 0C-18 4 -26 4 -30 6M14 0C18 4 26 4 30 6'] : [])],
-    fine: [branches, 'M-4 -40q3 6 0 12M4 -80q-3 6 0 12', 'M-40 -190q6 -4 12 0M20 -200q6 -4 12 0M-60 -160q6 -4 12 0M48 -170q6 -4 12 0M-10 -120q6 -4 12 0'],
+    lines: [trunk, crown, ...(roots ? ['M-14 0C-18 4 -26 4 -30 6M14 0C18 4 26 4 30 6'] : [`M-14 0C-14 -6 14 -6 14 0C14 6 -14 6 -14 0Z`])],
+    fine: [branches, `M-4 ${-h * 0.3}q3 6 0 12M4 ${-h * 0.6}q-3 6 0 12`, `M-40 ${y - 30}q6 -4 12 0M20 ${y - 40}q6 -4 12 0M-60 ${y}q6 -4 12 0M48 ${y - 10}q6 -4 12 0M-10 ${y + 40}q6 -4 12 0`, ...(roots ? [] : ['M-7 0C-7 -3 7 -3 7 0C7 3 -7 3 -7 0'])],
     washes: [
       { c: PAL.green, o: 0.85, d: crown },
       { c: PAL.ochre, o: 0.2, d: crown },
       { c: PAL.terracotta, o: 0.55, d: `${trunk}Z` },
       { c: PAL.grey, o: 0.5, d: `${trunk}Z` },
-      { c: PAL.ochre, o: 0.9, d: acorns },
+      ...(nuts ? [{ c: PAL.ochre, o: 0.9, d: acorns }] : []),
+      ...(roots ? [] : [{ c: PAL.ochre, o: 0.7, d: 'M-14 0C-14 -6 14 -6 14 0C14 6 -14 6 -14 0Z' }]),
     ],
   };
+}
+
+/** A musical note (head at x, y) as path data, for fine; fill its head with oval. */
+export function note(x, y, s = 1) {
+  return `M${f(x + 3 * s)} ${f(y)}L${f(x + 3 * s)} ${f(y - 16 * s)}q${f(5 * s)} ${f(3 * s)} ${f(7 * s)} ${f(8 * s)}`;
 }
 
 /** A wooden bucket (bottom centre at 0,0), about 40 tall; tip it with rotate. */
@@ -636,11 +643,11 @@ export function bed() {
 }
 
 /** A needle with a red thread trailing from its eye (the needle's tip at 0,0, pointing down). */
-export function needle(len = 26) {
-  const n = `M0 0L-1.4 ${-len}L1.4 ${-len}Z`;
+export function needle(len = 26, w = 1.4) {
+  const n = `M0 0L${-w} ${-len + w}C${-w} ${-len - w * 0.6} ${w} ${-len - w * 0.6} ${w} ${-len + w}Z`;
   return {
     lines: [n],
-    fine: [oval(0, -len + 3, 0.6, 1.6)],
+    fine: [oval(0, -len + w * 1.6, w * 0.4, w * 1.1)],
     washes: [{ c: PAL.grey, o: 0.8, d: n }],
   };
 }

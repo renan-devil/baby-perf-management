@@ -46,6 +46,6 @@ export default compose({
       }),
       T,
     ),
-    place(bird(), 'translate(244 44) rotate(-24) scale(1.5)'),
+    place(bird(), 'translate(244 52) rotate(-24) scale(1.5)'),
   ],
 });
