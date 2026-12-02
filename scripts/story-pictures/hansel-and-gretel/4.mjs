@@ -17,7 +17,7 @@ const crown =
 const bark = 'M72 220c3 6 3 12 0 18M90 180c-3 6 -3 12 0 16M80 250c2 4 2 8 0 12';
 const hole = 'M74 160C70 150 86 146 88 160C88 170 74 170 74 160Z';
 // the moss bed and the blanket of leaves
-const moss = 'M126 284C130 268 170 262 230 262C300 262 360 266 384 282';
+const moss = 'M150 292C160 282 190 278 240 278C300 278 360 280 384 290';
 // the blanket of leaves: a scalloped edge of leaves, from the children's shoulders to their feet
 const bumps = [[214, 196], [240, 186], [268, 186], [296, 190], [322, 198], [346, 208], [366, 222], [380, 240], [376, 260], [362, 274]];
 const blanket = `M206 262C200 240 200 214 214 196${bumps

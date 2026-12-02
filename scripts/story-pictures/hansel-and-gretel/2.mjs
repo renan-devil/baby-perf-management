@@ -1,5 +1,5 @@
 import { PAL, hatch, tufts } from '../lib.mjs';
-import { G_LEGS, H_LEGS, compose, dot, gretel, hansel, place, trunk } from './characters.mjs';
+import { G_LEGS, H_LEGS, compose, cutOut, dot, gretel, hansel, kidOutline, place, trunk } from './characters.mjs';
 
 // Hansel and Gretel, 2: night in the forest. In the moonlight the white pebbles Hansel dropped
 // shine on the path, and the two children follow them home, hand in hand, towards the far little
@@ -29,6 +29,10 @@ const sparkle = pebbles
   .slice(0, 6)
   .map(([x, y, r]) => `M${x} ${y - r - 3}l0 -${r * 0.9}M${x + r + 2} ${y - r * 0.8}l${r * 0.8} -${r * 0.5}M${x - r - 2} ${y - r * 0.8}l-${r * 0.8} -${r * 0.5}`)
   .join('');
+const H = 'translate(150 272) scale(1.1)';
+const G = 'translate(197 268) scale(1.1)';
+// the night washes on the ground leave the children out, so their faces stay bright
+const kids = cutOut(kidOutline(H, { trousers: true }), [0, 140, 400, 300]) + cutOut(kidOutline(G), [0, 140, 400, 300]);
 const star = (x, y, s) => `M${x - s} ${y}L${x + s} ${y}M${x} ${y - s}L${x} ${y + s}`;
 const moon = dot(96, 56, 22);
 
@@ -39,8 +43,8 @@ export default compose({
     { c: PAL.slate, o: 0.6, d: skyFill },
     { c: PAL.sky, o: 0.4, d: skyFill },
     { c: PAL.ochre, o: 0.25, d: dot(96, 56, 34) },
-    { c: PAL.green, o: 0.55, d: `${hill}L400 300L0 300Z` },
-    { c: PAL.slate, o: 0.35, d: `${hill}L400 300L0 300Z` },
+    { c: PAL.green, o: 0.55, d: `${hill}L400 300L0 300Z${kids}`, rule: 'evenodd' },
+    { c: PAL.slate, o: 0.35, d: `${hill}L400 300L0 300Z${kids}`, rule: 'evenodd' },
     { c: PAL.ochre, o: 0.35, d: pathFill },
     { c: PAL.grey, o: 0.3, d: pathFill },
     { c: PAL.terracotta, o: 0.55, d: `${house}Z${roof}` },
@@ -66,8 +70,8 @@ export default compose({
   parts: [
     trunk(20, -10, 140, 24, 1),
     trunk(384, -10, 132, 20, 4),
-    place(hansel({ mood: 'happy', legs: H_LEGS.walk, arms: [[[-13, -60, 7], [-17, -50, 6.5], [-18, -40, 6]], [[13, -60, 7], [18, -51, 6.5], [21, -43, 6]]] }), 'translate(150 272) scale(1.1)'),
-    place(gretel({ mood: 'peepL', legs: G_LEGS.walk, arms: [[[-13, -60, 7], [-17, -51, 6.5], [-20, -43, 6]], [[13, -60, 7], [17, -50, 6.5], [18, -40, 6]]] }), 'translate(197 268) scale(1.1)'),
+    place(hansel({ mood: 'happy', legs: H_LEGS.walk, arms: [[[-13, -60, 7], [-17, -50, 6.5], [-18, -40, 6]], [[13, -60, 7], [18, -51, 6.5], [21, -43, 6]]] }), H),
+    place(gretel({ mood: 'peepL', legs: G_LEGS.walk, arms: [[[-13, -60, 7], [-17, -51, 6.5], [-20, -43, 6]], [[13, -60, 7], [17, -50, 6.5], [18, -40, 6]]] }), G),
   ],
   after: [{ c: PAL.slate, o: 0.1, d: 'M0 0L400 0L400 300L0 300Z' }],
 });

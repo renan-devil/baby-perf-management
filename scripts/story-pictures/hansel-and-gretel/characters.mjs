@@ -233,7 +233,7 @@ export function gretel({ mood = 'happy', tilt = 0, arms = KID_ARMS.down, legs = 
 // the shoulders (±17,-84). mood: 'sweet' (eyes shut in a sugary smile), 'squint' (peering hard),
 // 'happy'.
 // =============================================================================================
-export const WI_HEAD = [3, -104];
+export const WI_HEAD = [3, -110];
 export const WI_ARMS = {
   stick: [
     [[-17, -84, 9], [-22, -70, 8.5], [-20, -58, 8]],
@@ -274,7 +274,7 @@ export function witchHead({ mood = 'sweet' } = {}) {
     fine.push('M-9 13.5C-6 18 1 18 4 14.5', tooth);
   } else {
     // sweet: eyes shut in happy crescents, a wide sugary smile with one tooth, rosy cheeks
-    fine.push('M-8 -1.5q3 -3.4 6 0M5.5 -2.5q3 -3.4 6 0', 'M-9.5 13C-6 18.5 1 18.5 5 14.5', tooth);
+    fine.push('M-8 -1.5q3 -3.4 6 0M5.5 -2.5q3 -3.4 6 0', 'M-10.5 12.5C-7 19.5 1.5 19.5 6 14', tooth);
     washes.push({ c: PAL.rose, o: 0.5, d: dot(-7, 9, 3.4) });
   }
   return {
@@ -340,8 +340,8 @@ export const FA_LEGS = [
 ];
 export function fatherHead({ mood = 'happy' } = {}) {
   const face = 'M-12.5 -4C-13 8 -7 15 0 15C7 15 13 8 12.5 -4C10 -11 -10 -11 -12.5 -4Z';
-  const hair = 'M-13.5 0C-15 -12 -8 -18 0 -18C8 -18 15 -12 13.5 0C12 -6 8 -9 2 -8C-4 -10 -10 -7 -13.5 0Z';
-  const beard = 'M-13 2C-15 12 -8 21 0 22C8 21 15 12 13 2C11 9 6 12 0 12C-6 12 -11 9 -13 2Z';
+  const hair = 'M-13.2 -3C-15 -12 -8 -18 0 -18C8 -18 15 -12 13.2 -3C12 -7 8 -9 2 -8C-4 -10 -10 -8 -13.2 -3Z';
+  const beard = 'M-12.6 6C-14 14 -8 21 0 22C8 21 14 14 12.6 6C10 10 6 12 0 12C-6 12 -10 10 -12.6 6Z';
   const m = faceMarks({ mood, ex: 4.6, ey: 0, my: 6.5, w: 3.4 });
   return {
     lines: [face, hair, beard],
@@ -516,4 +516,69 @@ export function trunk(x, top, ground, w, seed = 1) {
   const branch = `M${f(x + (s * w) / 2.4)} ${by}C${f(x + s * w)} ${f(by - 10)} ${f(x + s * (w * 0.6 + 8))} ${f(by - 16)} ${f(x + s * (w * 0.6 + 14))} ${f(by - 22)}`;
   const fill = `M${x - w / 2} ${ground}C${x - w / 2 + 2} ${f(ground - (ground - top) * 0.5)} ${x - w * 0.4} ${top + 20} ${x - w * 0.35} ${top}L${x + w * 0.35} ${top}C${x + w * 0.4} ${top + 20} ${x + w / 2 - 2} ${f(ground - (ground - top) * 0.5)} ${x + w / 2} ${ground}Z`;
   return { lines: [l, r], fine: [roots, bark, branch], washes: [{ c: PAL.terracotta, o: 0.45, d: fill }, { c: PAL.grey, o: 0.4, d: fill }] };
+}
+
+/** A gingerbread child for the fence (feet at 0,0), about 40 tall, with white icing and two buttons. */
+export function gingerbread() {
+  const d =
+    'M-4 -28C-9 -30 -9 -40 0 -40C9 -40 9 -30 4 -28L4 -26C10 -26 16 -26 18 -22C18 -18 12 -18 6 -19L7 -10L12 0L4 0L0 -7L-4 0L-12 0L-7 -10L-6 -19C-12 -18 -18 -18 -18 -22C-16 -26 -10 -26 -4 -26Z';
+  const icing = 'M-15 -20q1.5 -2 3 0M12 -20q1.5 -2 3 0M-10 -3q1.5 -2 3 0M7 -3q1.5 -2 3 0M-3 -30q3 2 6 0';
+  return {
+    lines: [d],
+    fine: [icing],
+    washes: [
+      { c: PAL.terracotta, o: 0.75, d },
+      { c: PAL.ochre, o: 0.5, d },
+    ],
+    fills: [dot(-2.6, -34, 1), dot(2.6, -34, 1)],
+    glints: [dot(0, -20, 1.3), dot(0, -14, 1.3)],
+  };
+}
+
+
+/**
+ * Leaving a character out of a wash behind it: outline is a list of [x, y] points (already placed),
+ * rect is [x0, y0, x1, y1], the box of the wash. Returns the outline cut to the box as path data, to
+ * add to a box-shaped wash with rule 'evenodd' (holes must not overlap each other).
+ */
+export function cutOut(outline, [x0, y0, x1, y1]) {
+  const inside = [(p) => p[0] >= x0, (p) => p[0] <= x1, (p) => p[1] >= y0, (p) => p[1] <= y1];
+  const cut = [
+    (a, b) => [x0, a[1] + ((b[1] - a[1]) * (x0 - a[0])) / (b[0] - a[0])],
+    (a, b) => [x1, a[1] + ((b[1] - a[1]) * (x1 - a[0])) / (b[0] - a[0])],
+    (a, b) => [a[0] + ((b[0] - a[0]) * (y0 - a[1])) / (b[1] - a[1]), y0],
+    (a, b) => [a[0] + ((b[0] - a[0]) * (y1 - a[1])) / (b[1] - a[1]), y1],
+  ];
+  let out = outline;
+  inside.forEach((isIn, k) => {
+    const src = out;
+    out = [];
+    src.forEach((b, i) => {
+      const a = src[(i + src.length - 1) % src.length];
+      if (isIn(b)) {
+        if (!isIn(a)) out.push(cut[k](a, b));
+        out.push(b);
+      } else if (isIn(a)) out.push(cut[k](a, b));
+    });
+  });
+  return out.length ? `M${out.map(([x, y]) => `${f(x)} ${f(y)}`).join('L')}Z` : '';
+}
+
+/** The children's outlines (their own coordinates): head, body and legs, arms down. */
+export const KID_OUTLINE = [[-17, -78], [-14, -94], [0, -100], [14, -94], [17, -78], [16, -66], [21, -40], [23, -17], [10, -14], [10, 0], [-10, 0], [-10, -14], [-23, -17], [-21, -40], [-16, -66]];
+/** Points to splice into an outline for an arm raised on the right (screen right) or left. */
+export const ARM_UP_R = [[15, -70], [24, -92], [33, -90], [22, -62]];
+export const ARM_UP_L = [[-22, -62], [-33, -90], [-24, -92], [-15, -70]];
+/** An outline (arms raised if asked; trousers: Hansel's narrower legs), placed with the transform t. */
+export function kidOutline(t, { left = false, right = false, upper = false, trousers = false } = {}) {
+  let pts = KID_OUTLINE.slice(0, 5);
+  pts.push([16, -66]);
+  if (right) pts.splice(5, 0, ...ARM_UP_R);
+  if (upper) pts.push([16, -34], [-16, -34]);
+  else if (trousers) pts.push([22, -44], [21, -10], [20, 0], [-20, 0], [-21, -10], [-22, -44]);
+  else pts.push(...KID_OUTLINE.slice(6));
+  if (left) pts.push(...ARM_UP_L);
+  pts.push([-16, -66]);
+  pts = pts.filter((p, i) => i === 0 || p !== pts[i - 1]);
+  return pts.map(([x, y]) => at(x, y, t));
 }
