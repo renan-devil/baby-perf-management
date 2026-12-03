@@ -1,5 +1,5 @@
 import { PAL, hatch, tufts } from '../lib.mjs';
-import { SW_LEGS, compose, cottage, oval, place, snowWhite, trunk } from './characters.mjs';
+import { SW_LEGS, compose, cottage, place, snowWhite, trunk } from './characters.mjs';
 
 // Snow White, 1 (cover): at dusk, Snow White comes out between the tall trees of the forest and finds
 // a tiny cottage with warm lit windows.

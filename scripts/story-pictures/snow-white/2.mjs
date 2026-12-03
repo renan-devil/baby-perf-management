@@ -12,7 +12,6 @@ const knobs = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => {
   const a = (i / 8) * Math.PI * 2;
   return dot(MX + Math.cos(a) * 55, MY + Math.sin(a) * 75, 3.2);
 }).join('');
-const cord = `M${MX} ${MY - 82}L${MX - 22} 20L${MX + 22} 20Z`;
 const curtain = 'M0 0L60 0C56 40 66 90 54 140C46 180 60 220 50 262L0 262Z';
 
 export default compose({

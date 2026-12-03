@@ -1,11 +1,11 @@
 import { PAL, hatch, tufts } from '../lib.mjs';
-import { SW_HEAD, compose, oldWoman, OW_HAND, place, ribbons, snowWhite, windowWall } from './characters.mjs';
+import { compose, oldWoman, OW_HAND, place, ribbons, snowWhite, windowWall } from './characters.mjs';
 
 // Snow White, 6: the Queen, dressed up as an old pedlar woman, holds out pretty ribbons at the
 // cottage window, and Snow White looks out.
 const W = windowWall(300, 150);
-const OW = 'translate(118 282) scale(1.5)';
-const hand = [118 + OW_HAND[0] * 1.5, 282 + OW_HAND[1] * 1.5];
+const OW = 'translate(136 282) scale(1.5)';
+const hand = [136 + OW_HAND[0] * 1.5, 282 + OW_HAND[1] * 1.5];
 const ground = 'M0 282C60 279 140 283 216 281';
 
 export default compose({
@@ -21,7 +21,7 @@ export default compose({
         mood: 'peepL',
         upper: true,
         arms: [
-          [[-13, -60, 7], [-20, -54, 6.5], [-26, -50, 6]],
+          [[-13, -60, 7], [-24, -60, 6.5], [-34, -64, 6]],
           [[13, -60, 7], [16, -52, 6.5], [17, -44, 6]],
         ],
       }),

@@ -168,7 +168,7 @@ export function snowWhite({ mood = 'happy', tilt = 0, arms = SW_ARMS.down, legs 
   } else if (lace === 'cut') {
     const left = 'M-15.6 -49C-10 -47 -6 -46.5 -3 -47L-3 -42C-6 -41.5 -10 -42 -15.8 -44Z';
     const right = 'M15.6 -49C10 -47 6 -46.5 4 -47L4 -42C6 -41.5 10 -42 15.8 -44Z';
-    const loose = 'M-3 -47C2 -52 4 -58 1 -64L4 -64C7 -58 5 -50 -1 -43ZM4 -47C8 -44 14 -42 18 -45L19 -41C14 -38 8 -40 4 -42Z';
+    const loose = 'M-3 -47C-10 -52 -18 -50 -24 -56L-26 -52C-20 -46 -10 -46 -3 -42ZM4 -47C12 -50 20 -46 26 -52L28 -48C22 -42 12 -42 4 -42Z';
     parts.push({ lines: [left, right], fine: [loose], washes: [{ c: PAL.sky, o: 0.95, d: left + right + loose }] });
   }
   parts.push(...arms.map((a) => arm(a, PAL.red, 0.55, 4)));
@@ -207,6 +207,10 @@ export const DW_ARMS = {
   lantern: [
     [[-13, -36, 6.5], [-17, -28, 6], [-18, -20, 5.6]],
     [[13, -36, 6.5], [23, -44, 6], [27, -58, 5.6]],
+  ],
+  lap: [
+    [[-13, -36, 6.5], [-16, -26, 6], [-7, -20, 5.6]],
+    [[13, -36, 6.5], [16, -26, 6], [7, -20, 5.6]],
   ],
 };
 
@@ -275,12 +279,10 @@ export function dwarf({ n = 0, mood = 'happy', tilt = 0, arms = DW_ARMS.down, le
       { pts: [[-6, -11, 7], [-7, -5, 6.6]], dir: -1 },
       { pts: [[6, -11, 7], [14, -14, 6.6], [18, -9, 6.4]], dir: 1 },
     ],
-    sit: [
-      { pts: [[-6, -11, 7], [-10, -4, 6.6]], dir: -1 },
-      { pts: [[6, -11, 7], [10, -4, 6.6]], dir: 1 },
-    ],
   };
-  const legParts = LEGS[legs].map((l) => leg(l.pts, [{ c: PAL.slate, o: 0.55 }], [{ c: PAL.terracotta, o: 0.8 }, { c: PAL.grey, o: 0.5 }], l.dir, 0.9));
+  // sitting on the ground: no legs to see, only the boots poking out in front, under the tunic
+  const sitBoots = `${oval(-9, -1, 7.5, 4.5)}${oval(9, -1, 7.5, 4.5)}`;
+  const legParts = legs === 'sit' ? [{ lines: [sitBoots], washes: [{ c: PAL.terracotta, o: 0.8, d: sitBoots }, { c: PAL.grey, o: 0.5, d: sitBoots }] }] : LEGS[legs].map((l) => leg(l.pts, [{ c: PAL.slate, o: 0.55 }], [{ c: PAL.terracotta, o: 0.8 }, { c: PAL.grey, o: 0.5 }], l.dir, 0.9));
   const parts = [
     ...legParts,
     {
@@ -300,6 +302,7 @@ export function dwarf({ n = 0, mood = 'happy', tilt = 0, arms = DW_ARMS.down, le
     const [x, y] = arms[1][arms[1].length - 1];
     parts.push(lantern(x, y + 2));
   }
+  if (legs === 'sit') return merge(parts[0], place(merge(...parts.slice(1)), 'translate(0 8)'));
   return merge(...parts);
 }
 
@@ -381,40 +384,46 @@ export function queen({ mood = 'proud', tilt = -4, arms = QU_ARMS.down } = {}) {
 // from the shoulder (14,-88) to OW_HAND; a basket hangs on her left arm.
 // =============================================================================================
 export const OW_HAND = [46, -84];
-export function oldWoman({ hand = OW_HAND, basket = true } = {}) {
+export function oldWoman({ hand = OW_HAND, basket = true, apples = false } = {}) {
   const gown = 'M-16 -88C-24 -76 -28 -50 -30 -30C-31 -18 -33 -8 -35 0C-14 4 12 4 30 0C27 -16 24 -36 22 -54C20 -70 16 -82 10 -90';
   const shawl = 'M30 -96C35 -108 33 -126 16 -132C-2 -136 -14 -124 -13 -108C-21 -100 -29 -84 -31 -64C-22 -56 -6 -58 6 -64C16 -72 25 -84 30 -96Z';
-  const opening = 'M26 -96C30 -106 29 -118 20 -122C12 -124 6 -118 6 -110C6 -102 10 -96 16 -94C20 -93 24 -94 26 -96Z';
-  const nose = 'M27 -110C32 -107 34 -103 29 -102';
-  const hair = 'M8 -116q2 -6 8 -7M7 -110q-1 -5 2 -9';
+  const opening = 'M28 -98C32 -108 30 -120 20 -123C11 -125 5 -118 5 -110C5 -102 9 -95 16 -93C21 -92 26 -94 28 -98Z';
+  const face = 'M8 -112C7 -104 10 -97 16 -95C20 -94 24 -96 26 -100';
+  const nose = oval(20.5, -103.5, 3.2, 2.8);
+  const hair = 'M7 -114C9 -120 16 -122 24 -120C26 -117 28 -115 28 -113C22 -117 14 -117 7 -114Z';
+  const shoes = 'M-12 -1C-16 -3 -22 -2 -24 2L-12 2ZM10 -1C14 -3 20 -2 22 2L10 2Z';
   const fine = [
     'M-24 -80q6 6 14 6M-26 -70q8 4 18 4', 'M-10 -50q-3 24 -8 48M10 -50q3 24 6 48',
-    nose, hair, 'M13 -112q2.5 -1.6 5 0', 'M22 -113q2.5 -1.6 5 -0.4', 'M15 -100q5 3 9 -1', 'M11 -104q-1 2 0 4M12 -98q2 1 3 0',
+    face, nose, 'M14 -109q2.5 -1.6 5 0', 'M22 -110q2.5 -1.6 5 -0.4', 'M15.5 -99q5 3 10 -1', 'M10 -104q-1 2 0 4M12 -97q2 1 3 0',
   ];
   const parts = [
     {
-      lines: [gown, shawl, opening, 'M-12 -1C-16 -3 -22 -2 -24 2L-12 2ZM10 -1C14 -3 20 -2 22 2L10 2Z'],
+      lines: [gown, shawl, opening, shoes],
       fine,
       washes: [
         { c: PAL.slate, o: 0.8, d: Z(gown) },
         { c: PAL.grey, o: 0.25, d: Z(gown) },
-        { c: PAL.grey, o: 0.75, d: shawl },
-        { c: PAL.slate, o: 0.15, d: shawl },
+        { c: PAL.grey, o: 0.75, d: shawl + opening, rule: 'evenodd' },
+        { c: PAL.slate, o: 0.15, d: shawl + opening, rule: 'evenodd' },
         { c: PAL.rose, o: 0.3, d: opening },
-        { c: PAL.rose, o: 0.65, d: dot(14, -104, 2.4) },
-        { c: PAL.rose, o: 0.7, d: `${nose}Z` },
-        { c: PAL.slate, o: 0.8, d: 'M-12 -1C-16 -3 -22 -2 -24 2L-12 2ZM10 -1C14 -3 20 -2 22 2L10 2Z' },
+        { c: PAL.grey, o: 0.6, d: hair },
+        { c: PAL.rose, o: 0.65, d: dot(13, -102, 2.4) },
+        { c: PAL.rose, o: 0.9, d: nose },
+        { c: PAL.slate, o: 0.8, d: shoes },
       ],
-      whites: [opening],
-      fills: [dot(16, -109, 1.5), dot(24.6, -110, 1.4)],
+      fills: [dot(16.5, -107, 1.5), dot(24.6, -108, 1.4)],
     },
     arm([[14, -88, 9], [28, -82, 8.5], [hand[0] - 8, hand[1] + 1, 8], [hand[0], hand[1], 8]], PAL.grey, 0.75, 4.6),
   ];
   if (basket) {
-    const b = 'M-36 -62L-8 -62L-11 -42C-16 -40 -28 -40 -33 -42Z';
-    const handle = 'M-33 -62C-32 -80 -12 -80 -11 -62';
-    parts.unshift({ lines: [b, handle], fine: ['M-34 -55l24 0M-33 -48l22 0M-28 -62l1 20M-21 -62l0 21M-14 -62l-1 20'], washes: [{ c: PAL.ochre, o: 0.75, d: b }, { c: PAL.terracotta, o: 0.35, d: b }] });
-    parts.push(arm([[-12, -86, 9], [-22, -76, 8.5], [-22, -66, 8]], PAL.grey, 0.75, 4.6));
+    const b = 'M-38 -52L-8 -52L-11 -32C-16 -30 -30 -30 -35 -32Z';
+    const handle = 'M-35 -52C-34 -72 -12 -72 -11 -52';
+    parts.unshift({ lines: [b, handle], fine: ['M-36 -45l26 0M-35 -38l24 0M-30 -52l1 21M-23 -52l0 22M-16 -52l-1 21'], washes: [{ c: PAL.ochre, o: 0.75, d: b }, { c: PAL.terracotta, o: 0.35, d: b }] });
+    if (apples) {
+      const fruit = [[-31, -54], [-23, -56], [-15, -54]].map(([x, y]) => dot(x, y, 4.5)).join('');
+      parts.unshift({ fine: [fruit], washes: [{ c: PAL.red, o: 0.85, d: fruit }] });
+    }
+    parts.push(arm([[-12, -86, 9], [-20, -78, 8.5], [-23, -69, 8]], PAL.grey, 0.75, 4.6));
   }
   return merge(...parts);
 }
@@ -668,4 +677,16 @@ export function ribbons(x, y) {
     out.washes.push({ c, o: 0.9, d: d + 'Z' });
   });
   return out;
+}
+
+/** Little scissors, the pivot at (0,0), the blades pointing down (open a little), rings at the top. */
+export function scissors() {
+  const blades = 'M-1 0L-6 26L-3 26L1 2ZM1 0L8 25L5 26L-1 2Z';
+  const rings = `${oval(-5, -8, 4, 5)}${oval(5, -8, 4, 5)}`;
+  return {
+    lines: [blades],
+    fine: [rings, 'M-3 -3L-1 0M3 -3L1 0'],
+    washes: [{ c: PAL.grey, o: 0.5, d: blades }, { c: PAL.sky, o: 0.3, d: blades }, { c: PAL.red, o: 0.8, d: rings }],
+    fills: [dot(0, 0.5, 1.2)],
+  };
 }
