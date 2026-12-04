@@ -52,7 +52,7 @@ It was a very good picture. Well, quite good. The lines were a little wobbly, be
 
 Taffy gave the bark to the Stranger and pointed up the hill, towards the cave. The Stranger looked at the picture, and he looked at Taffy, and he said, “Ah!” Then off he went, with the bark under his arm.
 
-![The stranger walks up the hill through the trees, carrying the piece of bark carefully under his arm.](picture-6.svg)
+![The stranger walks up the hill between the trees, holding the piece of bark carefully against his chest.](picture-6.svg)
 
 He walked through the woods, *Crunch, crunch*, over the leaves. He walked past the beavers building their dam, *Splish, splash*. He walked up the hill, and up, and up, until he came to the cave of Tegumai.
 
@@ -82,7 +82,7 @@ Then Mummy called the whole tribe. The Head Chief came. The warriors came. The g
 
 “We’re coming, Tegumai!” they shouted.
 
-![The whole tribe arrives at the river, and finds Daddy sitting peacefully on the bank, mending his spear.](picture-9.svg)
+![Mummy and the muddy stranger rush to the river, and find Daddy sitting peacefully on the bank, mending his spear.](picture-9.svg)
 
 And when they got to the river, what do you think they found? Daddy, sitting peacefully on the bank, tying up his broken spear, *Tie, tie, tie*, and Taffy beside him, eating a banana.
 
@@ -92,7 +92,7 @@ And when they got to the river, what do you think they found? Daddy, sitting pea
 
 “Oh, Mummy!” said Taffy. “That’s not a spear stuck in Daddy! That’s his broken spear! And I wasn’t screaming! I was waving, to say hurry! I only wanted you to send the spear with the black handle!”
 
-![Everyone laughs together; the head chief holds up Taffy’s picture, and the stranger smiles with his hair washed clean.](picture-10.svg)
+![Everyone laughs together; Daddy holds up Taffy’s picture, and the stranger smiles with his hair washed clean.](picture-10.svg)
 
 Then everybody began to laugh. They laughed and they laughed, until they had to sit down. *Ha, ha, ha!* Mummy hugged Taffy and Daddy. The cave-ladies washed the Stranger’s hair in the river, very gently, and said sorry, and gave him a shell necklace, which he liked very much.
 

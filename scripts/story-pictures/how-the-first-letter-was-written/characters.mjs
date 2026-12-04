@@ -133,13 +133,14 @@ const feather = (x, y, len, ang) => {
 };
 const F1 = feather(-8, -12, 24, -28);
 const F2 = feather(-4, -14, 20, -6);
-const mudHead = `M10 -12${ragged(0, -2, 17, 18, -45, -240, 12, 0.32, 33, true)}L-9 9C-4 10 2 8 6 4C9 2 12 -4 10 -12Z`;
+const mudHead = `M12 -8${ragged(0, -3, 16, 17, -30, -228, 13, 0.36, 33, true)}L-10 8C-12 0 -11 -6 -6 -8C-1 -10 6 -10 12 -8Z`;
+const mudDrips = `${oval(3, -8, 2.2, 3.2)}${oval(-3, -8, 1.8, 2.6)}${oval(-11, 4, 1.8, 3)}`;
 export function strangerHead({ eyes = 'open', mouth = 'smile', mud = false } = {}) {
   if (mud)
     return merge(face({ eyes, mouth }), {
       lines: [mudHead],
-      fine: [hatch(-10, -14, 4, -8, 5, 6, 60, 13), 'M10 -12l2 6M12 -3l-1 3'],
-      washes: [wash(PAL.terracotta, 0.78, mudHead), wash(PAL.slate, 0.5, mudHead), wash(PAL.terracotta, 0.6, oval(2, 0, 5, 3))],
+      fine: [mudDrips, hatch(-10, -16, 4, -18, 4, 5, 60, 13)],
+      washes: [wash(PAL.terracotta, 0.8, mudHead + mudDrips), wash(PAL.slate, 0.55, mudHead + mudDrips), wash(PAL.terracotta, 0.4, oval(-2, 4, 4, 3))],
       once: ['M14 -8l3 -1M16 -4l3 0'],
     });
   return merge(
@@ -293,7 +294,7 @@ export function taffy({ eyes = 'open', mouth = 'smile', ...pose } = {}) {
 }
 
 // Mummy: an ochre dress with terracotta spots and a necklace of white shells.
-const shells = [[-6, -58], [-2, -56.5], [2, -56], [6, -56.5], [10, -58]].map(([x, y]) => oval(x, y, 2, 1.6)).join('');
+const shells = [[-9, -57], [-3.5, -54.5], [2, -53.5], [7.5, -54.5], [12.5, -57]].map(([x, y]) => oval(x, y, 2.7, 2.2)).join('');
 const MUMMY = {
   L: 52,
   legW: 9,
@@ -332,7 +333,10 @@ export function stranger({ eyes = 'open', mouth = 'smile', mud = false, bag = tr
   const extra = {};
   if (bag) Object.assign(extra, { lines: [sBag], fine: ['M-12 -54L10 -24', 'M-24 -36c4 2 8 2 12 0'], washes: [wash(PAL.terracotta, 0.6, sBagWash), wash(PAL.ochre, 0.4, sBagWash)] });
   const spec = { ...STRANGER, head: strangerHead({ eyes, mouth, mud }) };
-  if (necklace) Object.assign(spec, { dressWhites: [shells.replace(/-5[68](\.5)?/g, (m) => String(Number(m) + 2))], dressOnce: [shells.replace(/-5[68](\.5)?/g, (m) => String(Number(m) + 2))] });
+  if (necklace) {
+    const n = transformPath(shells, 'translate(0 2)');
+    Object.assign(spec, { dressWhites: [n], dressOnce: [n] });
+  }
   return person(spec, { ...pose, back: bag ? extra : pose.back });
 }
 
@@ -429,3 +433,29 @@ export const burst = (x, y, ang, len = 8, spread = 34) =>
       return `M${f(x + Math.cos(r) * 4)} ${f(y + Math.sin(r) * 4)}l${f(Math.cos(r) * len)} ${f(Math.sin(r) * len)}`;
     })
     .join('');
+
+// The other cave-ladies (Mummy's friends): 'granny' has grey hair in a bun and a terracotta dress;
+// 'friend' has a black bob and a green dress.
+const grannyHair = `M9 -13C4 -20 -8 -21 -13 -13C-16 -8 -16 0 -12 6L-10 8${crown.replace('8.5 -13.5', '9 -13')}Z`;
+const bun = oval(-6, -20, 7, 6);
+const bob = `M9.5 -12C5 -21 -10 -22 -15 -12C-18 -4 -17 6 -14 12C-10 13 -6 11 -6 8L-10 8${crown.replace('8.5 -13.5', '9.5 -12')}Z`;
+function ladyHead(variant, { eyes, mouth }) {
+  const hair = variant === 'granny' ? [grannyHair, bun] : [bob];
+  const c = variant === 'granny' ? PAL.grey : PAL.slate;
+  return merge(face({ eyes, mouth }), {
+    lines: hair,
+    fine: variant === 'granny' ? ['M-6 -9C-2 -11 4 -12 9 -13', 'M-10 -21c3 2 6 2 9 0'] : ['M9.5 -12C5 -8 0 -9 -2 -12'],
+    washes: [wash(c, 0.85, hair.join('')), wash(PAL.ochre, 0.15, hair.join(''))],
+  });
+}
+export function caveLady({ variant = 'granny', eyes = 'open', mouth = 'smile', ...pose } = {}) {
+  const dress = variant === 'granny' ? PAL.terracotta : PAL.green;
+  const spec = {
+    ...MUMMY,
+    head: ladyHead(variant, { eyes, mouth }),
+    dress: (d) => [wash(dress, 0.6, d), wash(PAL.ochre, 0.6, spots([[-4, -36], [6, -20], [-2, 10]]))],
+    dressWhites: [],
+    dressOnce: [],
+  };
+  return person(spec, pose);
+}

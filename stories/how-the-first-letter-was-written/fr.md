@@ -52,7 +52,7 @@ C’était un très bon dessin. Enfin, assez bon. Les traits tremblaient un peu,
 
 Taffy donna l’écorce à l’Étranger et montra la colline, vers la grotte. L’Étranger regarda le dessin, regarda Taffy, et dit : « Ah ! » Puis il s’en alla, l’écorce sous le bras.
 
-![L’Étranger monte la colline à travers les arbres, en portant soigneusement le morceau d’écorce sous son bras.](picture-6.svg)
+![L’Étranger monte la colline entre les arbres, en serrant soigneusement le morceau d’écorce contre lui.](picture-6.svg)
 
 Il marcha à travers les bois, *Crouch, crouch*, sur les feuilles. Il passa devant les castors qui construisaient leur barrage, *Plic, ploc*. Il monta la colline, et monta, et monta, jusqu’à la grotte de Tegumaï.
 
@@ -82,7 +82,7 @@ Puis Maman appela toute la tribu. Le Grand Chef vint. Les guerriers vinrent. Les
 
 « On arrive, Tegumaï ! » criaient-ils.
 
-![Toute la tribu arrive à la rivière et trouve Papa tranquillement assis sur la rive, en train de réparer sa lance.](picture-9.svg)
+![Maman et l’Étranger plein de boue arrivent en courant à la rivière, et trouvent Papa tranquillement assis sur la rive, en train de réparer sa lance.](picture-9.svg)
 
 Et quand ils arrivèrent à la rivière, que trouvèrent-ils, à votre avis ? Papa, tranquillement assis sur la rive, qui réparait sa lance cassée, *Nœud, nœud, nœud*, et Taffy à côté de lui, qui mangeait une banane.
 
@@ -92,7 +92,7 @@ Et quand ils arrivèrent à la rivière, que trouvèrent-ils, à votre avis ? Pa
 
 « Oh, Maman ! dit Taffy. Ce n’est pas une lance plantée dans Papa ! C’est sa lance cassée ! Et je ne criais pas ! Je faisais signe, pour dire vite ! Je voulais juste que tu envoies la lance au manche noir ! »
 
-![Tout le monde rit ensemble ; le Grand Chef brandit le dessin de Taffy, et l’Étranger sourit, les cheveux bien lavés.](picture-10.svg)
+![Tout le monde rit ensemble ; Papa brandit le dessin de Taffy, et l’Étranger sourit, les cheveux bien lavés.](picture-10.svg)
 
 Alors tout le monde se mit à rire. Ils rirent et rirent, jusqu’à devoir s’asseoir. *Ha, ha, ha !* Maman serra Taffy et Papa dans ses bras. Les dames des cavernes lavèrent les cheveux de l’Étranger dans la rivière, très doucement, lui demandèrent pardon, et lui offrirent un collier de coquillages, qui lui plut beaucoup.
 

@@ -52,7 +52,7 @@ Era um desenho muito bom. Bem, bastante bom. Os riscos estavam um bocadinho trem
 
 A Taffy deu a casca ao Estrangeiro e apontou para a colina, para o lado da gruta. O Estrangeiro olhou para o desenho, olhou para a Taffy e disse: — Ah! — E lá foi ele, com a casca debaixo do braço.
 
-![O Estrangeiro sobe a colina por entre as árvores, a levar com cuidado o bocado de casca debaixo do braço.](picture-6.svg)
+![O Estrangeiro sobe a colina por entre as árvores, a segurar com cuidado o bocado de casca contra o peito.](picture-6.svg)
 
 Atravessou o bosque, *Crac, crac*, por cima das folhas. Passou pelos castores que construíam a represa, *Chape, chape*. Subiu a colina, e subiu, e subiu, até chegar à gruta do Tegumai.
 
@@ -82,7 +82,7 @@ Depois a Mãe chamou a tribo inteira. Veio o Grande Chefe. Vieram os guerreiros.
 
 — Já vamos, Tegumai! — gritavam eles.
 
-![A tribo inteira chega ao rio e encontra o Pai sentado na margem, muito sossegado, a arranjar a lança.](picture-9.svg)
+![A Mãe e o Estrangeiro cheio de lama chegam a correr ao rio e encontram o Pai sentado na margem, muito sossegado, a arranjar a lança.](picture-9.svg)
 
 E quando chegaram ao rio, adivinhem o que encontraram? O Pai, sentado na margem muito sossegado, a atar a lança partida, *Nó, nó, nó*, e a Taffy ao lado dele, a comer uma banana.
 
@@ -92,7 +92,7 @@ E quando chegaram ao rio, adivinhem o que encontraram? O Pai, sentado na margem 
 
 — Ai, Mãe! — disse a Taffy. — Isso não é uma lança espetada no Pai! É a lança partida dele! E eu não estava a gritar! Estava a acenar, para dizer depressa! Só queria que mandasses a lança de cabo preto!
 
-![Todos se riem juntos; o Grande Chefe levanta o desenho da Taffy, e o Estrangeiro sorri, com o cabelo bem lavado.](picture-10.svg)
+![Todos se riem juntos; o Pai levanta o desenho da Taffy, e o Estrangeiro sorri, com o cabelo bem lavado.](picture-10.svg)
 
 Então toda a gente desatou a rir. Riram e riram, até terem de se sentar. *Ah, ah, ah!* A Mãe abraçou a Taffy e o Pai. As senhoras das cavernas lavaram o cabelo do Estrangeiro no rio, com muito cuidado, pediram-lhe desculpa e deram-lhe um colar de conchas, de que ele gostou muito.
 

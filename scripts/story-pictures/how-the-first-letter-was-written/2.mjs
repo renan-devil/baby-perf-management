@@ -1,4 +1,4 @@
-import { PAL, hatch, rays } from '../lib.mjs';
+import { PAL } from '../lib.mjs';
 import { at, brokenSpear, compose, daddy, place, spearPoint } from './characters.mjs';
 
 // How the First Letter Was Written, 2: Tegumai stands in the river pulling at his spear, stuck in the
