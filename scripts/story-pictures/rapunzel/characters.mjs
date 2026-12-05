@@ -39,8 +39,14 @@ export function face(mood = 'happy', ex = 4.5, my = 6) {
     glints.push(dot(-ex - 0.5, -0.6, 0.55), dot(ex - 0.5, -0.6, 0.55));
   };
   const smile = `M-4.5 ${my - 0.5}q4.5 4.5 9 0`;
-  if (mood === 'happy') (eyes(), fine.push(smile));
-  if (mood === 'joy') (eyes(2), fine.push(`M-5.5 ${my - 1}q5.5 6 11 0`, `M${-ex - 3} -5q3 -2.5 6 0M${ex - 3} -5q3 -2.5 6 0`));
+  if (mood === 'happy') {
+    eyes();
+    fine.push(smile);
+  }
+  if (mood === 'joy') {
+    eyes(2);
+    fine.push(`M-5.5 ${my - 1}q5.5 6 11 0`, `M${-ex - 3} -5q3 -2.5 6 0M${ex - 3} -5q3 -2.5 6 0`);
+  }
   if (mood === 'kind') fine.push(`M${-ex - 3} 0q3 -3 6 0M${ex - 3} 0q3 -3 6 0`, smile);
   if (mood === 'sing') {
     fine.push(`M${-ex - 3} 0q3 -3 6 0M${ex - 3} 0q3 -3 6 0`, oval(0, my + 1, 2.6, 3));
@@ -50,8 +56,11 @@ export function face(mood = 'happy', ex = 4.5, my = 6) {
     eyes(2);
     fine.push(oval(0, my + 1.5, 2.4, 2.8), `M${-ex - 3} -6q3 -2.5 6 0M${ex - 3} -6q3 -2.5 6 0`);
   }
-  if (mood === 'closed') fine.push(`M${-ex - 3} 0.5q3 2 6 0M${ex - 3} 0.5q3 2 6 0`, `M-3.5 ${my + 1}q3.5 -2 7 0`, `M${-ex - 3} -5.5q3 -1.5 6 0.5M${ex - 3} -5q3 -2 6 -0.5`);
-  if (mood === 'look') (eyes(), fine.push(`M-3 ${my}q3 2.5 6 0`));
+  if (mood === 'closed') fine.push(`M${-ex - 3} 0.5q3 2 6 0M${ex - 3} 0.5q3 2 6 0`, `M-3 ${my + 1}q3 1.2 6 0`, `M${-ex - 3} -6q3 -2.5 6 -0.5M${ex - 3} -6.5q3 -2 6 0.5`);
+  if (mood === 'look') {
+    eyes();
+    fine.push(`M-3 ${my}q3 2.5 6 0`);
+  }
   return { fine, fills, glints, washes };
 }
 
@@ -244,8 +253,8 @@ export const P_ARMS = {
   ],
   // reaching forward, feeling the way (both hands out in front, a little apart)
   feel: [
-    [[-13, -83, 7.5], [-30, -86, 7], [-46, -88, 6.5]],
-    [[13, -83, 7.5], [30, -82, 7], [46, -80, 6.5]],
+    [[-13, -83, 7.5], [-29, -80, 7], [-44, -70, 6.5]],
+    [[13, -83, 7.5], [31, -88, 7], [48, -86, 6.5]],
   ],
 };
 export const P_LEGS = {
@@ -408,7 +417,7 @@ export function tower({ h = 220, win = 'empty', seed = 5, ivy = true, clear = [9
 
 // ---------------------------------------------------------------------------------------------
 // A round leafy tree and a little fir (base at 0,0), for the forest.
-export function tree(s = 1, seed = 1) {
+export function tree(s = 1) {
   const crown = 'M-30 -52C-46 -58 -44 -88 -24 -92C-20 -112 12 -116 22 -98C42 -98 48 -70 32 -60C30 -46 10 -42 0 -48C-10 -42 -26 -44 -30 -52Z';
   const trunk = 'M-5 0C-4 -16 -5 -34 -4 -50M5 0C4 -16 5 -34 4 -50';
   const t = `scale(${s})`;

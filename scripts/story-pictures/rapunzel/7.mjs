@@ -1,20 +1,20 @@
 import { PAL, rays, rng } from '../lib.mjs';
-import { R_HEAD, R_PLAIT, at, bez, compose, enchantress, moon, place, plait, rapunzel, scissors, star } from './characters.mjs';
+import { R_HEAD, R_PLAIT, at, bez, compose, enchantress, place, plait, rapunzel, scissors } from './characters.mjs';
 
 // Rapunzel, 7: in the tower room the Enchantress, comically cross, snips off Rapunzel's long golden plait
 // with a huge pair of scissors (snip, snap!), and Rapunzel says "oh!".
-const RT = 'translate(120 274) scale(1.35)';
+const RT = 'translate(112 274) scale(1.35)';
 const [hx, hy] = at(R_HEAD[0] + R_PLAIT[0], R_HEAD[1] + R_PLAIT[1], RT);
-const cut = [hx + 18, hy + 36];
-const top = bez([hx, hy], [hx + 8, hy + 10], [cut[0] - 4, cut[1] - 14], cut, 6);
+const cut = [hx + 42, hy + 40];
+const top = bez([hx, hy], [hx + 10, hy + 14], [cut[0] - 20, cut[1] - 6], cut, 7);
 const fallen = [
-  ...bez([cut[0] + 4, cut[1] + 10], [cut[0] + 10, cut[1] + 40], [cut[0] + 2, 250], [cut[0] + 8, 266], 9),
+  ...bez([cut[0] + 5, cut[1] + 8], [cut[0] + 10, cut[1] + 34], [cut[0] + 2, 250], [cut[0] + 8, 266], 9),
   ...bez([cut[0] + 8, 266], [cut[0] + 12, 276], [cut[0] + 34, 278], [cut[0] + 46, 270], 4).slice(1),
 ];
-const ST = `translate(${cut[0] + 34} ${cut[1] + 2}) rotate(-6) scale(1.05)`;
-const ET = 'translate(300 274) scale(1.25)';
+const ST = `translate(${cut[0] + 32} ${cut[1] + 3}) rotate(-4) scale(0.85)`;
+const ET = 'translate(304 274) scale(1.25)';
 const [gx, gy] = at(24, 0, ST);
-const [lx, ly] = [(gx - 300) / 1.25, (gy - 274) / 1.25];
+const [lx, ly] = [(gx - 304) / 1.25, (gy - 274) / 1.25];
 
 const win = 'M180 120L180 72C180 36 240 36 240 72L240 120Z';
 const floor = 'M24 272C120 268 280 268 376 272';
@@ -29,8 +29,8 @@ for (let y = 50; y < 250; y += 22) {
   }
 }
 // "snip!" burst at the cut, little falling marks beside the cut plait, cross puffs by her hat
-const snip = rays(cut[0] + 2, cut[1] + 5, 9, 17, 7, 4, -90);
-const swish = `M${cut[0] + 22} ${cut[1] + 24}q4 6 0 12M${cut[0] + 28} ${cut[1] + 34}q4 6 0 12M${cut[0] - 6} ${cut[1] + 28}q-4 6 0 12`;
+const snip = rays(cut[0] - 2, cut[1] - 4, 10, 18, 9, 4, -90).replace(/M[\d.]+ ([\d.]+)L[\d.]+ ([\d.]+)/g, (m, y1) => (+y1 > cut[1] - 2 ? '' : m));
+const swish = `M${cut[0] + 20} ${cut[1] + 26}q4 6 0 12M${cut[0] + 26} ${cut[1] + 38}q4 6 0 12M${cut[0] - 8} ${cut[1] + 30}q-4 6 0 12`;
 const puffs = 'M356 112c4 -6 10 -2 8 4M362 128c6 -4 10 2 6 6M246 96c-4 -6 -10 -2 -8 4';
 
 export default compose({
@@ -57,6 +57,6 @@ export default compose({
     plait(top, 8, { bow: false, tuft: false }),
     plait(fallen, 7.5),
     place(enchantress({ mood: 'cross', arms: [[[-13, -80, 8], [-36, -72, 7.5], [lx, ly, 7]], [[13, -80, 8], [30, -64, 7.5], [18, -50, 7]]] }), ET),
-    place(scissors(22), ST),
+    place(scissors(26), ST),
   ],
 });

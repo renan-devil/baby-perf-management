@@ -54,5 +54,5 @@ describe('story pictures', () => {
       const actual = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '(missing)';
       expect(actual === expected, `stories/${d.story}/picture-${d.n}.svg is out of date: run npm run build:pictures`).toBe(true);
     }
-  });
+  }, 60_000); // hundreds of drawings: more than the default 5 seconds when the whole suite runs
 });

@@ -1,5 +1,5 @@
 import { PAL, hatch } from '../lib.mjs';
-import { ARMS, compose, crab, oval, place } from './characters.mjs';
+import { ARMS, compose, crab, place } from './characters.mjs';
 
 // The Crab and Its Mother, 2: Mother Crab tries to walk straight ahead, but her legs get all in a
 // tangle and she sits down in a puddle, splosh! Little Crab giggles beside her.
