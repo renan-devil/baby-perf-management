@@ -14,7 +14,7 @@ const ledge = 'M0 214C40 210 120 210 176 214L176 230C120 234 40 234 0 230Z';
 const water = 'M0 236C100 232 300 232 400 236L400 300L0 300Z';
 const ripples = 'M190 250c14 -4 24 4 38 0M40 260c14 -4 24 4 38 0M110 280c14 -4 24 4 38 0M340 276c12 -4 20 4 32 0M220 286c12 -4 20 4 30 0';
 // a little light far away at the end of the tunnel, behind the boat
-const glow = 'M376 150C388 150 396 160 396 178L396 234L356 234L356 178C356 160 364 150 376 150Z';
+const glow = 'M338 235C338 202 356 182 378 182C392 182 400 190 400 196L400 235Z';
 
 export default compose({
   title: 'The water rat',

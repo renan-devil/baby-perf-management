@@ -1,5 +1,5 @@
 import { PAL } from '../lib.mjs';
-import { arm, bez, face, leg } from '../rapunzel/characters.mjs';
+import { arm, face, leg } from '../rapunzel/characters.mjs';
 import { dot, f, limb, merge, oval, place } from '../stone-soup/characters.mjs';
 
 // The Steadfast Tin Soldier: the one-legged tin soldier, the paper dancer, the paper castle with its
@@ -9,7 +9,7 @@ import { dot, f, limb, merge, oval, place } from '../stone-soup/characters.mjs';
 // only draws files named <n>.mjs, so this file is not a picture. Standing figures have their feet at
 // y = 0 and look at us.
 
-export { compose, place, merge, at, dot, oval, limb, bez } from '../rapunzel/characters.mjs';
+export { compose, place, merge, at, dot, oval, limb } from '../rapunzel/characters.mjs';
 export { moon, star } from '../rapunzel/characters.mjs';
 
 // ---------------------------------------------------------------------------------------------
@@ -294,8 +294,15 @@ export function childHead({ who = 'boy', mood = 'happy' } = {}) {
     },
     face(mood),
   );
-  if (who === 'girl') out.lines.push(PIGTAILS), out.fine.push(BOWS), out.washes.push({ c: PAL.ochre, o: 0.85, d: PIGTAILS }, { c: PAL.red, o: 0.85, d: BOWS });
-  if (who === 'cap') out.lines.push(CAP), out.washes.push({ c: PAL.slate, o: 0.8, d: CAP });
+  if (who === 'girl') {
+    out.lines.push(PIGTAILS);
+    out.fine.push(BOWS);
+    out.washes.push({ c: PAL.ochre, o: 0.85, d: PIGTAILS }, { c: PAL.red, o: 0.85, d: BOWS });
+  }
+  if (who === 'cap') {
+    out.lines.push(CAP);
+    out.washes.push({ c: PAL.slate, o: 0.8, d: CAP });
+  }
   return out;
 }
 
@@ -402,7 +409,6 @@ const rBody = 'M-10 -74C-24 -68 -28 -44 -26 -22C-24 -6 -14 2 0 2C14 2 22 -6 22 -
 const rBelly = 'M-14 -56C-20 -40 -20 -20 -12 -6C-4 0 4 -2 6 -10C0 -24 -2 -40 -6 -58Z';
 const rHead = 'M2 -76C-6 -92 -22 -98 -42 -98C-50 -98 -54 -94 -50 -90C-38 -82 -22 -70 -10 -66C-4 -66 2 -70 2 -76Z';
 const rEar = (x, y) => oval(x, y, 9, 10);
-const rTail = 'M18 -8C34 -2 50 -6 54 -20C58 -32 48 -40 40 -34';
 const rFeet = 'M-18 0C-28 0 -32 3 -28 5L-8 5L-8 0ZM6 0C-2 0 -4 3 -1 5L16 5L16 0Z';
 export function rat({ mood = 'cross' } = {}) {
   const tail = limb([[18, -8, 5], [34, -3, 4], [50, -8, 3], [55, -22, 2.4], [46, -36, 1.8]]);
@@ -431,20 +437,21 @@ export function rat({ mood = 'cross' } = {}) {
 }
 
 // ---------------------------------------------------------------------------------------------
-// The big fish (the middle of its body at 0,0), about 230 long, swimming to the left with its mouth
+// The big fish (the middle of its body at 0,0), about 240 long, swimming to the left with its mouth
 // opened wide: an ochre-and-terracotta carp with a round eye, scales, fins and a forked tail.
-const fUpper = 'M-92 -36C-70 -60 -20 -66 20 -58C50 -52 74 -34 84 -10';
-const fLower = 'M-90 34C-64 54 -20 60 20 52C50 46 72 28 84 8';
-const fMouth = 'M-92 -36C-80 -26 -70 -12 -62 -2C-70 8 -80 22 -90 34';
-const fBody = `${fUpper}L84 8C72 28 50 46 20 52C-20 60 -64 54 -90 34C-80 22 -70 8 -62 -2C-70 -12 -80 -26 -92 -36Z`;
-const fGape = 'M-92 -36C-80 -26 -70 -12 -62 -2C-70 8 -80 22 -90 34C-96 20 -100 -20 -92 -36Z';
+const fUpper = 'M-104 -44C-76 -62 -20 -66 20 -58C50 -52 74 -34 84 -10';
+const fLower = 'M-100 44C-70 58 -20 60 20 52C50 46 72 28 84 8';
+const fMouth = 'M-104 -44C-88 -30 -70 -12 -52 -2C-70 8 -86 28 -100 44';
+const fBody = `${fUpper}L84 8C72 28 50 46 20 52C-20 60 -70 58 -100 44C-86 28 -70 8 -52 -2C-70 -12 -88 -30 -104 -44Z`;
+const fGape = 'M-104 -44C-88 -30 -70 -12 -52 -2C-70 8 -86 28 -100 44C-112 20 -114 -22 -104 -44Z';
+const fLips = 'M-104 -44C-88 -30 -70 -12 -52 -2C-70 -10 -86 -26 -100 -40ZM-100 44C-86 28 -70 8 -52 -2C-70 12 -84 28 -96 40Z';
 const fTail = 'M82 -8L124 -46C118 -20 118 20 124 46L82 8Z';
-const fGill = 'M-40 -44C-30 -20 -30 20 -40 42';
+const fGill = 'M-30 -50C-20 -24 -20 22 -30 48';
 const fFinTop = 'M-6 -64C4 -82 30 -84 44 -54';
 const fFinLow = 'M0 30C8 46 22 52 34 46C26 40 18 34 14 28Z';
 export function fish() {
   let scales = '';
-  for (let x = -20; x < 70; x += 16) for (let y = -36 + ((x / 16) % 2) * 8; y < 36; y += 16) scales += `M${x} ${y}q5 6 0 12`;
+  for (let x = -12; x < 70; x += 16) for (let y = -36 + ((x / 16) % 2) * 8; y < 36; y += 16) scales += `M${x} ${y}q5 6 0 12`;
   return {
     lines: [fUpper, fLower, fMouth, fTail, fFinTop, fGill],
     fine: [scales, fFinLow, 'M96 -18L112 -30M96 0L116 0M96 18L112 30', 'M4 -64L10 -76M18 -62L22 -76M30 -58L34 -70'],
@@ -452,12 +459,13 @@ export function fish() {
       { c: PAL.ochre, o: 0.85, d: fBody },
       { c: PAL.terracotta, o: 0.55, d: `${fUpper}L84 -10C50 -30 -40 -36 -70 -20Z` },
       { c: PAL.terracotta, o: 0.8, d: `${fTail}${fFinTop}Z${fFinLow}` },
-      { c: PAL.ink, o: 0.75, d: fGape },
-      { c: PAL.rose, o: 0.6, d: 'M-90 30C-82 18 -72 8 -66 0C-74 4 -84 16 -92 26Z' },
+      { c: PAL.ink, o: 0.7, d: fGape },
+      { c: PAL.red, o: 0.5, d: fGape },
+      { c: PAL.rose, o: 0.9, d: fLips },
     ],
-    whites: [dot(-58, -30, 9)],
-    fills: [dot(-60, -30, 4.6)],
-    glints: [dot(-61.5, -31.8, 1.4)],
+    whites: [dot(-50, -34, 9)],
+    fills: [dot(-52, -34, 4.6)],
+    glints: [dot(-53.5, -35.8, 1.4)],
   };
 }
 
@@ -494,5 +502,3 @@ export function gusts(list) {
 /** Raindrops / water drops (a teardrop of size s at x, y). */
 export const drop = (x, y, s = 1) => `M${f(x)} ${f(y - 6 * s)}C${f(x + 3 * s)} ${f(y - s)} ${f(x + 4 * s)} ${f(y + 3 * s)} ${f(x)} ${f(y + 4 * s)}C${f(x - 4 * s)} ${f(y + 3 * s)} ${f(x - 3 * s)} ${f(y - s)} ${f(x)} ${f(y - 6 * s)}Z`;
 
-/** Points along a curve, re-exported for scenes. */
-export const curve = bez;

@@ -78,7 +78,7 @@
 <g filter="url(#w2)" opacity="0.95" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M 264.8 171 A 3.2 3.2 0 1 0 271.2 171 A 3.2 3.2 0 1 0 264.8 171 Z"/></g>
 <g filter="url(#w0)" opacity="0.7" fill="#2b2622" style="mix-blend-mode:multiply"><path d="M 268 195.5 C 266 194 263 194.5 262 197 C 264 196 266 196.5 268 196.5 C 270 196.5 272 196 274 197 C 273 194.5 270 194 268 195.5 Z"/></g>
 <g filter="url(#w1)" opacity="0.5" fill="#a9a39a" style="mix-blend-mode:multiply"><path d="M 210 222 C 228 244 308 244 326 222 L 308 264 C 282 270 254 270 228 264 Z"/></g>
-<path fill="#fbf6ea" filter="url(#pen)" d="M376 150C388 150 396 160 396 178L396 234L356 234L356 178C356 160 364 150 376 150ZM 100.8 144.8 C 108 164 108 188 98.4 204.8 C 88.8 212 79.2 209.6 76.8 200 C 84 183.2 86.4 164 91.2 142.4 ZM 127.2 111.2 L 127.2 118.4 L 122.4 118.4 L 122.4 111.2M 255 202 L 259 200 L 283 234 L 279 237 ZM 210 222 C 228 244 308 244 326 222 L 308 264 C 282 270 254 270 228 264 Z"/>
+<path fill="#fbf6ea" filter="url(#pen)" d="M338 235C338 202 356 182 378 182C392 182 400 190 400 196L400 235ZM 100.8 144.8 C 108 164 108 188 98.4 204.8 C 88.8 212 79.2 209.6 76.8 200 C 84 183.2 86.4 164 91.2 142.4 ZM 127.2 111.2 L 127.2 118.4 L 122.4 118.4 L 122.4 111.2M 255 202 L 259 200 L 283 234 L 279 237 ZM 210 222 C 228 244 308 244 326 222 L 308 264 C 282 270 254 270 228 264 Z"/>
 <g fill="none" stroke="#2b2622" stroke-linecap="round" stroke-linejoin="round">
 <use href="#lines" filter="url(#pen)" stroke-width="2.1"/>
 <use href="#lines" filter="url(#pen2)" stroke-width="1.05" opacity="0.7" stroke-dasharray="46 3 30 4 60 2" transform="translate(1.7 -1.3)"/>

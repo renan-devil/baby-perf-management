@@ -16,9 +16,9 @@ const print = 'M48 36l18 -2M50 41l16 -2M106 42l14 -4';
 const weeds = 'M24 300C18 270 34 250 26 220M40 300C46 276 34 258 44 236M354 300C348 280 360 262 354 244M372 300C378 282 368 266 376 250';
 const weedFill = 'M24 300C18 270 34 250 26 220C32 250 22 270 30 300ZM40 300C46 276 34 258 44 236C40 258 50 276 46 300ZM354 300C348 280 360 262 354 244C362 262 354 280 360 300ZM372 300C378 282 368 266 376 250C374 266 384 282 378 300Z';
 const stones = 'M140 300C146 288 170 286 178 300ZM300 300C304 292 320 290 326 300Z';
-const bubbles = [dot(96, 80, 4), dot(108, 62, 3), dot(90, 52, 2.4), dot(124, 100, 2.6), dot(70, 112, 2.2), dot(150, 128, 3.2)].join('');
+const bubbles = [dot(96, 76, 4), dot(108, 60, 3), dot(90, 52, 2.4), dot(140, 94, 2.6), dot(74, 98, 2.2), dot(148, 70, 3.2)].join('');
 // he sinks down: little lines above him
-const sink = 'M78 124l0 -16M92 118l0 -18M106 124l0 -14';
+const sink = 'M96 112l0 -16M110 106l0 -18M124 112l0 -14';
 
 export default compose({
   title: 'The big fish',
@@ -35,7 +35,7 @@ export default compose({
   lines: [surface, bit1, bit2, weeds, stones],
   fine: [print, bubbles, sink],
   parts: [
-    place(soldier({ look: 1 }), 'translate(76 274) rotate(14) scale(0.78)'),
-    place(fish(), 'translate(262 196) rotate(-6) scale(0.98)'),
+    place(soldier({ look: 1 }), 'translate(86 272) rotate(12) scale(0.95)'),
+    place(fish(), 'translate(272 190) rotate(-4) scale(1.02)'),
   ],
 });
