@@ -408,7 +408,8 @@ export function beardLock(pts) {
 // round furry body with a hump at the shoulders, thick legs, a big round head, small round ears, a
 // grey snout with a black nose at about (-132, -50), a little tail and a kind eye with a paper
 // glint. His fur is slate washed with ink, so the ink lines still show. pose: 'stand' or 'lie'
-// (lying on the floor with his head up and his front paws stretched out in front).
+// (lying on the floor with his head up and his front paws stretched out in front). hole: a patch
+// left out of the fur on his back (bear frame), to show the gold underneath.
 // mood: 'kind', 'content' (eye closed, smiling) or 'roar' (mouth open).
 // =============================================================================================
 const bBody = 'M-58 -70C-58 -106 -30 -126 4 -124C40 -122 80 -110 94 -80C102 -60 96 -36 80 -28C40 -22 -28 -22 -50 -28C-62 -34 -60 -52 -58 -70Z';
@@ -472,7 +473,7 @@ export function bearHead({ mood = 'kind' } = {}) {
   return place(out, 'translate(0 -10)');
 }
 
-export function bear({ pose = 'stand', mood = 'kind' } = {}) {
+export function bear({ pose = 'stand', mood = 'kind', hole = '' } = {}) {
   const head = bearHead({ mood });
   if (pose === 'lie') {
     // the body lowered to the floor, head held up in front, paws stretched out under the chin
@@ -509,6 +510,8 @@ export function bear({ pose = 'stand', mood = 'kind' } = {}) {
     },
     'translate(0 -10)',
   );
+  // hole: a patch (in the bear's frame) left out of his fur, to show something underneath
+  if (hole) for (const w of upper.washes.slice(0, 2)) Object.assign(w, { d: w.d + hole, rule: 'evenodd' });
   return merge(...far, upper, ...near, { fine: [toeMarks] }, head);
 }
 
@@ -612,4 +615,11 @@ export function sparkles(list, c = PAL.ochre) {
 export function snowflakes(list) {
   const d = list.map(([x, y, r]) => dot(x, y, r)).join('');
   return { once: [d], whites: [d] };
+}
+
+/** Snow-White's little scissors, the finger loops at (0,0) and the blades pointing left, open. */
+export function scissors() {
+  const loops = oval(2, -3, 3.4, 2.6) + oval(2, 3, 3.4, 2.6);
+  const blades = 'M-1 -2L-18 -6L-17 -4L-1 0ZM-1 2L-18 6L-17 4L-1 0Z';
+  return { lines: [loops, blades], washes: [{ c: PAL.slate, o: 0.6, d: blades }, { c: PAL.red, o: 0.85, d: loops }] };
 }

@@ -226,7 +226,6 @@ const dTail = limb([[40, -56, 8], [52, -66, 7], [58, -80, 5], [54, -92, 3]]);
 const dTailFeather = 'M50 -62l5 4M55 -72l5 2M57 -82l5 0';
 export function dog() {
   const legsFar = dLegsFar.map((d) => `${d}Z`).join('');
-  const legsNear = dLegsNear.map((d) => `${d}Z`).join('');
   return {
     lines: [...dLegsFar, dTail, dBody, ...dLegsNear, dHead, dMuzzle, dEar],
     fine: [

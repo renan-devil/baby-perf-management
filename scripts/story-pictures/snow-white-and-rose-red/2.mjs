@@ -1,5 +1,5 @@
-import { PAL, hatch } from '../lib.mjs';
-import { bearHead, compose, mirror, place, sister, snowflakes } from './characters.mjs';
+import { PAL, hatch, transformPath } from '../lib.mjs';
+import { bearHead, compose, mirror, oval, place, sister, snowflakes } from './characters.mjs';
 
 // Snow-White and Rose-Red, 2: one snowy winter evening, Rose-Red opens the door, and a big black
 // bear pushes his great furry head in! Rose-Red jumps back with her hands up, and Snow-White, behind
@@ -13,6 +13,8 @@ const jambL = 'M252 42L252 96M252 224L252 282';
 const lintel = 'M246 40L368 40';
 const jambR = 'M362 40L362 282';
 const opening = 'M252 40L362 40L362 282L252 282Z';
+// the bear's head (in the bear's own frame) cut out of the dark doorway, so his head is one colour
+const headHole = transformPath(oval(-84, -52, 28, 27) + oval(-100, -80, 9.5, 9.5) + oval(-72, -83, 9.5, 9.5), HEAD);
 const leaf = 'M362 44L394 20L394 298L362 282Z';
 const floor = 'M0 282C80 280 180 283 252 282';
 // the bear's shoulder and one front paw, still outside in the snow
@@ -27,8 +29,8 @@ export default compose({
   washes: [
     { c: PAL.ochre, o: 0.18, d: 'M0 14C80 10 180 12 246 14L246 282L0 282Z' },
     { c: PAL.terracotta, o: 0.28, d: 'M0 282C80 280 180 283 252 282L252 298L0 298Z' },
-    { c: PAL.slate, o: 0.5, d: opening },
-    { c: PAL.ink, o: 0.2, d: opening },
+    { c: PAL.slate, o: 0.5, d: opening + headHole, rule: 'evenodd' },
+    { c: PAL.ink, o: 0.2, d: opening + headHole, rule: 'evenodd' },
     { c: PAL.terracotta, o: 0.75, d: leaf },
     { c: PAL.slate, o: 0.7, d: shoulderFill },
     { c: PAL.ink, o: 0.3, d: shoulderFill },
