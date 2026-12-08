@@ -126,7 +126,8 @@ function cutBelow(pts, y) {
 /**
  * sk: { hip, sh, shW, hipW, armK, legK, armW, legW }; head: a part placed with its centre at headAt;
  * garment: a part (body clothes) with its hem at y = hem; arms ['down', 'wave'] (our left, our right)
- * or explicit centreline offsets; legs likewise. lean (degrees) turns everything above the hips.
+ * or explicit centreline offsets; legs likewise. lean (degrees) turns everything above the hips (or
+ * above the hem, for a coat or a dress).
  */
 function figure({ sk, head, headAt, garment, hem, arms = ['down', 'down'], legs = ['stand', 'stand'], sleeve, sleeveO = 0.6, trouser, boot = PAL.terracotta, lean = 0, front = null, shoes = 'boot' }) {
   const legParts = legs.map((l, i) => {
@@ -156,7 +157,8 @@ function figure({ sk, head, headAt, garment, hem, arms = ['down', 'down'], legs 
     ]);
     return arm(pts, sleeve, sleeveO, sk.armW * 0.6);
   });
-  const L = `rotate(${lean} 0 ${sk.hip})`;
+  // a long garment bends at its hem (as if at the knees), so the legs below it stay joined on
+  const L = `rotate(${lean} 0 ${hem != null && hem > sk.hip ? hem : sk.hip})`;
   const upper = merge(armParts[0], garment, front ?? {}, armParts[1], place(head, `translate(${headAt[0]} ${headAt[1]})`));
   return merge(...legParts, place(upper, L));
 }
@@ -254,6 +256,7 @@ const ST = { hip: -80, sh: -140, shW: 12, hipW: 6, armK: 1.15, legK: 1.25, armW:
 export const STRANGER_HEAD = [0, -158];
 export const STRANGER_BRIM = [28, -170];
 export const strangerHand = (a = 'reach', side = 1) => handAt(ST, a, side);
+export const STRANGER_BEND = [0, -34];
 export function strangerHead(who = 'hat', { mood = 'wow', look = 0 } = {}) {
   const r = 13;
   const fc = oval(0, 0, r - 1, r + 2);
@@ -348,7 +351,7 @@ export function robber(who = 'grey', { mood = 'grin', look = 0, arms = ['creep',
   };
   const fig = figure({ sk: RB, head: robberHead(who, { mood, look }), headAt: ROBBER_HEAD, garment, hem: -46, arms, legs, sleeve: who === 'grey' ? PAL.slate : PAL.green, sleeveO: 0.6, trouser: PAL.ink, boot: PAL.ink, lean });
   if (!withSack) return fig;
-  return merge(place(sack(), `rotate(${lean} 0 ${RB.hip}) translate(-6 -84) rotate(-20) scale(1.3)`), fig);
+  return merge(place(sack(), `rotate(${lean} 0 ${RB.hip}) translate(30 -70) rotate(16) scale(1.1)`), fig);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -484,8 +487,9 @@ export const HEAD_EAR = [-6, -46];
 const earT = (k) => `translate(-7 -26) scale(${k}) translate(7 26)`;
 /** Where the ear's hollow is when the ear is drawn k times bigger (horseHead({ ear: k })). */
 export const headEar = (k = 1) => at(...HEAD_EAR, earT(k));
-const H_HEAD_T = 'translate(90 -166) rotate(2) scale(1.3)';
-export function horseHead({ earOpen = false, ear: k = 1 } = {}) {
+const H_HEAD_T = 'translate(106 -196) rotate(4) scale(1.3)';
+const BODY_EAR = 0.75;
+export function horseHead({ earOpen = false, ear: k = BODY_EAR } = {}) {
   const head = 'M-14 -30C2 -30 16 -18 30 -2C38 6 46 12 48 22C50 34 42 40 34 38C26 36 20 30 12 28C2 30 -12 28 -20 18C-26 8 -26 -6 -24 -16C-22 -24 -18 -30 -14 -30Z';
   const cheek = 'M-2 24C-16 18 -16 0 -4 -4';
   // the far ear behind, the near ear in front (a big cup, its hollow facing us)
@@ -520,15 +524,15 @@ export function horseHead({ earOpen = false, ear: k = 1 } = {}) {
     glints: [dot(7.2, -9, 0.9)],
   };
 }
-export const HORSE_EAR = at(...HEAD_EAR, H_HEAD_T);
+export const HORSE_EAR = at(...headEar(BODY_EAR), H_HEAD_T);
 export function horse() {
   // drawn in a shallow frame, then stretched down into a deep barrel on shorter, sturdier legs
   const T = 'translate(0 -70) scale(1 1.3) translate(0 78)';
   const tp = (d) => transformPath(d, T);
   const body = tp('M-74 -112C-76 -128 -58 -134 -28 -132C2 -130 26 -134 42 -128C58 -120 60 -98 52 -86C42 -76 16 -78 -10 -78C-38 -78 -60 -78 -70 -90C-74 -96 -74 -104 -74 -112Z');
-  const neck = 'M34 -150C52 -168 66 -184 80 -196M92 -150C80 -130 66 -110 56 -96';
-  const neckWash = 'M34 -150C52 -168 66 -184 80 -196L96 -176L92 -150C80 -130 66 -110 56 -96L36 -110Z';
-  const mane = 'M80 -200C64 -192 52 -178 42 -164C38 -158 34 -152 30 -146C38 -148 42 -154 46 -158C48 -152 54 -158 56 -166C60 -162 63 -168 64 -176C68 -174 70 -182 72 -188C76 -188 78 -194 80 -200Z';
+  const neck = 'M34 -146C48 -170 60 -192 74 -210M86 -164C80 -136 66 -112 56 -96';
+  const neckWash = 'M34 -146C48 -170 60 -192 74 -210L90 -196L86 -164C80 -136 66 -112 56 -96L36 -110Z';
+  const mane = 'M76 -218C60 -208 48 -190 40 -174C36 -164 32 -154 28 -144C36 -146 40 -154 42 -160C46 -154 50 -162 52 -170C56 -166 58 -174 60 -182C64 -180 66 -188 68 -196C72 -194 74 -204 76 -210Z';
   const tail = tp('M-72 -118C-86 -112 -92 -94 -92 -64C-86 -72 -82 -76 -80 -70C-80 -86 -76 -102 -70 -110Z');
   const legPts = [
     [[30, -84, 18], [34, -44, 14], [38, -8, 12]],
@@ -541,7 +545,7 @@ export function horse() {
     const [x, y] = p[p.length - 1];
     return oval(x + 1, y + 3, 8, 5);
   });
-  const collar = 'M40 -160C54 -166 66 -150 68 -126C70 -110 66 -102 58 -104C56 -122 50 -140 34 -150Z';
+  const collar = 'M40 -158C54 -162 66 -146 68 -124C70 -110 66 -102 58 -104C56 -122 50 -138 34 -148Z';
   const band = tp('M-10 -132L2 -132L4 -78L-8 -78Z');
   const h = place(horseHead(), H_HEAD_T);
   return merge(
@@ -549,8 +553,10 @@ export function horse() {
       lines: [tail, legs[0], legs[2], body, neck, legs[1], legs[3], mane, collar, band],
       fine: [...hooves, tp('M-54 -96q16 10 40 10')],
       washes: [
-        { c: PAL.terracotta, o: 0.78, d: `${body}Z${neckWash}${closed(legs)}` },
-        { c: PAL.ink, o: 0.16, d: `${body}Z${neckWash}${closed(legs)}` },
+        { c: PAL.terracotta, o: 0.78, d: closed(legs) },
+        { c: PAL.ink, o: 0.16, d: closed(legs) },
+        { c: PAL.terracotta, o: 0.78, d: `${body}Z${neckWash}` },
+        { c: PAL.ink, o: 0.16, d: `${body}Z${neckWash}` },
         { c: PAL.ink, o: 0.18, d: closed([legs[0], legs[2]]) },
         { c: PAL.ink, o: 0.55, d: `${mane}${tail}` },
         { c: PAL.slate, o: 0.6, d: `${mane}${tail}` },
@@ -596,7 +602,7 @@ export function cart() {
 // spiral shell, ochre and terracotta, about 60 long and 46 tall.
 // =============================================================================================
 export const SHELL_MOUTH = [22, -20];
-export function snailShell() {
+export function snailShell({ empty = true } = {}) {
   const shell = 'M30 -6C26 2 -10 4 -26 -6C-36 -16 -32 -38 -14 -44C4 -50 22 -40 26 -26C28 -20 30 -12 30 -6Z';
   const mouth = 'M14 -4C8 -10 10 -32 22 -34C30 -30 32 -12 28 -4C24 0 18 0 14 -4Z';
   const spiral = 'M-4 -22C-4 -28 4 -28 4 -22C4 -14 -10 -14 -10 -22C-10 -34 10 -34 12 -22';
@@ -606,7 +612,7 @@ export function snailShell() {
     washes: [
       { c: PAL.ochre, o: 0.8, d: shell },
       { c: PAL.terracotta, o: 0.5, d: 'M-4 -22C-4 -28 4 -28 4 -22C4 -14 -10 -14 -10 -22C-10 -34 10 -34 12 -22C14 -10 -2 -6 -14 -12C-24 -20 -18 -40 -2 -40C-22 -42 -30 -20 -18 -10C-6 0 18 -6 12 -22Z' },
-      { c: PAL.ink, o: 0.7, d: mouth },
+      { c: PAL.ink, o: empty ? 0.7 : 0.3, d: mouth },
     ],
   };
 }
@@ -616,31 +622,38 @@ export function snailShell() {
 // out towards us: a grey head with big ears (Tom rides in the near one, WOLF_EAR, on our right), a
 // yellow eye rolled in alarm, and a huge round tummy jammed in the hole, his front paws dangling.
 // =============================================================================================
-export const WOLF_EAR = [30, -66];
+export const WOLF_EAR = [28, -70];
 export function fatWolf() {
   const tummy = oval(0, 6, 46, 40);
-  const head = 'M-26 -34C-30 -54 -14 -66 2 -66C18 -66 32 -54 28 -36C26 -24 18 -16 2 -16C-14 -16 -24 -22 -26 -34Z';
-  const snout = 'M-6 -32C-10 -22 -6 -8 2 -6C10 -8 14 -22 10 -32C6 -36 -2 -36 -6 -32Z';
-  const earL = 'M-20 -54L-30 -84L-6 -64Z';
-  const earR = 'M14 -64L34 -84L26 -52Z';
-  const earLIn = 'M-20 -58L-25 -76L-11 -63Z';
-  const earRIn = 'M17 -63L30 -76L24 -56Z';
+  // a long-snouted grey head seen from the front, with shaggy cheeks
+  const head = 'M-22 -52C-20 -66 -8 -72 2 -72C12 -72 24 -66 26 -52C32 -48 36 -40 30 -34C34 -30 30 -24 24 -24C20 -18 12 -16 2 -16C-8 -16 -16 -18 -20 -24C-26 -24 -30 -30 -26 -34C-32 -40 -28 -48 -22 -52Z';
+  const snout = 'M-7 -40C-10 -28 -9 -14 2 -8C13 -14 14 -28 11 -40C8 -46 -4 -46 -7 -40Z';
+  const earL = 'M-20 -58L-36 -96L-6 -70Z';
+  const earR = 'M8 -70L50 -104L28 -54Z';
+  const earLIn = 'M-20 -62L-30 -86L-11 -68Z';
+  const earRIn = 'M13 -69L42 -93L27 -60Z';
   const pawL = limb([[-30, 22, 12], [-36, 44, 10], [-34, 58, 10]]);
   const pawR = limb([[30, 22, 12], [36, 44, 10], [34, 58, 10]]);
-  const eye = (x) => oval(x, -44, 5.2, 5.6);
-  const brows = 'M-18 -54L-6 -50M18 -54L6 -50';
-  const fur = 'M-30 -8l-6 -2M30 -8l6 -2M-38 20l-6 2M38 20l6 2';
+  const eye = (x) => oval(x, -48, 5, 5.4);
+  // worried brows, tilted up in the middle
+  const brows = 'M-18 -56L-6 -59M20 -56L8 -59';
+  const mouth = 'M-4 -13C-2 -7 6 -7 8 -13C4 -11 0 -11 -4 -13Z';
+  const fur = 'M-30 -8l-6 -2M30 -8l6 -2M-38 20l-6 2M38 20l6 2M-28 -36l-6 2M32 -36l6 2';
   return {
     lines: [tummy, pawL, pawR, earL, earR, head, snout],
-    fine: [eye(-10), eye(10), brows, fur, 'M2 -12C-2 -10 -4 -10 -6 -12M2 -12C6 -10 8 -10 10 -12', 'M-8 -20C-4 -16 8 -16 12 -20', 'M-40 52l3 4M-34 54l0 5M30 54l0 5M36 52l-2 4'],
+    fine: [eye(-10), eye(12), brows, fur, mouth, 'M-40 52l3 4M-34 54l0 5M30 54l0 5M36 52l-2 4'],
     washes: [
-      { c: PAL.slate, o: 0.62, d: tummy + closed([pawL, pawR]) + head + earL + earR },
-      { c: PAL.grey, o: 0.55, d: oval(0, 12, 28, 24) + snout },
+      { c: PAL.slate, o: 0.62, d: tummy },
+      { c: PAL.slate, o: 0.62, d: closed([pawL, pawR]) },
+      { c: PAL.slate, o: 0.62, d: head + earL + earR },
+      { c: PAL.grey, o: 0.55, d: oval(0, 12, 28, 24) },
+      { c: PAL.grey, o: 0.6, d: snout },
       { c: PAL.rose, o: 0.6, d: earLIn + earRIn },
-      { c: PAL.ochre, o: 1, d: eye(-10) + eye(10) },
+      { c: PAL.ochre, o: 1, d: eye(-10) + eye(12) },
+      { c: PAL.red, o: 0.8, d: mouth },
     ],
-    fills: [oval(2, -30, 4, 3), dot(-11, -46, 2), dot(9, -46, 2)],
-    glints: [dot(1, -31, 1)],
+    fills: [oval(2, -21, 4.5, 3.2), dot(-9, -47, 2), dot(13, -47, 2)],
+    glints: [dot(1, -22, 1)],
   };
 }
 
