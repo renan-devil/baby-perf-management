@@ -36,9 +36,9 @@ On Thursday Jack worked for a butcher, and the butcher gave him a big ham. Jack 
 
 “I’ll do that next time,” said Jack.
 
-![Jack carries a donkey on his shoulders, and a girl at a window laughs and laughs.](picture-5.svg)
-
 On Friday Jack worked for a miller, and the miller gave him… a donkey! Jack remembered what his mother had said. He took a deep breath, bent down, and — *hup!* — he lifted the donkey onto his shoulders. And off he went, wobbling down the road, with the donkey’s legs sticking up in the air. *Hee-haw!*
+
+![Jack carries a donkey on his shoulders, and a girl at a window laughs and laughs.](picture-5.svg)
 
 Now, in a big house on that road lived a rich man’s daughter who was very sad. She had never laughed, not once in her whole life. The doctors had said: “If someone can make her laugh, she will be well.”
 

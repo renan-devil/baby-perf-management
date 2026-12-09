@@ -36,9 +36,9 @@ Na quinta-feira, o Jack foi trabalhar para um talhante, e o talhante deu-lhe um 
 
 — Para a próxima faço assim — disse o Jack.
 
-![O Jack leva um burro aos ombros, e uma rapariga à janela ri às gargalhadas.](picture-5.svg)
-
 Na sexta-feira, o Jack foi trabalhar para um moleiro, e o moleiro deu-lhe… um burro! O Jack lembrou-se do que a mãe tinha dito. Respirou fundo, baixou-se e — *upa!* — pôs o burro aos ombros. E lá foi ele pela estrada fora, todo a cambalear, com as patas do burro no ar. *Ió-ió!*
+
+![O Jack leva um burro aos ombros, e uma rapariga à janela ri às gargalhadas.](picture-5.svg)
 
 Ora, numa casa grande à beira daquela estrada, vivia a filha de um homem rico, que andava muito triste. Nunca se tinha rido, nem uma única vez em toda a vida. Os médicos tinham dito: — Se alguém a fizer rir, ela fica boa.
 

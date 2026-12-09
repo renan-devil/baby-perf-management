@@ -103,8 +103,8 @@ export const KID_ARMS = {
   ],
   // both hands at the mouth (breathing on them)
   breathe: [
-    [[-13, -60, 7], [-18, -52, 6.5], [-5, -63, 6]],
-    [[13, -60, 7], [18, -52, 6.5], [5, -63, 6]],
+    [[-13, -60, 7], [-19, -54, 6.5], [-5, -66, 6]],
+    [[13, -60, 7], [19, -54, 6.5], [5, -66, 6]],
   ],
 };
 // Kai's legs start at the hips (±6,-36); Gerda's under her skirt (±6,-18). sit: dangling from a seat.
@@ -175,7 +175,7 @@ export function kaiHead({ mood = 'happy', cold = false } = {}) {
     lines: [KID_FACE, KAI_HAIR],
     fine: [kaiTuft, kaiStrands, kidEars, kidNose, ...m.fine],
     washes: [
-      { c: cold ? PAL.sky : PAL.rose, o: cold ? 0.45 : 0.3, d: kidFaceFill },
+      { c: cold ? PAL.sky : PAL.rose, o: cold ? 0.32 : 0.3, d: kidFaceFill },
       { c: PAL.ochre, o: 0.85, d: KAI_HAIR + Z(kaiTuft) },
       { c: PAL.terracotta, o: 0.2, d: KAI_HAIR + Z(kaiTuft) },
       ...(cold ? [{ c: PAL.slate, o: 0.25, d: cheeks }] : [{ c: PAL.rose, o: 0.6, d: cheeks }]),
@@ -250,6 +250,7 @@ export function robberGirl({ mood = 'grin', arms = KID_ARMS.down } = {}) {
       { c: PAL.rose, o: 0.35, d: kidFaceFill },
       { c: PAL.slate, o: 0.75, d: hair },
       { c: PAL.terracotta, o: 0.35, d: hair },
+      { c: PAL.ink, o: 0.3, d: hair },
       { c: PAL.rose, o: 0.6, d: cheeks },
       ...m.washes,
     ],
@@ -447,8 +448,8 @@ export function reindeer({ gallop = true } = {}) {
   });
   const all = body + Z(tail) + legs.map(Z).join('');
   return {
-    lines: [...legs, body, tail, ear],
-    fine: [ruff, antler, nose, ...hooves, 'M82 -126q2 2 0 4'],
+    lines: [...legs, body, tail, ear, antler],
+    fine: [ruff, nose, ...hooves, 'M82 -126q2 2 0 4'],
     washes: [
       { c: PAL.terracotta, o: 0.6, d: all + Z(ear) },
       { c: PAL.grey, o: 0.5, d: all },
@@ -505,9 +506,9 @@ export function helper({ mood = 'happy' } = {}) {
     lines: [puff],
     fine: [arms, m],
     washes: [
-      { c: PAL.ochre, o: 0.22, d: glow },
-      { c: PAL.ochre, o: 0.55, d: puff },
-      { c: PAL.rose, o: 0.35, d: puff },
+      { c: PAL.ochre, o: 0.3, d: glow },
+      { c: PAL.ochre, o: 0.4, d: puff },
+      { c: PAL.rose, o: 0.2, d: puff },
       { c: PAL.rose, o: 0.6, d: dot(-7, 2, 1.8) + dot(7, 2, 1.8) },
     ],
     fills: mood === 'shut' ? [] : [dot(-4, -2, 1.4), dot(4, -2, 1.4)],

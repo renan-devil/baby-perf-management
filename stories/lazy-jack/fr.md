@@ -36,9 +36,9 @@ Le jeudi, Jack travailla chez un boucher, et le boucher lui donna un gros jambon
 
 « Je ferai comme ça la prochaine fois », dit Jack.
 
-![Jack porte un âne sur ses épaules, et une jeune fille à sa fenêtre rit aux éclats.](picture-5.svg)
-
 Le vendredi, Jack travailla chez un meunier, et le meunier lui donna… un âne ! Jack se souvint de ce qu’avait dit sa mère. Il prit une grande inspiration, se pencha et — *hop !* — il souleva l’âne sur ses épaules. Et le voilà parti sur la route, tout vacillant, avec les pattes de l’âne en l’air. *Hi-han !*
+
+![Jack porte un âne sur ses épaules, et une jeune fille à sa fenêtre rit aux éclats.](picture-5.svg)
 
 Or, dans une grande maison au bord de cette route, vivait la fille d’un homme riche, qui était très triste. Elle n’avait jamais ri, pas une seule fois de toute sa vie. Les médecins avaient dit : « Si quelqu’un la fait rire, elle guérira. »
 
