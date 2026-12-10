@@ -44,7 +44,7 @@ const bird = {
   fills: [dot(8, -13, 1)],
 };
 // a song: two little notes
-const notes = 'M300 140l0 -12l6 -2l0 12M300 140c-3 0 -4 3 -1 3c3 0 3 -3 1 -3M306 138c-3 0 -4 3 -1 3c3 0 3 -3 1 -3M318 128l0 -12M318 128c-3 0 -4 3 -1 3c3 0 3 -3 1 -3M318 116l5 3';
+const notes = 'M322 128l0 -12l6 -2l0 12M322 128c-3 0 -4 3 -1 3c3 0 3 -3 1 -3M328 126c-3 0 -4 3 -1 3c3 0 3 -3 1 -3M340 116l0 -12M340 116c-3 0 -4 3 -1 3c3 0 3 -3 1 -3M340 104l5 3';
 
 export default compose({
   title: 'The Blue Fairy and the long nose',
@@ -53,8 +53,8 @@ export default compose({
   lines: [ground],
   fine: [notes, tufts([[20, 280], [180, 278], [330, 278], [380, 280]], 9, 5), hatch(150, 290, 360, 290, 8, 6, 170, 3)],
   parts: [
-    place(fairy, 'translate(92 280) scale(1.22)'),
-    sparkles([[176, 96, 5], [148, 70, 4], [186, 66, 3.4]]),
+    place(fairy, 'translate(86 280) scale(1.42)'),
+    sparkles([[192, 72, 5], [150, 46, 4], [186, 40, 3.4]]),
     place(
       pinocchio({
         mood: 'worried',
@@ -65,8 +65,8 @@ export default compose({
           [[11, -63, 5.2], [22, -68, 4.2], [30, -78, 4.2]],
         ],
       }),
-      'translate(214 280) scale(1.15)',
+      'translate(222 280) scale(1.36)',
     ),
-    place(bird, 'translate(286 186)'),
+    place(bird, 'translate(306 172) scale(1.2)'),
   ],
 });

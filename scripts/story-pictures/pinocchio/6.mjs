@@ -1,5 +1,5 @@
 import { PAL, hatch } from '../lib.mjs';
-import { compose, dot, f, oval, pinocchio, place } from './characters.mjs';
+import { compose, f, oval, pinocchio, place } from './characters.mjs';
 
 // Pinocchio, 6: in the Land of Toys, where nobody ever goes to school, Pinocchio feels something
 // odd on his head: two long, furry grey donkey ears have sprouted through his cap! He clutches his
@@ -46,7 +46,7 @@ export default compose({
   ],
   whites: 'M48 242C60 236 76 236 84 242C86 246 87 254 85 258C74 264 60 264 47 258C45 254 46 246 48 242Z',
   lines: [ground, string, ball, drum, top],
-  fine: [flags.map((fl) => fl.d).join(''), ballStripes, drumTop, drumZig, sticks, topStem, spin, shock, 'M352 214q10 4 22 0M350 226q12 4 26 0', hatch(110, 284, 280, 284, 8, 6, 170, 2), dot(340, 214, 0.1)],
+  fine: [flags.map((fl) => fl.d).join(''), ballStripes, drumTop, drumZig, sticks, topStem, spin, shock, 'M352 214q10 4 22 0M350 226q12 4 26 0', hatch(110, 284, 280, 284, 8, 6, 170, 2)],
   parts: [
     place(
       pinocchio({

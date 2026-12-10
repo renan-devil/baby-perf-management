@@ -19,12 +19,12 @@ const flake = (x, y, s = 3.2) => {
 const flakes = [[30, 40], [80, 90], [140, 30], [200, 70], [250, 24], [320, 60], [372, 110], [350, 30], [40, 160], [300, 150], [190, 130], [380, 200], [20, 230], [240, 110], [170, 92]];
 
 // the schoolbook: a red cover with an ochre label, held out between them
-const book = 'M180 180L206 176L208 202L182 206Z';
-const label = 'M186 186L200 184L201 192L187 194Z';
-const spine = 'M180 180C178 188 179 198 182 206';
+const book = 'M184 166L210 162L212 188L186 192Z';
+const label = 'M190 172L204 170L205 178L191 180Z';
+const spine = 'M184 166C182 174 183 184 186 192';
 
 // shivers around Geppetto in the cold air
-const shiver = 'M60 150l-6 -3M58 160l-7 0M60 170l-6 3M148 112l6 -3M150 122l7 0M148 132l6 3';
+const shiver = 'M60 130l-6 -3M58 140l-7 0M60 150l-6 3M144 96l6 -3M146 106l7 0M144 116l6 3';
 
 export default compose({
   title: 'A schoolbook in the snow',
@@ -50,7 +50,7 @@ export default compose({
           [[17, -94, 9], [30, -86, 8], [44, -78, 7.5], [50, -76, 7.5]],
         ],
       }),
-      'translate(116 278) scale(1.3)',
+      'translate(108 280) scale(1.5)',
     ),
     place(
       pinocchio({
@@ -62,7 +62,7 @@ export default compose({
           [[11, -63, 5.2], [22, -68, 4.2], [26, -84, 4.2]],
         ],
       }),
-      'translate(238 276) scale(1.1)',
+      'translate(254 278) scale(1.3)',
     ),
   ],
 });

@@ -1,4 +1,4 @@
-import { PAL, hatch, paths, transformPath, tufts } from '../lib.mjs';
+import { PAL, paths, transformPath, tufts } from '../lib.mjs';
 import { bobble, creases, hat, hatBrim, mountain, mountainWash, shakes, wool } from './1.mjs';
 
 // The Mountain That Rumbled, 2: the animals wait in a row at its foot, wide-eyed (a rabbit, the old owl

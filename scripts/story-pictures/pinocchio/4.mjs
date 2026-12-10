@@ -1,7 +1,7 @@
 import { PAL, hatch, tufts } from '../lib.mjs';
 import { coin, compose, dot, limb, oval, pinocchio, place } from './characters.mjs';
 
-// Pinocchio, 4: in the Field of Miracles, Pinocchio kneels and drops his gold coins into a little
+// Pinocchio, 4: in the Field of Miracles, Pinocchio crouches and drops his gold coins into a little
 // hole, hoping they will grow into a money tree. The Fox and the Cat stand close by, smiling their
 // slyest smiles: the Fox points ("Yes, yes, just there!") and the Cat rubs her paws.
 const ground = 'M0 262C120 258 280 258 400 262';
@@ -26,7 +26,7 @@ const fPaw = 'M36 -49C40 -48 48 -44 50 -41C47 -40 40 -42 37 -43Z';
 const fFace = 'M5 -95q4 -3 9 -0.6M20 -82q8 3 15 -2M-6 -98l-2 -10M8 -103l2 -12';
 const fox = {
   lines: [fTail, fBody, fHead, fEars, fLegs, fArm, fArm2],
-  fine: [fBelly, fCheek, fTip, fPaw, fFace, dot(9, -92, 0.1)],
+  fine: [fBelly, fCheek, fTip, fPaw, fFace],
   washes: [{ c: PAL.terracotta, o: 0.85, d: `${fTail}${fBody}${fHead}${fEars}${fLegs}${fArm}Z${fArm2}Z${fPaw}` }, { c: PAL.ink, o: 0.55, d: dot(37, -84.5, 2.4) }],
   whites: [fBelly, fCheek, fTip],
   fills: [dot(10, -92, 1.5), dot(37, -84.5, 2.4)],

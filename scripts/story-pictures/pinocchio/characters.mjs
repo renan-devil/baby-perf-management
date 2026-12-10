@@ -294,13 +294,3 @@ export function coin(r = 4.5) {
   const d = oval(0, 0, r, r);
   return { fine: [d, oval(0, 0, r * 0.55, r * 0.55)], washes: [{ c: PAL.ochre, o: 0.95, d }], glints: [oval(-r * 0.4, -r * 0.4, r * 0.18, r * 0.18)] };
 }
-
-/** A little sleeping/sneezing spray of droplets and puffs around (x, y), direction dir (1 right). */
-export function puffs(x, y, dir = 1, s = 1) {
-  const d = [
-    `M${f(x)} ${f(y)}l${f(dir * 16 * s)} ${f(-8 * s)}`,
-    `M${f(x)} ${f(y + 4 * s)}l${f(dir * 20 * s)} 0`,
-    `M${f(x)} ${f(y + 8 * s)}l${f(dir * 16 * s)} ${f(8 * s)}`,
-  ].join('');
-  return d;
-}

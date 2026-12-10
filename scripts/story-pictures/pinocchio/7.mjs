@@ -20,6 +20,11 @@ const holder = 'M326 204C326 210 352 210 352 204Z';
 const flame = 'M339 160C333 168 334 176 339 177C344 176 345 168 339 160Z';
 const shine = 'M339 146l0 -8M324 154l-6 -5M354 154l6 -5M318 170l-8 0M360 170l8 0';
 
+// old fish bones on the floor of the belly
+const bones = (x, y) =>
+  `M${x} ${y}L${x + 34} ${y}M${x + 34} ${y}l8 -6M${x + 34} ${y}l8 6M${x} ${y}c-6 -6 -10 -2 -10 0c0 2 4 6 10 0` +
+  [8, 15, 22, 29].map((d) => `M${x + d} ${y - 7}L${x + d} ${y + 7}`).join('');
+
 // the stool Geppetto sits on
 const stool = 'M226 224L268 224L268 230L226 230ZM230 230L228 268M264 230L266 268';
 
@@ -36,7 +41,7 @@ export default compose({
   after: [{ c: PAL.ochre, o: 0.95, d: flame }, { c: PAL.red, o: 0.5, d: 'M339 166C336 170 336 175 339 176C342 175 342 170 339 166Z' }],
   whites: candle,
   lines: [floor, ribs, tableTop, tableLegs, candle, holder, stool],
-  fine: [flame, shine, hatch(110, 278, 300, 276, 8, 6, 170, 7)],
+  fine: [bones(24, 284), bones(352, 290), flame, shine, hatch(110, 278, 300, 276, 8, 6, 170, 7)],
   parts: [
     place(
       geppetto({
