@@ -8,7 +8,7 @@ import { at, compose, dorothy, dot, heart, munchkin, place, goodWitch } from './
 const ground = 'M0 272C120 268 280 268 400 272';
 
 // Dorothy, on the right of the middle, her head tipped towards the witch
-const DT = 'translate(262 274) scale(1.45)';
+const DT = 'translate(236 274) scale(1.45)';
 const forehead = at(-9, -104, `${DT} translate(0 -92) rotate(-14) translate(0 92)`);
 
 // the Good Witch, on the left, leans over to her (bend, reach) with her head tipped (tilt): she
@@ -35,10 +35,10 @@ export default compose({
     { c: PAL.green, o: 0.45, d: 'M0 270C120 266 280 266 400 270L400 300L0 300Z' },
     { c: PAL.red, o: 0.7, d: flowers.map(([x, y]) => dot(x, y, 3.2)).join('') },
     { c: PAL.ochre, o: 0.9, d: dot(24, 282, 1.2) + dot(150, 294, 1.2) },
-    { c: PAL.rose, o: 0.8, d: heart(262, 96, 5) + heart(280, 78, 4) },
+    { c: PAL.rose, o: 0.8, d: heart(250, 88, 5) + heart(268, 70, 4) },
   ],
   lines: [ground],
-  fine: [tufts([[110, 272], [236, 274], [330, 274]], 8, 5), heart(262, 96, 5), heart(280, 78, 4), hatch(10, 290, 380, 292, 10, 5, 170, 3)],
+  fine: [tufts([[110, 272], [236, 274], [330, 274]], 8, 5), heart(250, 88, 5), heart(268, 70, 4), hatch(10, 290, 380, 292, 10, 5, 170, 3)],
   parts: [
     place(
       goodWitch({
@@ -66,7 +66,7 @@ export default compose({
       }),
       DT,
     ),
-    place(munchkin({ mood: 'laugh', look: -1, arms: [[[-10, -44, 6], [-16, -50, 5.4], [-20, -62, 5.2]], [[10, -44, 6], [14, -34, 5.4], [16, -24, 5.2]]] }), 'translate(330 276) scale(1.45)'),
-    place(munchkin({ mood: 'happy', look: -1, beard: false, tilt: -6 }), 'translate(378 282) scale(1.32)'),
+    place(munchkin({ mood: 'laugh', look: 1, arms: [[[-10, -44, 6], [-14, -34, 5.4], [-16, -24, 5.2]], [[10, -44, 6], [16, -50, 5.4], [20, -62, 5.2]]] }), 'translate(60 278) scale(1.45)'),
+    place(munchkin({ mood: 'happy', look: -1, beard: false, tilt: -6, arms: [[[-10, -44, 6], [-18, -40, 5.4], [-24, -46, 5.2]], [[10, -44, 6], [14, -34, 5.4], [16, -24, 5.2]]] }), 'translate(322 278) scale(1.45)'),
   ],
 });
