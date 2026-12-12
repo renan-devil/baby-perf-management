@@ -2,8 +2,8 @@ import { PAL, hatch, rays, tufts } from '../lib.mjs';
 import { HORSE_IN_SHAFTS, TOAD_ARMS, caravan, compose, dot, horse, place, toad } from './characters.mjs';
 
 // Mr Toad and the Open Road, 1 (cover): Mr Toad, in his checked coat, waves happily from the steps
-// of his bright yellow caravan, and the old grey horse stands ready in the shafts. The characters
-// are drawn once in characters.mjs and placed with the same transforms style in every picture.
+// of his bright yellow caravan, and the old grey horse stands ready in the shafts. All the
+// characters are drawn once in characters.mjs and placed with transforms in every picture.
 const CT = 'translate(153 258)';
 const HT = `${CT} translate(${HORSE_IN_SHAFTS} 0)`;
 // Toad stands on the little step at the back of the caravan

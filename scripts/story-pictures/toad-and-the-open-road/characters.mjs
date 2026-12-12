@@ -726,7 +726,8 @@ export function caravan({ shafts = 'up', door = 'shut', window = true, broken = 
     ],
     fills: [...(open ? [] : [dot(-45, -79, 1.3)])],
   };
-  const wheels = CARAVAN_WHEELS.map(([x, y, r], i) => wheel(x, y, r, { broken: broken && i === 1 }));
+  // broken: the front wheel has come off (a scene draws it lying on the road)
+  const wheels = CARAVAN_WHEELS.filter((_, i) => !(broken && i === 1)).map(([x, y, r]) => wheel(x, y, r));
   return merge(body, ...wheels);
 }
 /** Where the shafts end (level), for the horse. */

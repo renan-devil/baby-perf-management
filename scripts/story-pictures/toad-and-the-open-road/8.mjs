@@ -20,7 +20,6 @@ const poop = [0, 1, 2].map((i) => {
 const speed = 'M226 228L262 228M236 240L276 240M230 216L252 216';
 const fright = `M${hx - 14} ${hy - 12}l-6 -10M${hx} ${hy - 18}l0 -12M${hx + 14} ${hy - 12}l6 -10M${hx + 24} ${hy}l12 -4`;
 
-const nearEdge = 'M0 296C120 292 280 296 400 292';
 const farEdge = 'M0 214C120 210 280 214 400 208';
 const road = `${farEdge}L400 300L0 300Z`;
 
