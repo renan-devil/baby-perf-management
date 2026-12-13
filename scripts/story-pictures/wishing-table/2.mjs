@@ -3,31 +3,27 @@ import { compose, eldest, goat, place, tailor } from './characters.mjs';
 
 // 2: in the stable, the naughty goat bleats with a sad face ("I didn't find a single leaf!"), and the
 // old tailor frowns and wags his finger at his eldest son, who hangs his head.
-const floor = 'M0 262C90 259 200 264 300 261C340 260 370 262 400 261';
-// the stable: two posts and a beam, a little hay rack on the wall
-const stable = 'M20 262L22 70M34 262L35 70M10 70L390 66M10 82L390 78M372 262L370 66M384 262L384 66';
-const rack = 'M150 112L250 110M152 140L248 138M160 112L162 140M180 112L181 140M200 111L201 139M220 111L220 139M240 110L240 138';
+const floor = 'M0 268C90 265 200 270 300 267C340 266 370 268 400 267';
+// the stable: two posts and a beam
+const stable = 'M10 268L12 50M24 268L25 50M0 50L400 46M0 62L400 58M380 268L378 46M392 268L392 46';
 
 export default compose({
   title: 'The goat tells a fib',
   seed: 402,
   washes: [
-    { c: PAL.ochre, o: 0.32, d: 'M0 258C90 255 200 260 300 257C340 256 370 258 400 257L400 300L0 300Z' },
-    { c: PAL.ochre, o: 0.55, d: 'M20 262L22 70L35 70L34 262ZM10 70L390 66L390 78L10 82ZM372 262L370 66L384 66L384 262Z' },
-    { c: PAL.terracotta, o: 0.35, d: 'M10 70L390 66L390 78L10 82Z' },
-    { c: PAL.ochre, o: 0.4, d: 'M150 112L250 110L248 138L152 140Z' },
+    { c: PAL.ochre, o: 0.32, d: 'M0 264C90 261 200 266 300 263C340 262 370 264 400 263L400 300L0 300Z' },
+    { c: PAL.ochre, o: 0.55, d: 'M10 268L12 50L25 50L24 268ZM0 50L400 46L400 58L0 62ZM380 268L378 46L392 46L392 268Z' },
+    { c: PAL.terracotta, o: 0.35, d: 'M0 50L400 46L400 58L0 62Z' },
   ],
   lines: [floor, stable],
   fine: [
-    rack,
-    hatch(10, 280, 390, 282, 16, 9, 160, 4),
-    hatch(40, 266, 140, 266, 8, 8, 200, 6),
-    hatch(160, 112, 240, 110, 6, 9, 250, 8),
+    hatch(10, 284, 390, 286, 16, 9, 160, 4),
+    hatch(40, 272, 150, 272, 8, 8, 200, 6),
     // "meh-eh-eh!" from the goat's open mouth
-    'M150 120q5 -5 0 -10M158 124q8 -9 0 -18M166 128q11 -13 0 -26',
+    'M184 136q6 -2 5 -9M190 128q10 -4 8 -16M196 120q14 -6 11 -23',
   ],
   parts: [
-    place(goat({ mood: 'bleat', head: 0 }), 'translate(78 262)'),
+    place(goat({ mood: 'bleat', head: 0 }), 'translate(88 268) scale(1.18)'),
     place(
       tailor({
         mood: 'cross',
@@ -38,8 +34,8 @@ export default compose({
           [[18, -106, 10], [34, -112, 9], [48, -122, 9]],
         ],
       }),
-      'translate(222 262) scale(1.05)',
+      'translate(236 268) scale(1.2)',
     ),
-    place(eldest({ mood: 'sad', look: -1.5, tilt: -8 }), 'translate(330 262) scale(1.02)'),
+    place(eldest({ mood: 'sad', look: -1.5, tilt: -8 }), 'translate(334 268) scale(1.16)'),
   ],
 });

@@ -98,23 +98,24 @@ function faceBase(rx = 13, ry = 15) {
 // The old tailor's head: bald and shiny, white tufts over the ears, bushy brows, round spectacles,
 // a white beard and moustache.
 export function tailorHead({ mood = 'happy', look = 0 } = {}) {
-  const tufts = 'M-12 -8C-18 -11 -22 -6 -19 -2C-23 1 -21 6 -16 5C-14 0 -13 -4 -12 -8ZM12 -8C18 -11 22 -6 19 -2C23 1 21 6 16 5C14 0 13 -4 12 -8Z';
-  const beard = 'M-12 3C-14 14 -8 26 0 30C8 26 14 14 12 3C8 8 4 9 0 7C-4 9 -8 8 -12 3Z';
-  const tache = 'M0 6C-4 4 -9 5 -11 8C-7 9 -3 9 0 8C3 9 7 9 11 8C9 5 4 4 0 6Z';
-  const specs = dot(-5, -1, 4.4) + dot(5, -1, 4.4);
-  const m = faceMarks(mood, look, 12, false);
+  const tufts = 'M-12 -8C-17 -10 -20 -6 -18 -2C-20 1 -18 5 -14 4C-13 0 -12 -4 -12 -8ZM12 -8C17 -10 20 -6 18 -2C20 1 18 5 14 4C13 0 12 -4 12 -8Z';
+  const beard = 'M-11 5C-12 14 -6 22 0 25C6 22 12 14 11 5C7 9 3 10 0 9C-3 10 -7 9 -11 5Z';
+  const tache = 'M0 6C-4 4 -8 5 -10 8C-6 9 -3 9 0 8C3 9 6 9 10 8C8 5 4 4 0 6Z';
+  const specs = dot(-5, -1, 4.2) + dot(5, -1, 4.2);
+  const m = faceMarks(mood, look, 13, false);
   return merge(faceBase(), {
-    lines: [tufts, beard],
+    lines: [beard],
     fine: [
+      tufts,
       tache,
       specs,
-      'M-0.6 -1.5q0.6 -1 1.2 0M-9.4 -1.5L-12.5 -3M9.4 -1.5L12.5 -3',
-      'M-5 13q-1 6 1 11M5 13q1 6 -1 11M0 16l0 9',
+      'M-0.8 -1.5q0.8 -1 1.6 0',
+      'M-2 15q0 4 1 7M3 14q1 4 0 6',
       mood === 'cross' || mood === 'sad' ? '' : 'M-10 -8q4 -3 8 -1M2 -9q4 -2 8 1',
       ...m.fine,
     ],
-    washes: [{ c: PAL.grey, o: 0.3, d: tufts + beard }],
-    whites: [beard, specs],
+    washes: [{ c: PAL.grey, o: 0.4, d: tufts }],
+    whites: [beard],
     // an open mouth sits on the white beard, so it is drawn in ink
     fills: [...m.fills, ...m.washes.map((w) => w.d)],
     glints: [...m.glints, 'M-7 -12q4 -3 8 -3.5q-4 1.5 -8 3.5Z'],
@@ -212,7 +213,7 @@ export function innkeeperHead({ mood = 'sly', look = 0 } = {}) {
 // turned by tilt. arms: two limb centrelines from the shoulders (about ±18, -108), each ending in a
 // round hand. legs: a pose name from LEGS or two centrelines from the hips (±9, -60).
 // upper: only the part above y = -58 (behind a table). belly: the innkeeper's round tummy.
-export const HEAD = [0, -130];
+export const HEAD = [0, -134];
 export const ARMS = {
   down: [
     [[-18, -106, 10], [-23, -88, 9], [-25, -70, 9]],
@@ -262,7 +263,7 @@ function body({ shirt, so = 0.6, trousers = PAL.slate, shoes = PAL.terracotta, a
   const torso = belly
     ? 'M-14 -114C-28 -110 -36 -96 -36 -80C-36 -68 -30 -60 -20 -57L20 -57C30 -60 36 -68 36 -80C36 -96 28 -110 14 -114Z'
     : 'M-14 -114C-20 -112 -22 -104 -22 -92C-22 -80 -21 -70 -20 -58L20 -58C21 -70 22 -80 22 -92C22 -104 20 -112 14 -114Z';
-  const top = upper ? transformPath(torso, 'translate(0 0)') : torso;
+  const top = torso;
   const parts = [];
   if (!upper) {
     const L = typeof legs === 'string' ? LEGS[legs] : legs;
@@ -271,10 +272,10 @@ function body({ shirt, so = 0.6, trousers = PAL.slate, shoes = PAL.terracotta, a
       parts.push({ lines: [d], washes: [{ c: trousers, o: 0.62, d: `${d}Z` }] }, shoe(p, shoes));
     }
   }
-  parts.push({ lines: [top], washes: shirt ? [{ c: shirt, o: so, d: top }] : [], whites: shirt ? [] : [top], fine: ['M-4 -114l0 5M4 -114l0 5'] });
+  parts.push({ lines: [top], washes: shirt ? [{ c: shirt, o: so, d: top }] : [], fine: ['M-4 -114l0 5M4 -114l0 5'] });
   parts.push(...extra);
   for (const a of arms) parts.push(arm(a, shirt ?? PAL.grey, shirt ? so : 0.25));
-  parts.push(place(head, `translate(${HEAD[0]} ${HEAD[1]}) rotate(${tilt})`));
+  parts.push(place(head, `translate(${HEAD[0]} ${HEAD[1]}) rotate(${tilt}) scale(1.25)`));
   return merge(...parts);
 }
 
@@ -330,8 +331,25 @@ export function youngest({ mood = 'happy', look = 0, tilt = 0, arms = ARMS.down,
   });
 }
 
+// The innkeeper's legs start under his long apron.
+export const IK_LEGS = {
+  stand: [
+    [[-11, -30, 12], [-11, -18, 11], [-11, -7, 10]],
+    [[11, -30, 12], [11, -18, 11], [11, -7, 10]],
+  ],
+  tiptoe: [
+    [[-11, -30, 12], [-13, -18, 11], [-15, -8, 10]],
+    [[11, -30, 12], [24, -27, 11], [33, -18, 10]],
+  ],
+  hop: [
+    [[-11, -30, 12], [-24, -22, 11], [-20, -9, 10]],
+    [[11, -30, 12], [26, -28, 11], [36, -21, 10]],
+  ],
+};
+
 /** The innkeeper: round tummy, rose shirt, long white apron, terracotta trousers. */
 export function innkeeper({ mood = 'sly', look = 0, tilt = 0, arms = ARMS.down, legs = 'stand', upper = false } = {}) {
+  if (typeof legs === 'string') legs = IK_LEGS[legs];
   const apron = upper
     ? 'M-24 -58C-28 -68 -30 -80 -26 -92L26 -92C30 -80 28 -68 24 -58Z'
     : 'M-26 -92C-30 -76 -30 -60 -28 -40C-27 -32 -26 -28 -25 -26C-10 -23 10 -23 25 -26C26 -28 27 -32 28 -40C30 -60 30 -76 26 -92Z';
@@ -387,16 +405,17 @@ export function goat({ mood = 'happy', head = 0 } = {}) {
   };
   let face;
   if (mood === 'bleat') {
-    const mouthD = 'M37 -16C40 -9 46 -8 49 -13C45 -13 41 -14 37 -16Z';
+    const mouthD = 'M36 -15C38 -6 46 -4 50 -12C46 -13 40 -13 36 -15Z';
     face = {
-      whites: [dot(24, -28, 3.6)],
-      fine: [dot(24, -28, 3.6), 'M19 -36l9 3', mouthD],
-      fills: [dot(24.5, -27.5, 2)],
-      glints: [dot(23.8, -28.6, 0.6)],
-      washes: [{ c: PAL.red, o: 0.8, d: mouthD }],
+      whites: [dot(24, -28, 3.8)],
+      lines: [mouthD, 'M17 -37l12 5'],
+      fine: [dot(24, -28, 3.8), 'M20.5 -29.5l7 0'],
+      fills: [dot(24.5, -26.5, 2), mouthD],
+      glints: [dot(23.8, -27.4, 0.6)],
     };
   } else if (mood === 'sorry') {
-    face = { fine: ['M20 -28q4 3 8 0', 'M19 -35l9 3', 'M40 -12q3 1 6 -1', 'M22 -24l1 4'], washes: [{ c: PAL.sky, o: 0.8, d: dot(23, -18, 1.6) }] };
+    const tear = 'M28 -10C25 -5 26 -2 29 -2C32 -2 32 -5 28 -10Z';
+    face = { fine: ['M20 -28q4 3 8 0', 'M18 -33l10 4', 'M40 -12q3 1 6 -1', tear], washes: [{ c: PAL.sky, o: 0.9, d: tear }] };
   } else {
     face = {
       whites: [dot(24, -28, 3.6)],
@@ -495,7 +514,7 @@ export const DONKEY_MOUTH = [97, -80];
 // at y = -66 … -76. The magic table is neat ochre wood with a carved heart; old: true is the ordinary
 // old table the innkeeper swaps in (grey, wobbly, patched). laid: a white cloth, plates and a feast.
 export const TABLE_TOP = -70;
-export function table({ old = false, laid = false } = {}) {
+export function table({ old = false, laid = false, low = false } = {}) {
   const top = 'M-62 -66L62 -66L54 -76L-54 -76Z';
   const edge = 'M-62 -66L62 -66L62 -57L-62 -57Z';
   const legsD = old
@@ -505,15 +524,56 @@ export function table({ old = false, laid = false } = {}) {
     ? 'M-56 -57L-54 0L-46 0L-46 -57ZM46 -57L44 -5L52 -5L54 -57Z'
     : 'M-56 -57L-56 0L-48 0L-48 -57ZM48 -57L48 0L56 0L56 -57Z';
   const parts = [];
-  parts.push({
-    lines: [top, edge, legsD],
-    fine: old
-      ? ['M-30 -71l14 2M10 -73l16 -1M-20 -61l12 1', 'M30 -70L40 -68L38 -64', hatch(46, -20, 54, -20, 3, 5, 0, 2)]
-      : ['M-40 -71l20 0M0 -73l30 0M20 -69l24 0', 'M0 -64C-3 -67 -6 -63 0 -59C6 -63 3 -67 0 -64Z', 'M-30 -61.5l12 0M18 -61.5l12 0'],
-    washes: [{ c: old ? PAL.grey : PAL.ochre, o: old ? 0.65 : 0.75, d: `${top}${edge}${legsFill}` }, ...(old ? [{ c: PAL.slate, o: 0.35, d: 'M28 -72L40 -72L40 -67L28 -67Z' }] : [{ c: PAL.terracotta, o: 0.5, d: `${edge}${legsFill}` }, { c: PAL.red, o: 0.8, d: 'M0 -64C-3 -67 -6 -63 0 -59C6 -63 3 -67 0 -64Z' }])],
-  });
-  if (laid) parts.push(feast());
+  if (laid) {
+    // under the cloth only the legs show
+    parts.push({
+      lines: [legsD],
+      washes: [{ c: PAL.ochre, o: 0.75, d: legsFill }, { c: PAL.terracotta, o: 0.5, d: legsFill }],
+    });
+  } else {
+    parts.push({
+      lines: [top, edge, legsD],
+      fine: old
+        ? ['M-30 -71l14 2M10 -73l16 -1M-20 -61l12 1', 'M30 -70L40 -68L38 -64', hatch(46, -20, 54, -20, 3, 5, 0, 2)]
+        : ['M-40 -71l20 0M0 -73l30 0M20 -69l24 0', 'M0 -64C-3 -67 -6 -63 0 -59C6 -63 3 -67 0 -64Z', 'M-30 -61.5l12 0M18 -61.5l12 0'],
+      washes: [
+        { c: old ? PAL.grey : PAL.ochre, o: old ? 0.65 : 0.75, d: `${top}${edge}${legsFill}` },
+        ...(old
+          ? [{ c: PAL.slate, o: 0.35, d: 'M28 -72L40 -72L40 -67L28 -67Z' }]
+          : [{ c: PAL.terracotta, o: 0.5, d: `${edge}${legsFill}` }, { c: PAL.red, o: 0.8, d: 'M0 -64C-3 -67 -6 -63 0 -59C6 -63 3 -67 0 -64Z' }]),
+      ],
+    });
+  }
+  if (laid) parts.push(low ? lowFeast() : feast());
   return merge(...parts);
+}
+
+const CLOTH_DROP =
+  'M-66 -66L66 -66L66 -52q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0Z';
+
+/** A low feast for a table with people behind it: cloth, four plates of food, an apple pie and coins. */
+export function lowFeast() {
+  const cloth = feast().lines[0];
+  const xs = [-46, 46];
+  const plates = xs.map((x) => oval(x, -70, 13, 3.5)).join('');
+  // a roast chicken leg and some peas on each plate
+  const food = xs.map((x) => `M${x - 9} -71C${x - 9} -79 ${x + 1} -81 ${x + 3} -74C${x + 3} -72 ${x - 2} -70 ${x - 9} -71Z`).join('');
+  const bone = xs.map((x) => `M${x + 2} -75L${x + 8} -78`).join('');
+  const knobs = xs.map((x) => dot(x + 9, -78, 1.8)).join('');
+  // a big apple pie in the middle, with a criss-cross top
+  const pie = 'M-20 -72C-20 -86 20 -86 20 -72C10 -68 -10 -68 -20 -72Z';
+  const lattice = 'M-14 -77l28 0M-10 -81l20 0M-12 -72l6 -12M-2 -70l6 -14M8 -71l5 -10';
+  return {
+    lines: [cloth, pie],
+    fine: [plates, food, bone, knobs, lattice, 'M-62 -60l-3 6M62 -60l3 6'],
+    washes: [
+      { c: PAL.sky, o: 0.22, d: CLOTH_DROP },
+      { c: PAL.terracotta, o: 0.75, d: food },
+      { c: PAL.ochre, o: 0.9, d: pie },
+      { c: PAL.terracotta, o: 0.35, d: pie },
+    ],
+    whites: [CLOTH_DROP, knobs],
+  };
 }
 
 /** The feast on the laid table: white cloth, plates, roast chicken, bread, apple pie and a big jug. */
@@ -536,7 +596,7 @@ export function feast() {
     lines: [cloth, jug, handle, chicken, bread, pie, platter],
     fine: [plates, drum, bones, 'M-46 -84l6 -3M-40 -86l6 -3M-34 -84l5 -3', 'M32 -77l16 0M34 -79l3 3M40 -79l3 3M46 -79l2 2', 'M-8 -86q6 -4 12 0', 'M44 -96l10 0', 'M-62 -60l-3 6M62 -60l3 6'],
     washes: [
-      { c: PAL.sky, o: 0.3, d: 'M-66 -66L66 -66L66 -52q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0q-6 5 -11 0Z' },
+      { c: PAL.sky, o: 0.22, d: CLOTH_DROP },
       { c: PAL.ochre, o: 0.85, d: chicken + bread },
       { c: PAL.terracotta, o: 0.55, d: `${chicken}${drum}Z` },
       { c: PAL.ochre, o: 0.9, d: pie },
@@ -544,14 +604,14 @@ export function feast() {
       { c: PAL.sky, o: 0.8, d: jug },
       { c: PAL.ochre, o: 0.7, d: 'M44 -104L54 -104L54 -100L44 -100Z' },
     ],
-    whites: [cloth, plates, platter, bones],
+    whites: [CLOTH_DROP, bones],
   };
 }
 
 // ---------------------------------------------------------------------------------------------
 // The sack (bottom at y = 0, about 62 tall): rough ochre cloth tied with string. stick: the wooden
 // stick peeking out of the top. open: the string undone and the mouth wide (picture 9).
-export function sack({ stick: withStick = true, open = false } = {}) {
+export function sack({ stick: withStick = true, open = false, tilt = 10 } = {}) {
   const bag = open
     ? 'M-24 0C-32 -10 -32 -30 -24 -44C-18 -52 18 -52 24 -44C32 -30 32 -10 24 0C10 4 -10 4 -24 0Z'
     : 'M-22 0C-30 -10 -32 -34 -20 -52L-10 -58L10 -58L20 -52C32 -34 30 -10 22 0C10 4 -10 4 -22 0Z';
@@ -571,7 +631,7 @@ export function sack({ stick: withStick = true, open = false } = {}) {
       ],
     },
   ];
-  if (withStick && !open) parts.unshift(place(stick(), 'translate(2 -56) rotate(10) scale(0.72)'));
+  if (withStick && !open) parts.unshift(place(stick(), `translate(2 -56) rotate(${tilt}) scale(0.72)`));
   return merge(...parts);
 }
 
