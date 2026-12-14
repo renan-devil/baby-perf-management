@@ -68,7 +68,7 @@ function leopardHead({ mood, spotted }) {
       fills.push(dot(x + dx, -4 + dy, 2));
       glints.push(dot(x + dx - 0.6, -4.7 + dy, 0.6));
     }
-    if (mood === 'peer') fine.push('M-12 -10l9 1M3 -9l9 -1');
+    if (mood === 'peer') fine.push('M-12 -11q4 -3 9 -1M3 -12q5 -2 9 1');
   }
   if (mood === 'happy') {
     const mouth = 'M-7 10C-6 18 6 18 7 10C3 12 -3 12 -7 10Z';
@@ -224,7 +224,7 @@ export function zebra({ coat = 'plain', step = 0, headTurn = 0, mood = 'open' } 
 // The Man, the Leopard's friend (feet at y = 0, turned to the right), about 185 tall: warm brown skin,
 // short curly black hair, a kind smile, a plain sky-blue tunic tied with a rope belt, bare feet.
 // arms: two limb centrelines from the shoulders (-15, -130) and (15, -130); a round hand at each end.
-//   kneel: true draws him only from the knees up (his knees at y = 0), for kneeling behind something.
+//   upper: a height (say -90): draws him only above it, open at the bottom, for kneeling behind something.
 //   inky: true dips the near hand's fingertips in dark berry juice.
 const SKIN = (d, o = 1) => [wash(PAL.terracotta, 0.62 * o, d), wash(PAL.grey, 0.45 * o, d)];
 const mFace = 'M-13 -2C-14 -12 -7 -17 1 -17C9 -17 14 -11 14 -3C14 1 16 3 16 6C15 7 13 7 13 8C12 13 8 16 1 16C-6 16 -12 10 -13 -2Z';
@@ -247,16 +247,15 @@ export const M_ARMS = {
   // the near hand flat over his eyes, shading them as he peers; the other arm down
   peer: [
     [[-15, -130, 10], [-20, -104, 9], [-21, -80, 8.5]],
-    [[15, -130, 10], [32, -146, 9], [18, -170, 8.5]],
+    [[15, -130, 10], [36, -142, 9], [19, -164, 8.5]],
   ],
   // reaching forward and down to dab the Leopard's back; the other hand holds the bowl of berry juice
   dab: [
-    [[-15, -130, 10], [-6, -106, 9], [10, -100, 8.5]],
-    [[15, -130, 10], [36, -114, 9], [56, -100, 8.5]],
+    [[-15, -130, 10], [-4, -110, 9], [8, -114, 8.5]],
+    [[15, -130, 10], [36, -112, 9], [54, -94, 8.5]],
   ],
 };
 const mTunic = 'M-15 -138C-6 -142 8 -142 16 -138C22 -120 24 -90 26 -62C10 -58 -10 -58 -24 -62C-22 -90 -20 -120 -15 -138Z';
-const mTunicKneel = 'M-15 -138C-6 -142 8 -142 16 -138C22 -120 24 -90 26 -40C10 -36 -10 -36 -24 -40C-22 -90 -20 -120 -15 -138Z';
 const mBelt = 'M-21 -98C-6 -94 10 -94 23 -98';
 function manArm(pts, inky, visor) {
   const d = limb(pts);
@@ -285,15 +284,16 @@ export function bowl() {
     fills: [dot(-4, -5, 2.2), dot(2, -6, 2.2), dot(-1, -9, 2)],
   };
 }
-export function man({ arms = M_ARMS.down, kneel = false, inky = false, holdBowl = false, visor = false } = {}) {
-  const tunic = kneel ? mTunicKneel : mTunic;
+export function man({ arms = M_ARMS.down, upper = 0, inky = false, holdBowl = false, visor = false } = {}) {
+  const tunic = upper ? `M-15 -138C-6 -142 8 -142 16 -138C20 -124 22 -108 23 ${upper}L-21 ${upper}C-20 -110 -18 -124 -15 -138Z` : mTunic;
+  const tunicLine = upper ? `M-21 ${upper}C-20 -110 -18 -124 -15 -138C-6 -142 8 -142 16 -138C20 -124 22 -108 23 ${upper}` : mTunic;
   const body = {
-    lines: [tunic],
-    fine: [mBelt, 'M-6 -138C-2 -132 4 -132 8 -138', 'M2 -92l-3 10M6 -93l2 9'],
+    lines: [tunicLine],
+    fine: [mBelt, 'M-6 -138C-2 -132 4 -132 8 -138', ...(upper ? [] : ['M2 -92l-3 10M6 -93l2 9'])],
     washes: [wash(PAL.sky, 0.65, tunic), wash(PAL.ochre, 0.85, 'M-21 -98C-6 -94 10 -94 23 -98L23 -94C10 -90 -6 -90 -21 -94Z')],
   };
   const parts = [];
-  if (!kneel) {
+  if (!upper) {
     const legs = [
       [[-9, -62, 11], [-10, -34, 9.5], [-10, -6, 8.5]],
       [[9, -62, 11], [10, -34, 9.5], [10, -6, 8.5]],
@@ -310,8 +310,7 @@ export function man({ arms = M_ARMS.down, kneel = false, inky = false, holdBowl 
     const [bx, by] = farArm[farArm.length - 1];
     extra.push(place(bowl(), `translate(${bx + 2} ${by - 2})`));
   }
-  const all = merge(manArm(farArm), ...parts, body, head, ...extra, manArm(nearArm, inky, visor));
-  return kneel ? place(all, 'translate(0 40)') : all;
+  return merge(manArm(farArm), ...parts, body, head, ...extra, manArm(nearArm, inky, visor));
 }
 
 // ---------------------------------------------------------------------------------------------
