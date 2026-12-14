@@ -5,8 +5,8 @@ import { alice, compose, place, whiteRabbit } from './characters.mjs';
 // him pop down a big rabbit hole under the hedge: only his white tail and kicking hind legs are left.
 const GROUND = 250;
 // a long bumpy hedge on the right, the dark hole among its roots
-let hedge = 'M318 252C310 236 312 214 326 204';
-const bumps = [[340, 178], [366, 162], [392, 160], [404, 166]];
+let hedge = 'M318 252C308 232 310 206 326 192';
+const bumps = [[344, 164], [370, 144], [396, 138], [404, 140]];
 for (const [x, y] of bumps) hedge += `Q${x - 18} ${y - 22} ${x} ${y}`;
 const hedgeFill = `${hedge}L404 254L318 252Z`;
 const HOLE = [292, 250];
@@ -32,11 +32,13 @@ export default compose({
   lines: [hedge, hole, ground],
   fine: [
     roots,
-    'M340 196q8 -6 16 0M370 182q8 -6 16 0M360 226q6 -5 12 0',
+    'M340 200q8 -6 16 0M372 172q8 -6 16 0M360 230q6 -5 12 0M384 206q6 -5 12 0',
     hatch(20, 290, 380, 294, 10, 5, 160, 5),
     tufts([[40, 280], [200, 284], [260, 270], [390, 272]], 9, 6),
     // her quick steps through the grass
     'M28 200l-18 0M32 216l-24 0M28 232l-14 0',
+    // whoosh! round his kicking feet
+    'M232 150q-8 10 -6 22M252 138q-6 -6 -14 -4M350 144q8 8 6 20M332 134q6 -6 14 -4',
   ],
   parts: [
     place(whiteRabbit({ pose: 'hind' }), RT),

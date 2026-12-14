@@ -6,7 +6,7 @@ import { alice, compose, place, swimmingMouse } from './characters.mjs';
 const WATER = 186;
 // Alice's shoulders sit at the water's surface (y = -73 in her own coordinates)
 const ALICE = `translate(146 ${WATER + 73 * 2.4}) scale(2.4)`;
-const MOUSE = `translate(312 ${WATER + 3}) scale(2.3)`;
+const MOUSE = `translate(304 ${WATER + 3}) scale(2.1)`;
 const wave = (x0, x1, y) => {
   let d = `M${x0} ${y}`;
   for (let x = x0; x < x1; x += 20) d += `q5 -4 10 0q5 4 10 0`;

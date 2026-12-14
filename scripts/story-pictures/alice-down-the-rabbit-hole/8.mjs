@@ -27,7 +27,7 @@ const pool = 'M-10 254C40 238 150 234 236 242C282 246 306 254 302 266C296 280 24
 const ripples = 'M20 262q10 -4 20 0M240 270q10 -4 20 0M60 286q12 -4 24 0M200 286q10 -3 20 0';
 const splash = (x, y) => `M${x - 8} ${y}q-2 -8 -6 -10M${x} ${y - 2}l0 -10M${x + 8} ${y}q2 -8 6 -10`;
 const splashes = splash(28, 252) + splash(258, 252);
-const RABBIT = `translate(330 ${FLOOR - 26}) scale(1.15)`;
+const RABBIT = `translate(334 ${FLOOR - 28}) scale(1.35)`;
 
 export default compose({
   title: 'The pool of tears',
@@ -41,9 +41,9 @@ export default compose({
     place(alice({ pose: 'sit', mood: 'sad' }), ALICE),
     place(whiteRabbit({ pose: 'fright' }), RABBIT),
     // his white gloves and his fan, tumbling to the floor
-    place(glove(), `translate(300 ${FLOOR - 40}) rotate(-140) scale(1.1)`),
-    place(glove(), `translate(316 ${FLOOR - 4}) rotate(70) scale(1.1)`),
-    place(fan(), `translate(378 ${FLOOR - 14}) rotate(30) scale(1.05)`),
-    { fine: ['M290 196q-4 -8 0 -14M318 238l4 -6M376 222q6 -6 4 -12'], lines: [], washes: [] },
+    place(glove(), `translate(294 ${FLOOR - 46}) rotate(-140) scale(1.4)`),
+    place(glove(), `translate(312 ${FLOOR - 2}) rotate(70) scale(1.4)`),
+    place(fan(), `translate(380 ${FLOOR - 10}) rotate(30) scale(1.3)`),
+    { fine: ['M284 192q-4 -8 0 -14M300 254l-6 -4M380 212q6 -6 4 -12'], lines: [], washes: [] },
   ],
 });
