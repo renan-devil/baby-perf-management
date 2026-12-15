@@ -264,16 +264,18 @@ export function lad({ who = 'espen', mood = 'happy', look = [0, 0], tilt = 0, ar
   return merge(...legParts, body, ...armParts, head);
 }
 
-/** Espen's old grey coat, flung off and flying (centre 0,0, about 50 wide). */
+/** Espen's old grey coat, flung off and flying (centre 0,0, about 70 wide), its sleeves flapping. */
 export function greyCoat() {
-  const d = 'M-24 -18C-12 -26 10 -24 22 -16C26 -4 28 10 24 22C14 18 6 22 -2 26C-6 16 -16 12 -26 16C-30 4 -28 -8 -24 -18Z';
-  const sleeve = limb([[-22, -12, 9], [-34, -2, 8], [-40, 10, 7]]);
+  const d = 'M-14 -24C-6 -20 6 -20 14 -24C18 -8 22 8 26 24C10 28 -10 28 -26 24C-22 8 -18 -8 -14 -24Z';
+  const sleeves = [limb([[-12, -22, 10], [-28, -14, 9], [-40, -2, 8]]), limb([[12, -22, 10], [28, -26, 9], [42, -22, 8]])];
+  const collar = 'M-14 -24L0 -8L14 -24';
   return {
-    lines: [d, sleeve],
-    fine: ['M-2 -22C0 -6 -2 10 -2 24', 'M-24 0C-10 4 8 4 24 2', dot(4, -12, 1.1), dot(4, -2, 1.1)],
+    lines: [...sleeves, d],
+    fine: [collar, 'M0 -8L0 26', dot(-4, 0, 1.2), dot(-4, 12, 1.2), 'M-24 6C-10 9 10 9 24 6'],
     washes: [
-      { c: PAL.grey, o: 0.75, d: d + Z(sleeve) },
-      { c: PAL.slate, o: 0.6, d: oval(10, 8, 3, 2) + oval(-14, -10, 2.6, 1.6) },
+      { c: PAL.grey, o: 0.78, d: d + sleeves.map(Z).join('') },
+      { c: PAL.ochre, o: 0.8, d: 'M-24 5C-10 8 10 8 24 5L24 9C10 12 -10 12 -24 9Z' },
+      { c: PAL.slate, o: 0.65, d: oval(12, 14, 3.4, 2) + oval(-12, -6, 3, 1.8) + oval(-30, -10, 2.4, 1.5) },
     ],
   };
 }
@@ -330,7 +332,7 @@ export const P_ARMS = {
   ],
   // sitting: our left arm reaching out and up, holding out an apple; the other in her lap
   give: [
-    [[-10, -64, 6.5], [-26, -66, 6], [-42, -76, 6]],
+    [[-10, -64, 6.5], [-28, -80, 6], [-48, -104, 6]],
     [[10, -64, 6.5], [18, -48, 6], [20, -32, 6]],
   ],
   // sitting: our left arm held out low, palm open (she has just let an apple roll)
@@ -376,9 +378,10 @@ export function princess({ mood = 'happy', look = [0, 0], sit = false, arms, app
 // or 'gold' (the coat takes the colour of its metal), or 'dark' / 'white' for the other knights'
 // horses. pose: 'stand', 'climb' (galloping up, a front hoof raised), 'slide' (sitting back on its
 // haunches, front legs braced), 'sit' (bumped down on its bottom, legs out). head: 'up', 'down' (head
-// low, sniffing or bowing), 'reach' (stretched forward and up, climbing). gear: 'saddle', 'armour'
+// low), 'sniff' (head forward, sniffing a hand), 'bow' (head bowed low), 'reach' (stretched forward
+// and up, climbing). gear: 'saddle', 'armour'
 // (a saddle with the folded armour tied on it), 'rider' (a knight in armour of the same metal).
-// arm: the knight's arm, 'reins', 'reach' (up to take an apple), 'flail'.
+// arm: the knight's arm, 'reins', 'reach' (straight up), 'take' (forward, to take an apple), 'flail'.
 // =============================================================================================
 export const METAL = {
   copper: { coat: [[PAL.terracotta, 0.8], [PAL.ochre, 0.25]], mane: [[PAL.terracotta, 0.9], [PAL.ink, 0.35]], plate: [[PAL.terracotta, 0.85], [PAL.ochre, 0.45]] },
@@ -396,7 +399,7 @@ const hEar = 'M-4 -6L-6 -20L5 -9';
 const hPlate = 'M2 -9C10 -11 18 -4 24 6L28 16L20 19C14 10 8 4 -1 0Z';
 const H_EYE = [7, 1];
 const H_MOUTH = [30, 30];
-const HEADS = { up: [62, -150, 0], down: [86, -104, 26], sniff: [74, -138, 12], reach: [72, -150, -22] };
+const HEADS = { up: [62, -150, 0], down: [86, -104, 26], sniff: [74, -138, 12], bow: [90, -98, 40], reach: [72, -150, -22] };
 
 const LEGS = {
   stand: [
@@ -417,11 +420,12 @@ const LEGS = {
     [[-44, -68, 15], [-30, -36, 12], [-4, -12, 9]],
     [[-30, -64, 14], [-14, -36, 11], [10, -10, 9]],
   ],
+  // (the whole horse is then tipped back onto its bottom: see horse())
   sit: [
-    [[40, -68, 13], [62, -52, 11], [84, -48, 9]],
-    [[26, -64, 13], [44, -40, 11], [66, -30, 9]],
-    [[-44, -68, 15], [-24, -50, 12], [6, -46, 9]],
-    [[-30, -64, 14], [-10, -36, 11], [18, -28, 9]],
+    [[40, -68, 13], [62, -66, 11], [86, -76, 9]],
+    [[26, -64, 13], [50, -54, 11], [74, -60, 9]],
+    [[-44, -68, 15], [-18, -62, 12], [6, -64, 9]],
+    [[-30, -64, 14], [-4, -56, 11], [20, -58, 9]],
   ],
 };
 
@@ -489,7 +493,8 @@ export function horse({ metal = 'copper', pose = 'stand', head = 'up', gear = 's
   });
   if (gear === 'armour') parts.push(place(packedArmour(metal), 'translate(-4 -112)'));
   if (gear === 'rider') parts.push(knight({ metal, arm: knightArm, mood, mouth: horseMouth(head) }));
-  return merge(...parts);
+  // sitting: tipped back about its bottom and set down on the ground
+  return pose === 'sit' ? place(merge(...parts), 'translate(0 58) rotate(-14 -50 -60)') : merge(...parts);
 }
 
 // The folded armour tied on the saddle (its bottom middle at 0,0): a breastplate lying on its side and
@@ -516,13 +521,16 @@ function packedArmour(metal) {
 // arm reaching up and forward to take an apple), 'flail' (both arms up, tumbling).
 export const K_HEAD = [2, -168];
 export const K_REACH = [42, -196];
-function knight({ metal, arm: a = 'reins', mouth }) {
+/** Where the knight's hand is when he reaches forward to take something (arm: 'take'). */
+export const K_TAKE = [92, -148];
+function knight({ metal, arm: a = 'reins', mouth, ground = false }) {
   const M = METAL[metal];
   const chest = 'M-14 -108C-17 -124 -14 -140 -8 -150C0 -154 10 -152 14 -146C17 -134 15 -120 12 -108Z';
   const skirt = 'M-16 -112C-6 -114 6 -114 14 -112L16 -100C4 -98 -8 -98 -20 -100Z';
-  const leg = limb([[0, -104, 13], [20, -100, 11], [20, -76, 10]]);
-  const foot = 'M14 -78C14 -70 18 -68 30 -70C30 -76 26 -78 22 -78Z';
-  const stirrup = 'M16 -70L18 -64L30 -64L30 -70';
+  // riding: the leg bent down to the stirrup; on the ground: both legs stuck straight out in front
+  const leg = ground ? limb([[0, -106, 13], [22, -104, 11], [42, -104, 10]]) : limb([[0, -104, 13], [20, -100, 11], [20, -76, 10]]);
+  const foot = ground ? 'M40 -110C46 -112 50 -108 50 -100C46 -98 42 -98 40 -99Z' : 'M14 -78C14 -70 18 -68 30 -70C30 -76 26 -78 22 -78Z';
+  const stirrup = ground ? '' : 'M16 -70L18 -64L30 -64L30 -70';
   const helm = transformPath('M-12 4C-14 -10 -8 -17 0 -17C8 -17 14 -10 13 2L13 12C6 15 -6 15 -12 12Z', `translate(${K_HEAD[0]} ${K_HEAD[1]})`);
   const slit = transformPath('M1 -3L13 -3L13 0.5L1 0.5Z', `translate(${K_HEAD[0]} ${K_HEAD[1]})`);
   const crest = transformPath('M-6 -15C-2 -18 4 -18 8 -14', `translate(${K_HEAD[0]} ${K_HEAD[1]})`);
@@ -530,6 +538,7 @@ function knight({ metal, arm: a = 'reins', mouth }) {
   const holes = transformPath(`${dot(8, 5, 0.9)}${dot(4, 7, 0.9)}${dot(8, 9, 0.9)}`, `translate(${K_HEAD[0]} ${K_HEAD[1]})`);
   const arms = [];
   if (a === 'reach') arms.push([[6, -146, 10], [24, -168, 9], [K_REACH[0], K_REACH[1], 8.5]]);
+  else if (a === 'take') arms.push([[6, -146, 10], [30, -148, 9], [60, -150, 8.5], [K_TAKE[0], K_TAKE[1], 8.5]]);
   else if (a === 'flail') {
     arms.push([[6, -146, 10], [20, -164, 9], [26, -186, 8.5]], [[-6, -146, 10], [-22, -160, 9], [-30, -180, 8.5]]);
   } else arms.push([[6, -146, 10], [20, -128, 9], [34, -122, 8.5]]);
@@ -544,7 +553,7 @@ function knight({ metal, arm: a = 'reins', mouth }) {
   return merge(
     {
       lines: [leg, chest, skirt, helm],
-      fine: [foot, stirrup, crest, plume, 'M-2 -150C-2 -136 0 -122 0 -112', 'M-12 -130C-4 -128 6 -128 14 -130', ...(reins ? [reins] : [])],
+      fine: [foot, ...(stirrup ? [stirrup] : []), crest, plume, 'M-2 -150C-2 -136 0 -122 0 -112', 'M-12 -130C-4 -128 6 -128 14 -130', ...(reins ? [reins] : [])],
       washes: [...wash(M.plate, Z(leg) + foot + chest + skirt + helm), { c: PAL.red, o: 0.88, d: plume }],
       fills: [slit, holes],
       glints: ['M-9 -142C-11 -132 -11 -122 -10 -114L-7 -114C-8 -122 -8 -132 -6 -142Z', transformPath('M-8 -8C-9 -4 -9 0 -8 4L-6 4C-7 0 -7 -4 -6 -8Z', `translate(${K_HEAD[0]} ${K_HEAD[1]})`)],
@@ -553,10 +562,16 @@ function knight({ metal, arm: a = 'reins', mouth }) {
   );
 }
 
+/** A knight sitting on the ground (his seat at 0,0), legs out in front, in the armour of metal. */
+export function knightOnGround({ metal = 'dark', arm: a = 'flail' } = {}) {
+  return place(knight({ metal, arm: a, ground: true }), 'translate(0 104)');
+}
+
 // =============================================================================================
 // THE GLASS HILL: a tall, smooth, shining hill of glass, from its left foot (x0, base) up a steep,
 // curving side to a small flat top (tx0..tx1 at ty), and down the other side to (x1, base). Pale
 // sky-blue washes, white streaks of shine running down its sides, and a darker shadow on the right.
+// foot: how high its sides bulge (lower: a gentle foot and a steeper top).
 // =============================================================================================
 const lerp = (a, b, t) => a + (b - a) * t;
 function bez(p0, p1, p2, p3, t) {
@@ -566,9 +581,9 @@ function bez(p0, p1, p2, p3, t) {
     u * u * u * p0[1] + 3 * u * u * t * p1[1] + 3 * u * t * t * p2[1] + t * t * t * p3[1],
   ];
 }
-function hillCurves({ x0, x1, base, tx0, tx1, ty }) {
-  const left = [[x0, base], [lerp(x0, tx0, 0.4), lerp(base, ty, 0.45)], [lerp(x0, tx0, 0.8), ty + 4], [tx0, ty]];
-  const right = [[tx1, ty], [lerp(x1, tx1, 0.8), ty + 4], [lerp(x1, tx1, 0.4), lerp(base, ty, 0.45)], [x1, base]];
+function hillCurves({ x0, x1, base, tx0, tx1, ty, foot = 0.45 }) {
+  const left = [[x0, base], [lerp(x0, tx0, 0.4), lerp(base, ty, foot)], [lerp(x0, tx0, 0.8), ty + 4], [tx0, ty]];
+  const right = [[tx1, ty], [lerp(x1, tx1, 0.8), ty + 4], [lerp(x1, tx1, 0.4), lerp(base, ty, foot)], [x1, base]];
   return { left, right };
 }
 const cstr = (c) => `C${c.slice(1).map((p) => `${f(p[0])} ${f(p[1])}`).join(' ')}`;
@@ -593,6 +608,9 @@ export function hillAtHeight(h, k) {
   }
   return (lo + hi) / 2;
 }
+
+/** The glass hill as seen from the meadow in pictures 6, 7 and 8, its left side climbing the picture. */
+export const CLIMB_HILL = { x0: -40, x1: 560, base: 284, tx0: 282, tx1: 370, ty: 84, foot: 0.12 };
 
 export function glassHill(h) {
   const { x0, x1, base, tx0, tx1, ty } = h;
@@ -696,6 +714,12 @@ export function nightSky(bottom = 160) {
     { c: PAL.slate, o: 0.26, d },
     { c: PAL.sky, o: 0.28, d },
   ];
+}
+
+/** A small puffy cloud (centre 0,0, about 70 wide). */
+export function cloud() {
+  const d = 'M-34 8C-42 8 -42 -4 -32 -4C-32 -14 -18 -16 -12 -10C-8 -20 8 -20 12 -10C18 -16 32 -12 30 -2C40 -2 42 8 34 8Z';
+  return { fine: [d], washes: [{ c: PAL.sky, o: 0.3, d }], whites: [d] };
 }
 
 /** A little head of someone in the crowd, peeking up from below (centre of the face at 0,0). */

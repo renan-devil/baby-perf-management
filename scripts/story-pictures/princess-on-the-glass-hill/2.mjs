@@ -16,8 +16,8 @@ export default compose({
   washes: [...nightSky(150), { c: PAL.green, o: 0.42, d: `${ground}L400 300L0 300Z` }, { c: PAL.ochre, o: 0.7, d: stars }],
   lines: [ground],
   fine: [stars, tufts([[20, GROUND], [180, GROUND + 1], [380, GROUND]], 9, 5), speed(150, 170, 0, 3, 26, 12)],
-  once: rumble,
   parts: [
+    { once: [rumble] },
     place(moon(17), 'translate(52 44)'),
     place(barn(), `translate(${BX} ${GROUND}) rotate(-3) scale(1.15)`),
     { lines: [shake(BX - 82, 190, -1, 40), shake(BX + 80, 190, 1, 40), 'M260 110l-6 -10M284 102l0 -12M308 110l6 -10'] },
