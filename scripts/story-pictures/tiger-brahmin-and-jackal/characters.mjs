@@ -51,29 +51,32 @@ function tigerHead({ mood = 'beg', look = 0 } = {}) {
   const fills = [tStripes, tSpots];
   const glints = [];
   const eye = (x, r, lid) => {
-    whites.push(oval(x, -8, 6, r));
-    fine.push(oval(x, -8, 6, r));
-    washes.push(wash(PAL.ochre, 0.7, oval(x, -8, 6, r)));
-    fills.push(dot(x + look, -8 + (lid ? 1.5 : 0), lid ? 2.4 : 3.2));
-    glints.push(dot(x + look - 1, -9.4 + (lid ? 1.5 : 0), lid ? 0.7 : 1.1));
+    const e = oval(x, -8, 6, r);
+    fine.push(e);
+    washes.push(wash(PAL.ochre, 0.7, e));
     if (lid) {
-      // a heavy upper lid: the top half of the eye is fur
-      const top = `M${x - 6.5} -8C${x - 6.5} ${-8 - r * 1.4} ${x + 6.5} ${-8 - r * 1.4} ${x + 6.5} -8Z`;
-      washes.push(wash(PAL.terracotta, 0.9, top));
-      fills.push(`M${x - 6.5} -8.4L${x + 6.5} -8.4L${x + 6.5} -7.2L${x - 6.5} -7.2Z`);
+      // a heavy upper lid: only the bottom half of the eye shows
+      whites.push(`M${x - 6} -8C${x - 6} ${-8 + r * 1.3} ${x + 6} ${-8 + r * 1.3} ${x + 6} -8Z`);
+      fine.push(`M${x - 6.5} -8.5L${x + 6.5} -8.5`);
+      fills.push(dot(x + look, -5.6, 2.2));
+      glints.push(dot(x + look - 0.7, -6.2, 0.6));
+    } else {
+      whites.push(e);
+      fills.push(dot(x + look, -8, 3.2));
+      glints.push(dot(x + look - 1, -9.4, 1.1));
     }
   };
   if (mood === 'beg') {
     eye(-11, 6.4, false);
     eye(11, 6.4, false);
-    fine.push('M-18 -19Q-12 -21 -5 -17M18 -19Q12 -21 5 -17', 'M0 8L0 11M-5 15Q-2.5 12 0 11Q2.5 12 5 15');
+    fine.push('M-19 -16Q-12 -17 -6 -22M19 -16Q12 -17 6 -22', 'M0 8L0 11M-5 15Q-2.5 12 0 11Q2.5 12 5 15');
   } else if (mood === 'lick') {
     eye(-11, 5, true);
     eye(11, 5, true);
     // a wide grin with two little fangs, and the tongue curling out to lick his lips
     const grin = 'M-17 12C-12 24 12 24 17 12C10 15 -10 15 -17 12Z';
-    const tongue = 'M8 17C12 20 20 18 22 13C23 10 20 8 18 10C16 14 12 15 8 15Z';
-    fine.push('M-19 -17Q-12 -13 -5 -14M19 -17Q12 -13 5 -14', 'M0 8L0 13', grin, tongue, 'M-10 14.5l1.5 4l1.5 -3.6M3 14.6l1.5 3.6l1.5 -4');
+    const tongue = 'M6 16C12 21 23 19 25 10C26 4 21 1 18 5C17 10 12 14 6 14Z';
+    fine.push('M-19 -16Q-13 -22 -5 -18M19 -16Q13 -22 5 -18', 'M0 8L0 13', grin, tongue, 'M-10 14.5l1.5 4l1.5 -3.6M3 14.6l1.5 3.6l1.5 -4');
     washes.push(wash(PAL.red, 0.8, grin), wash(PAL.rose, 0.95, tongue));
     whites.push('M-10 14.5l1.5 4l1.5 -3.6ZM3 14.6l1.5 3.6l1.5 -4Z');
   } else {
@@ -136,32 +139,35 @@ export function tigerSitting({ mood = 'beg', look = 0, paws = 'beg' } = {}) {
   return merge(body, front, head);
 }
 
-// The Tiger standing on all fours (side view, facing right, feet at y = 0), about 200 long, his head
-// turned to us at (72, -104). His tail swings up behind him.
-const tbBody = 'M-78 -80C-58 -98 20 -102 50 -94C68 -88 76 -74 72 -60C68 -48 58 -44 48 -42C20 -38 -30 -38 -60 -42C-80 -46 -90 -62 -78 -80Z';
-const tbBelly = 'M-52 -44C-30 -40 20 -40 44 -44C36 -50 0 -52 -48 -50Z';
+// The Tiger standing on all fours (side view, facing right, feet at y = 0), about 190 long with his
+// tail, his head turned to us at (76, -100). His tail swings up behind him.
+const tbBody = 'M-70 -84C-50 -102 24 -104 52 -96C70 -90 78 -76 74 -62C70 -50 60 -44 50 -42C20 -38 -30 -38 -60 -42C-76 -46 -84 -66 -70 -84Z';
+// the outline drawn in ink: round his back and chest, and the belly between the legs
+const tbBack = 'M-50 -42C-74 -46 -84 -66 -70 -84C-50 -102 12 -104 36 -100M73 -64C71 -56 70 -50 68 -47';
+const tbBellyLine = 'M-26 -41C-6 -39 12 -39 28 -41';
+const tbBelly = 'M-26 -42C-6 -40 12 -40 28 -42C20 -50 -10 -52 -26 -48Z';
 const tbLegs = [
-  [[-64, -58, 22], [-70, -30, 14], [-66, -6, 12]],
-  [[-44, -50, 20], [-38, -26, 14], [-42, -6, 12]],
-  [[40, -60, 20], [38, -30, 14], [36, -6, 12]],
-  [[58, -58, 20], [62, -30, 14], [64, -6, 12]],
+  [[-60, -46, 21], [-64, -24, 17], [-60, -6, 16]],
+  [[-36, -46, 21], [-32, -24, 17], [-34, -6, 16]],
+  [[38, -46, 20], [36, -24, 16], [34, -6, 15]],
+  [[58, -48, 20], [62, -24, 16], [64, -6, 15]],
 ];
-const tbFeet = [oval(-64, -5, 11, 6), oval(-38, -5, 11, 6), oval(40, -5, 11, 6), oval(68, -5, 11, 6)];
-const tbTail = limb([[-80, -72, 12], [-100, -82, 11], [-112, -100, 10], [-108, -120, 9], [-96, -128, 8]]);
-const tbTailRings = 'M-92 -74l-4 10M-106 -90l-10 4M-114 -108l9 0M-102 -124l3 9';
-const tbTailTip = 'M-100 -122C-98 -130 -92 -134 -88 -130C-88 -125 -92 -120 -98 -118Z';
-const tbStripes = [-56, -38, -20, -2, 16, 32]
-  .map((x, i) => `M${x - 4} ${-96 + Math.abs(i - 2.5) * 0.8}Q${x + 2} -82 ${x - 2} -66Q${x + 6} -80 ${x + 4} ${-97 + Math.abs(i - 2.5) * 0.8}Z`)
+const tbFeet = [oval(-58, -5, 12, 6.5), oval(-31, -5, 12, 6.5), oval(37, -5, 12, 6.5), oval(68, -5, 12, 6.5)];
+const tbTail = limb([[-72, -74, 12], [-94, -80, 11], [-104, -98, 10], [-98, -116, 9], [-86, -122, 8]]);
+const tbTailRings = 'M-84 -73l-3 10M-98 -86l-10 5M-106 -104l10 1M-94 -121l2 9';
+const tbTailTip = 'M-88 -116C-90 -124 -84 -130 -80 -126C-79 -121 -81 -117 -86 -114Z';
+const tbStripes = [-50, -32, -14, 4, 22, 40]
+  .map((x, i) => `M${x - 4} ${f(-98 + Math.abs(i - 2.5) * 0.8)}Q${x + 2} -84 ${x - 2} -68Q${x + 6} -82 ${x + 4} ${f(-99 + Math.abs(i - 2.5) * 0.8)}Z`)
   .join('');
-const tbLegStripes = 'M-76 -38l10 2l-10 2ZM-50 -34l10 2l-10 2ZM30 -38l10 2l-10 2ZM52 -36l10 2l-10 2Z';
-export const TIGER_STAND_HEAD = [72, -104];
+const tbLegStripes = 'M-72 -30l10 2l-10 2ZM-44 -30l10 2l-10 2ZM26 -32l10 2l-10 2ZM50 -32l10 2l-10 2Z';
+export const TIGER_STAND_HEAD = [76, -100];
 
-export function tigerStanding({ mood = 'lick', look = 0, headScale = 1.05 } = {}) {
+export function tigerStanding({ mood = 'lick', look = 0, headScale = 1.1 } = {}) {
   const legs = tbLegs.map(limb);
   const fur = `${tbBody}${legs.map(closed).join('')}${tbFeet.join('')}${tbTail}Z`;
   const body = {
-    lines: [legs[0], legs[2], tbTail, tbBody, legs[1], legs[3], ...tbFeet],
-    fine: [tbTailRings, 'M-66 -1l0 -4M-60 -1l0 -4M70 -1l0 -4M64 -1l0 -4'],
+    lines: [legs[0], legs[2], tbTail, tbBack, tbBellyLine, legs[1], legs[3], ...tbFeet],
+    fine: [tbTailRings, 'M-61 -1l0 -4M-55 -1l0 -4M-34 -1l0 -4M-28 -1l0 -4M40 -1l0 -4M34 -1l0 -4M71 -1l0 -4M65 -1l0 -4'],
     washes: [wash(PAL.terracotta, 0.78, fur), wash(PAL.ochre, 0.45, fur), wash(PAL.ink, 0.85, tbTailTip)],
     whites: [tbBelly],
     fills: [tbStripes, tbLegStripes],
@@ -175,13 +181,12 @@ export function tigerStanding({ mood = 'lick', look = 0, headScale = 1.05 } = {}
 // white tuft, a long white beard, a red mark on his brow, an ochre shawl over a white dhoti, and a
 // knobbly walking stick.
 //   mood: 'kind' | 'startled' | 'sad' | 'smile'
-//   arms: 'stick' (stick in his front hand, the other hand stroking his beard: "Hmm…")
+//   arms: 'stick' (leaning on the stick in his front hand)
 //         'ask' (stick in his back hand, his front hand held out open: "Is it fair?")
 //         'startled' (both hands up, no stick: he has dropped it)
 //         'thanks' (stick in his back hand, his front hand on his heart)
 //   look: how far his eyes look to his front (+x)
 const bFace = 'M-14 -146C-15 -159 -8 -164 0 -164C8 -164 15 -159 14 -146C14 -140 12 -136 10 -134';
-const bFaceL = 'M-14 -146C-14 -140 -12 -136 -10 -134';
 const bFaceFill = 'M-14 -146C-15 -159 -8 -164 0 -164C8 -164 15 -159 14 -146C14 -138 10 -132 0 -132C-10 -132 -14 -138 -14 -146Z';
 const bEars = 'M-14 -149q-5 -1 -5 5q0 4 4 4M14 -149q5 -1 5 5q0 4 -4 4';
 const bTuft = 'M-2 -164C-4 -170 2 -174 6 -170C4 -170 3 -168 4 -165';
@@ -200,8 +205,8 @@ const SKIN = (d) => [wash(PAL.terracotta, 0.42, d), wash(PAL.ochre, 0.3, d)];
 
 const B_ARMS = {
   // [front arm, back arm]: centrelines from the shoulders
-  stick: [[[20, -118, 10], [28, -100, 8], [34, -82, 7]], [[-20, -118, 10], [-24, -110, 8], [-10, -114, 7], [-2, -116, 6]]],
-  ask: [[[20, -118, 10], [32, -108, 8], [44, -102, 7]], [[-20, -118, 10], [-28, -100, 8], [-32, -82, 7]]],
+  stick: [[[20, -118, 10], [28, -100, 8], [34, -82, 7]], [[-20, -118, 10], [-27, -100, 8], [-29, -82, 7]]],
+  ask: [[[20, -118, 10], [34, -108, 8], [50, -104, 7]], [[-20, -118, 10], [-28, -100, 8], [-32, -82, 7]]],
   startled: [[[20, -118, 10], [34, -130, 8], [32, -150, 7]], [[-20, -118, 10], [-34, -130, 8], [-32, -150, 7]]],
   thanks: [[[20, -118, 10], [24, -104, 8], [10, -106, 7]], [[-20, -118, 10], [-28, -100, 8], [-32, -82, 7]]],
 };
@@ -230,7 +235,7 @@ function brahminFace({ mood, look }) {
   const dx = look;
   // white bushy brows
   const brows = {
-    kind: 'M-11 -151Q-7 -154 -3 -151M3 -151Q7 -154 11 -151',
+    kind: 'M-11 -152Q-7 -156 -3 -153M3 -153Q7 -156 11 -152',
     startled: 'M-11 -155Q-7 -159 -3 -155M3 -155Q7 -159 11 -155',
     sad: 'M-11 -150Q-7 -151 -3 -154M3 -154Q7 -151 11 -150',
     smile: 'M-11 -152Q-7 -155 -3 -152M3 -152Q7 -155 11 -152',
@@ -252,7 +257,7 @@ function brahminFace({ mood, look }) {
       glints.push(dot(x + dx - 0.5, -146.6, 0.5));
     }
     if (mood === 'kind') fine.push('M-12 -143l-2 2M12 -143l2 2');
-    fine.push(mood === 'sad' ? 'M-4 -133Q0 -136 4 -133' : 'M-4 -134Q0 -132 4 -134');
+    fine.push(mood === 'sad' ? 'M-4 -133Q0 -136 4 -133' : 'M-4 -134Q0 -130.5 4 -134');
   }
   // the nose, turned a little to the way he looks
   fine.push(`M${f(dx * 0.4)} -149q${f(2 + dx * 0.4)} 5 ${f(dx * 0.2)} 7`);
@@ -261,8 +266,10 @@ function brahminFace({ mood, look }) {
 
 export function brahmin({ mood = 'kind', arms = 'stick', look = 1.5 } = {}) {
   const [front, back] = B_ARMS[arms].map(limb);
-  const hand = (pts) => {
+  const hand = (pts, i) => {
     const [x, y] = pts[pts.length - 1];
+    // asking: his front hand open, palm up, like a little cup
+    if (arms === 'ask' && i === 0) return `M${x - 4} ${y - 3}C${x - 4} ${y + 5} ${x + 8} ${y + 5} ${x + 11} ${y - 4}C${x + 6} ${y - 1} ${x + 1} ${y - 2} ${x - 4} ${y - 3}Z`;
     return dot(x, y, 4.6);
   };
   const hands = B_ARMS[arms].map(hand).join('');
@@ -271,8 +278,8 @@ export function brahmin({ mood = 'kind', arms = 'stick', look = 1.5 } = {}) {
   const st = B_STICK[arms];
   if (st) parts.push(walkingStick(st[0][0], st[0][1], st[1][0], st[1][1]));
   const body = {
-    lines: [bDhoti, bShawl, bLegs, bFeet, bFace, bEars, back, front],
-    fine: [bShawlFold, bDhotiFolds, bTuft, hands, mood === 'startled' ? 'M-44 -156l-6 -4M-46 -146l-8 0M44 -156l6 -4M46 -146l8 0' : ''].filter(Boolean),
+    lines: [bDhoti, bShawl, bLegs, bFeet, bFace, bEars, bBeard, back, front],
+    fine: [bShawlFold, bDhotiFolds, bTuft, bMoustache, hands, mood === 'startled' ? 'M-44 -156l-6 -4M-46 -146l-8 0M44 -156l6 -4M46 -146l8 0' : ''].filter(Boolean),
     washes: [
       wash(PAL.grey, 0.18, bDhoti),
       ...SKIN(skin),
@@ -281,7 +288,6 @@ export function brahmin({ mood = 'kind', arms = 'stick', look = 1.5 } = {}) {
     ],
     whites: [bTuft + 'Z'],
   };
-  void bFaceL;
   return merge(body, ...parts, brahminFace({ mood, look }));
 }
 
@@ -290,95 +296,98 @@ export function brahmin({ mood = 'kind', arms = 'stick', look = 1.5 } = {}) {
 // pointy ears, thin legs, a white chest and a bushy tail with a dark tip.
 //   pose: 'trot' (on four legs, mid-step) | 'push' (up on his hind legs, both front paws stretched
 //   forward to push, his paws at about (40, -62))
-const jBody = 'M-30 -46C-20 -54 14 -54 24 -48C32 -44 34 -34 28 -28C16 -24 -14 -24 -26 -28C-34 -32 -36 -42 -30 -46Z';
-const jChest = 'M20 -48C30 -44 32 -34 26 -28C20 -34 18 -42 20 -48Z';
+// the body and neck, drawn open where the head sits on the neck
+const jBody = 'M28 -63C24 -60 20 -56 14 -52C4 -54 -20 -54 -30 -46C-36 -42 -34 -32 -26 -28C-14 -24 16 -24 28 -30C32 -40 36 -50 40 -57';
+const jBodyFill = `${jBody}Z`;
+const jSaddle = 'M-28 -46C-18 -53 4 -54 14 -52C6 -45 -14 -42 -30 -38Z';
+const jChest = 'M40 -57C36 -50 32 -40 28 -30C22 -36 22 -48 30 -56Z';
 const jHead = 'M22 -60C22 -70 30 -75 38 -73L58 -64C61 -62 59 -58 55 -58L40 -54C30 -52 22 -54 22 -60Z';
 const jEars = 'M26 -69L20 -96L35 -73M33 -73L41 -100L45 -71';
 const jEarsIn = 'M26 -73L23 -89L31 -74ZM36 -74L41 -93L42 -73Z';
 const jJaw = 'M40 -55C46 -55 50 -57 54 -58';
 const jTail = limb([[-28, -42, 8], [-44, -44, 13], [-58, -40, 13], [-70, -30, 8]]);
 const jTailTip = 'M-64 -36C-70 -34 -74 -30 -72 -26C-68 -26 -64 -30 -62 -34Z';
-const J_HEAD_AT = [24, -46]; // where the neck meets the body (the head turns about it)
-const J_LEGS = {
-  trot: [
-    [[-24, -32, 10], [-36, -16, 5], [-42, -4, 4.5]],
-    [[-18, -32, 10], [-16, -16, 5], [-10, -3, 4.5]],
-    [[16, -32, 8], [12, -16, 5], [6, -3, 4.5]],
-    [[22, -32, 8], [32, -18, 5], [38, -6, 4.5]],
-  ],
-};
+const J_NECK = [32, -60]; // where the head sits on the neck
+const J_TROT = [
+  [[-24, -34, 10], [-36, -16, 5], [-42, -4, 4.5]],
+  [[-18, -34, 10], [-16, -16, 5], [-10, -3, 4.5]],
+  [[18, -32, 8], [12, -16, 5], [6, -3, 4.5]],
+  [[24, -32, 8], [32, -18, 5], [38, -6, 4.5]],
+];
+const coatWashes = (coat, saddle, tip) => [
+  wash(PAL.ochre, 0.62, coat),
+  wash(PAL.grey, 0.3, coat),
+  wash(PAL.grey, 0.7, saddle),
+  wash(PAL.ink, 0.7, tip),
+];
 
 function jackalHead({ mood = 'happy' } = {}) {
   const fine = [jJaw];
   const fills = [dot(58.5, -62, 2.2)];
   const glints = [];
-  if (mood === 'wink' || mood === 'pleased') {
-    fine.push('M36 -66q3 -3 6 0', 'M44 -57q4 2 8 -1');
+  if (mood === 'pleased') {
+    fine.push('M35 -66q3 -3 6 0', 'M44 -57q4 2 8 -1');
   } else {
     fills.push(dot(39, -66, 2));
     glints.push(dot(38.4, -66.6, 0.6));
     fine.push('M44 -57q4 2 8 -1');
   }
+  const fur = `${jHead}${jEars}Z`;
   return {
     lines: [jHead, jEars],
     fine,
-    washes: [wash(PAL.ochre, 0.7, `${jHead}${jEars}Z`), wash(PAL.grey, 0.4, `${jHead}${jEars}Z`), wash(PAL.ink, 0.6, jEarsIn)],
+    washes: [wash(PAL.ochre, 0.62, fur), wash(PAL.grey, 0.3, fur), wash(PAL.ink, 0.6, jEarsIn)],
     whites: ['M40 -55C46 -55 50 -57 54 -58C50 -60 44 -60 40 -58Z'],
     fills,
     glints,
   };
 }
 
+// the 'push' pose: his body turns up about his hip, his front legs stretch out level
+const J_HIP = [-22, -32];
+const J_UP = `rotate(-55 ${J_HIP.join(' ')})`;
+const jShoulder = transformPath('M22 -40', J_UP).split(' ').slice(1).map(Number);
+
 export function jackal({ pose = 'trot', mood = 'happy' } = {}) {
   if (pose === 'trot') {
-    const legs = J_LEGS.trot.map(limb);
-    const coat = `${jBody}${jTail}Z${legs.map(closed).join('')}`;
+    const legs = J_TROT.map(limb);
+    const coat = `${jBodyFill}${jTail}Z${legs.map(closed).join('')}`;
     return merge(
       {
         lines: [legs[0], legs[2], jTail, jBody, legs[1], legs[3]],
-        fine: ['M-4 -46q4 -3 8 0M6 -48q4 -3 8 0'],
-        washes: [wash(PAL.ochre, 0.7, coat), wash(PAL.grey, 0.4, coat), wash(PAL.ink, 0.7, jTailTip)],
+        washes: coatWashes(coat, jSaddle, jTailTip),
         whites: [jChest],
       },
       jackalHead({ mood }),
     );
   }
-  // up on his hind legs: the body turns up about his hip, the head stays level
-  const HIP = [-22, -32];
-  const up = `rotate(-62 ${HIP.join(' ')}) `;
-  const hind = [
-    limb([[-24, -36, 11], [-30, -18, 6], [-22, -3, 5]]),
-    limb([[-18, -36, 11], [-14, -18, 6], [-6, -3, 5]]),
-  ];
-  const feet = 'M-26 -1L-12 -1M-10 -1L4 -1';
-  const body = transformPath(jBody, `${up}`);
-  const chest = transformPath(jChest, `${up}`);
-  const tail = limb([[-26, -34, 8], [-40, -26, 12], [-52, -16, 12], [-60, -4, 7]]);
-  const tailTip = 'M-56 -8C-62 -6 -64 -2 -62 1C-58 1 -55 -3 -54 -6Z';
-  const [nx, ny] = transformPath(`M${J_HEAD_AT.join(' ')}`, up).split(' ').slice(1).map(Number);
-  // the shoulders, and both front legs stretched forward to push
-  const sh = transformPath('M18 -40', up).split(' ').slice(1).map(Number);
+  const hind = [limb([[-24, -36, 11], [-30, -18, 6], [-22, -3, 5]]), limb([[-18, -36, 11], [-12, -18, 6], [-6, -3, 5]])];
+  const feet = 'M-26 -1L-14 -1M-10 -1L2 -1';
+  const body = transformPath(jBody, J_UP);
+  const tail = limb([[-26, -34, 8], [-42, -28, 12], [-54, -18, 12], [-62, -6, 7]]);
+  const tailTip = 'M-58 -10C-64 -8 -66 -4 -64 -1C-60 -1 -57 -5 -56 -8Z';
+  const [sx, sy] = jShoulder;
   const arms = [
-    limb([[sh[0] - 2, sh[1] + 4, 9], [sh[0] + 14, sh[1] + 2, 5], [sh[0] + 30, sh[1] + 2, 4.5]]),
-    limb([[sh[0] + 2, sh[1] + 10, 9], [sh[0] + 16, sh[1] + 12, 5], [sh[0] + 32, sh[1] + 12, 4.5]]),
+    limb([[sx - 4, sy + 2, 9], [sx + 12, sy + 2, 5.5], [sx + 28, sy, 5]]),
+    limb([[sx, sy + 8, 9], [sx + 14, sy + 10, 5.5], [sx + 30, sy + 10, 5]]),
   ];
-  const coat = `${body}${tail}Z${hind.map(closed).join('')}${arms.map(closed).join('')}`;
-  const head = place(jackalHead({ mood }), `translate(${f(nx - J_HEAD_AT[0])} ${f(ny - J_HEAD_AT[1] - 4)}) rotate(-10 ${J_HEAD_AT.join(' ')})`);
+  const coat = `${body}Z${tail}Z${hind.map(closed).join('')}${arms.map(closed).join('')}`;
+  const [nx, ny] = transformPath(`M${J_NECK.join(' ')}`, J_UP).split(' ').slice(1).map(Number);
+  const head = place(jackalHead({ mood }), `translate(${f(nx)} ${f(ny)}) rotate(-12) translate(${-J_NECK[0]} ${-J_NECK[1]})`);
   return merge(
     {
-      lines: [hind[0], tail, body, hind[1], feet, ...arms],
-      fine: [],
-      washes: [wash(PAL.ochre, 0.7, coat), wash(PAL.grey, 0.4, coat), wash(PAL.ink, 0.7, tailTip)],
-      whites: [chest],
+      lines: [hind[0], tail, body, hind[1], feet, arms[0]],
+      washes: coatWashes(coat, transformPath(jSaddle, J_UP), tailTip),
+      whites: [transformPath(jChest, J_UP)],
     },
     head,
+    { lines: [arms[1]] },
   );
 }
 
 /** Where the Jackal's front paws reach in the 'push' pose. */
 export function jackalPaws() {
-  const sh = transformPath('M18 -40', 'rotate(-62 -22 -32)').split(' ').slice(1).map(Number);
-  return [sh[0] + 32, sh[1] + 7];
+  return [jShoulder[0] + 31, jShoulder[1] + 6];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -389,7 +398,7 @@ export function jackalPaws() {
 //   parts: the cage as two layers, back (behind whoever is inside) and front (the bars in front).
 const CW = 80; // half width of the front
 const CH = 152; // height of the front
-const DX = 22; // the depth: how far the back is drawn to the right
+const DX = 18; // the depth: how far the back is drawn to the right
 const DY = -16; // and up
 const BARS = [-56, -28, 28, 56];
 const rect = (x0, y0, x1, y1) => `M${x0} ${y0}L${x1} ${y0}L${x1} ${y1}L${x0} ${y1}Z`;
@@ -410,7 +419,7 @@ export function cage({ door = 'shut' } = {}) {
   const sideBars = `M${CW + DX / 2} ${-CH + DY / 2}L${CW + DX / 2} ${DY / 2}`;
   const topPlanks = `M${-CW + DX / 2} ${-CH + DY / 2}L${CW + DX / 2} ${-CH + DY / 2}`;
   const { posts, beams, bars, lashing } = doorFrame();
-  const latch = rect(CW - 16, -CH / 2 - 4, CW + 8, -CH / 2 + 3);
+  const latch = rect(CW - 16, -CH / 2 - 4, CW + 12, -CH / 2 + 3);
   const back = {
     lines: [top, side],
     fine: [sideBars, topPlanks],
@@ -425,12 +434,12 @@ export function cage({ door = 'shut' } = {}) {
     return { back, front, all: merge(back, front) };
   }
   // Open: the inside shows (a dim back wall with its bars, and straw on the floor); the door has
-  // swung round to the right of the cage, seen nearly edge on.
+  // swung round on its hinges towards us, to the left of the cage, seen from the side.
   const inner = `M${-CW + 10} ${-CH + 10}L${CW - 10} ${-CH + 10}L${CW - 10} -10L${-CW + 10} -10Z`;
   const backBars = [-40, -14, 14, 40].map((x) => `M${x + DX} ${-CH + 10 + DY}L${x + DX} ${-10 + DY}`).join('');
   const straw = 'M-60 -14l10 -4M-40 -12l12 -3M-10 -14l8 -5M20 -12l12 -4M46 -14l8 -3';
   const frame = rect(-CW, -CH, -CW + 10, 0) + rect(CW - 10, -CH, CW, 0) + rect(-CW, -CH, CW, -CH + 10) + rect(-CW, -10, CW, 0);
-  const sq = `translate(${CW} 0) matrix(0.32 0.12 0 1 0 0) translate(${CW} 0)`;
+  const sq = `translate(${-CW} 0) matrix(-0.42 0.1 0 1 0 0) translate(${CW} 0)`;
   const { posts: dp, beams: db, bars: dbars, lashing: dl } = doorFrame();
   const dPosts = transformPath(dp, sq);
   const dBeams = transformPath(db, sq);
@@ -438,19 +447,16 @@ export function cage({ door = 'shut' } = {}) {
   const front = {
     lines: [frame, dPosts, dBeams, dBars],
     fine: [backBars, straw, transformPath(dl, sq)],
-    washes: [wash(PAL.slate, 0.45, inner), wash(PAL.ochre, 0.35, 'M-70 -10L70 -10L70 -22L-70 -22Z'), ...WOOD(frame), ...WOOD(dPosts + dBeams + dBars)],
+    washes: [wash(PAL.slate, 0.28, inner), wash(PAL.ochre, 0.35, 'M-70 -10L70 -10L70 -22L-70 -22Z'), ...WOOD(frame), ...WOOD(dPosts + dBeams + dBars)],
   };
   return { back, front, all: merge(back, front) };
 }
 
 // ---------------------------------------------------------------------------------------------
-// The old Buffalo (side view, facing right, feet at y = 0), about 150 long: slate-grey, with big
-// horns swept back, a droopy tired eye and a thin tufted tail. A wooden yoke sits on his neck.
+// The old Buffalo (feet at y = 0, his body side on and facing right, about 150 long): slate-grey,
+// with his long head turned to us and hung low (he is old and tired), droopy eyes, flat ears and
+// big curved horns. A wooden yoke sits on his neck at BUFFALO_YOKE.
 const buBody = 'M-62 -66C-44 -84 26 -86 46 -74C58 -66 58 -44 50 -36C24 -30 -30 -30 -56 -36C-70 -42 -72 -58 -62 -66Z';
-const buHead = 'M42 -74C52 -80 64 -76 70 -64L80 -42C82 -34 74 -30 66 -34L50 -50C44 -56 40 -66 42 -74Z';
-const buMuzzle = 'M70 -46C74 -48 80 -46 80 -42C82 -34 74 -30 68 -34Z';
-const buHorn = limb([[56, -74, 9], [48, -88, 7], [32, -94, 5], [20, -88, 3]]);
-const buEar = 'M48 -68C40 -66 34 -62 34 -58C40 -58 46 -60 50 -64Z';
 const buTail = 'M-64 -62C-74 -54 -76 -40 -74 -24';
 const buTuft = 'M-74 -24C-79 -18 -77 -10 -73 -8C-69 -12 -69 -20 -74 -24Z';
 const buLegs = [
@@ -459,22 +465,40 @@ const buLegs = [
   [[28, -44, 18], [24, -22, 11], [20, -4, 10]],
   [[42, -44, 18], [46, -22, 11], [50, -4, 10]],
 ];
+// the head, seen from the front (centre 0,0)
+const buHead = 'M-13 -14C-9 -20 9 -20 13 -14C15 -4 13 8 10 16C6 24 -6 24 -10 16C-13 8 -15 -4 -13 -14Z';
+const buMuzzle = oval(0, 17, 11, 8);
+const buNostrils = dot(-4.5, 18, 1.6) + dot(4.5, 18, 1.6);
+const buEarL = 'M-13 -8C-22 -10 -29 -6 -29 -2C-23 1 -18 -1 -13 -3';
+const buHornL = limb([[-9, -16, 9], [-26, -21, 8], [-39, -29, 6], [-43, -43, 3]]);
+const buFace = 'M-11 -5q3.5 2.5 7 0M4 -5q3.5 2.5 7 0M-12 -9q4 -2 8 0M4 -9q4 -2 8 0';
 export const BUFFALO_YOKE = [36, -84];
+const BU_HEAD = 'translate(64 -56)';
 
 export function buffalo() {
   const legs = buLegs.map(limb);
-  const hide = `${buBody}${buHead}${legs.map(closed).join('')}${buEar}`;
   const hooves = [-52, -28, 20, 50].map((x) => `M${x - 6} -1l12 0`).join('');
-  return {
-    lines: [legs[0], legs[2], buTail, buBody, legs[1], legs[3], buHead, `${buHorn}Z`, buEar],
-    fine: [buTuft, hooves, buMuzzle, 'M58 -62q4 -2 7 0', 'M58 -60q3 2 6 0', 'M-20 -76q10 -4 20 0M-30 -50q8 3 16 2', 'M74 -40l2 0'],
-    washes: [
-      wash(PAL.slate, 0.7, hide),
-      wash(PAL.grey, 0.5, hide),
-      wash(PAL.grey, 0.7, `${buHorn}Z`),
-      wash(PAL.rose, 0.6, buMuzzle),
-      wash(PAL.ink, 0.6, buTuft),
-    ],
-    fills: [dot(61.5, -60.5, 1.5)],
-  };
+  const head = place(
+    {
+      lines: [`${buHornL}Z`, `${mirror(buHornL)}Z`, buEarL, mirror(buEarL), buHead, buMuzzle],
+      fine: [buFace],
+      washes: [
+        wash(PAL.slate, 0.7, `${buHead}${buEarL}Z${mirror(buEarL)}Z`),
+        wash(PAL.grey, 0.5, `${buHead}${buEarL}Z${mirror(buEarL)}Z`),
+        wash(PAL.grey, 0.5, `${buHornL}Z${mirror(buHornL)}Z`),
+        wash(PAL.rose, 0.55, buMuzzle),
+      ],
+      fills: [buNostrils, dot(-7, -3.6, 1.3), dot(7, -3.6, 1.3)],
+    },
+    BU_HEAD,
+  );
+  const hide = `${buBody}${legs.map(closed).join('')}`;
+  return merge(
+    {
+      lines: [legs[0], legs[2], buTail, buBody, legs[1], legs[3]],
+      fine: [buTuft, hooves, 'M-20 -76q10 -4 20 0M-30 -50q8 3 16 2'],
+      washes: [wash(PAL.slate, 0.7, hide), wash(PAL.grey, 0.5, hide), wash(PAL.ink, 0.6, buTuft)],
+    },
+    head,
+  );
 }
