@@ -134,8 +134,8 @@ const reachPaw = 'M266 256C262 238 282 228 296 236C306 242 304 256 292 258Z';
 const reachPad = oval(288, 247, 7, 5.5) + dot(280, 238, 2.6) + dot(289, 235, 2.6) + dot(298, 239, 2.6);
 
 // Sitting up, facing us.
-const sitHaunches = 'M150 255C116 252 110 206 136 190C146 184 158 184 166 192M244 255C278 252 284 206 258 190C248 184 236 184 228 192';
-const sitWash = 'M150 255C116 252 110 206 136 190C160 168 234 168 258 190C284 206 278 252 244 255Z';
+const sitHaunches = 'M152 255C110 252 100 200 128 176C138 168 150 168 160 176M242 255C284 252 294 200 266 176C256 168 244 168 234 176';
+const sitWash = 'M152 255C110 252 100 200 128 176C150 156 244 156 266 176C294 200 284 252 242 255Z';
 const sitLegs = [limb([[180, 184, 34], [178, 220, 30], [176, 246, 28]]), limb([[214, 184, 34], [216, 220, 30], [218, 246, 28]])];
 const sitPaws = 'M158 256C154 242 160 234 174 234C188 234 194 242 192 256ZM202 256C200 242 206 234 220 234C234 234 240 242 236 256Z';
 const sitToes = 'M168 249l0 7M176 248l0 8M214 248l0 8M222 249l0 7';
@@ -146,22 +146,22 @@ const sideBody = 'M212 98C166 86 98 86 64 98C34 110 28 148 38 172C44 186 60 192 
 const sideBodyWash = 'M212 98C166 86 98 86 64 98C34 110 28 148 38 172C44 186 60 192 78 190C120 194 180 194 216 188L250 150Z';
 const SIDE_LEGS = {
   stand: [
-    [[70, 160, 44], [62, 210, 32], [62, 244, 28]],
-    [[206, 165, 40], [212, 210, 30], [212, 244, 28]],
-    [[98, 162, 46], [102, 210, 32], [100, 244, 28]],
-    [[236, 165, 42], [240, 210, 30], [242, 244, 28]],
+    [[70, 176, 44], [62, 210, 32], [62, 244, 28]],
+    [[206, 178, 40], [212, 210, 30], [212, 244, 28]],
+    [[98, 178, 46], [102, 210, 32], [100, 244, 28]],
+    [[236, 178, 42], [240, 210, 30], [242, 244, 28]],
   ],
   walk: [
-    [[70, 160, 44], [50, 206, 32], [40, 244, 28]],
-    [[206, 165, 40], [194, 208, 30], [188, 244, 28]],
-    [[98, 162, 46], [114, 208, 32], [124, 244, 28]],
-    [[236, 165, 42], [256, 206, 30], [266, 244, 28]],
+    [[70, 176, 44], [50, 206, 32], [40, 244, 28]],
+    [[206, 178, 40], [194, 208, 30], [188, 244, 28]],
+    [[98, 178, 46], [114, 208, 32], [124, 244, 28]],
+    [[236, 178, 42], [256, 206, 30], [266, 244, 28]],
   ],
   paw: [
-    [[70, 160, 44], [62, 210, 32], [62, 244, 28]],
-    [[206, 165, 40], [212, 210, 30], [212, 244, 28]],
-    [[98, 162, 46], [102, 210, 32], [100, 244, 28]],
-    [[238, 168, 42], [262, 204, 32], [296, 210, 28]],
+    [[70, 176, 44], [62, 210, 32], [62, 244, 28]],
+    [[206, 178, 40], [212, 210, 30], [212, 244, 28]],
+    [[98, 178, 46], [102, 210, 32], [100, 244, 28]],
+    [[238, 178, 42], [254, 222, 32], [286, 214, 28]],
   ],
 };
 const SIDE_TAIL = {
@@ -171,7 +171,7 @@ const SIDE_TAIL = {
 // the raised paw, its soft pad turned to us (and a long thorn in it, when there is one)
 const raisedPaw = 'M286 226C278 210 286 194 302 194C318 194 324 210 318 224C312 232 292 232 286 226Z';
 const raisedPad = oval(302, 216, 8, 6) + dot(292, 203, 3) + dot(302, 200, 3) + dot(312, 204, 3);
-export const THORN = 'M306 214L332 200L309 219Z';
+export const THORN = 'M304 212L340 194L308 219Z';
 
 const HEAD_AT = { lie: [197, 150], sit: [197, 96], stand: [276, 96], walk: [276, 96], paw: [276, 96] };
 
@@ -248,7 +248,7 @@ export const lionPoint = (x, y) => [f((x - 197) * 0.55), f((y - 255) * 0.55)];
 const R = 15; // face radius
 const faceShape = oval(0, 0, R, R * 1.03);
 
-/** Eyes and mouth, centre of the face at 0,0. mood: happy, wow, sad, sleep, worried, content. look: pupils' dx. */
+/** Eyes and mouth, centre of the face at 0,0. mood: happy, plain, wow, sad, sleep, worried, content. look: pupils' dx. */
 function faceMarks(mood, look = 0) {
   const fine = [];
   const fills = [];
@@ -270,6 +270,9 @@ function faceMarks(mood, look = 0) {
   } else if (mood === 'worried') {
     eyes(2);
     fine.push('M-9 -6q3 -3 6 -2M3 -8q3 -1 6 2', 'M-4 8q2 -2 4 0q2 2 4 0');
+  } else if (mood === 'plain') {
+    eyes();
+    fine.push('M-4 7.5q4 1 8 0');
   } else {
     eyes();
     fine.push('M-5 6q5 5 10 0');
@@ -281,17 +284,17 @@ function faceMarks(mood, look = 0) {
 // Androcles' dark curly hair: a crown of round curls over the top of his head.
 const curls = (() => {
   const r = rng(21);
-  const n = 9;
+  const n = 10;
   let d = '';
   for (let i = 0; i <= n; i++) {
-    const a = ((196 + (i / n) * 148) * Math.PI) / 180;
-    const rr = R + 2 + r() * 1.5;
+    const a = ((188 + (i / n) * 164) * Math.PI) / 180;
+    const rr = R + 3 + r() * 1.5;
     const x = Math.cos(a) * rr;
     const y = Math.sin(a) * rr - 1;
     if (i === 0) d += `M${f1(x)} ${f1(y)}`;
     else {
-      const am = ((196 + ((i - 0.5) / n) * 148) * Math.PI) / 180;
-      d += `Q${f1(Math.cos(am) * (rr + 6))} ${f1(Math.sin(am) * (rr + 6) - 1)} ${f1(x)} ${f1(y)}`;
+      const am = ((188 + ((i - 0.5) / n) * 164) * Math.PI) / 180;
+      d += `Q${f1(Math.cos(am) * (rr + 7))} ${f1(Math.sin(am) * (rr + 7) - 1)} ${f1(x)} ${f1(y)}`;
     }
   }
   // the hairline over the forehead, in little curls
@@ -301,19 +304,20 @@ const curlMarks = 'M-10 -16q3 -2 4 1M-1 -20q3 -2 4 1M8 -17q3 -1 3 2M-15 -10q2 -3
 
 // the soldier's helmet with a red crest
 const helmet = 'M-17 -2C-18 -16 -10 -22 0 -22C10 -22 18 -16 17 -2L14 -2L13 -8C8 -12 -8 -12 -13 -8L-14 -2Z';
-const crest = 'M-12 -21C-10 -34 10 -34 12 -21C6 -26 -6 -26 -12 -21Z';
-const crestMarks = 'M-8 -24l0 -6M-3 -25l0 -7M2 -25l0 -7M7 -24l0 -6';
+const crest = 'M-17 -16C-20 -42 20 -42 17 -16C10 -26 -10 -26 -17 -16Z';
+const crestMarks = 'M-12 -24l-2 -7M-6 -27l-1 -7M0 -27l0 -8M6 -27l1 -7M12 -24l2 -7';
+const cheeks = 'M-16 -3L-16 9L-11 7L-12 -3M16 -3L16 9L11 7L12 -3';
 
 function head({ who, mood, look }) {
   const m = faceMarks(mood, look);
   const isA = who === 'androcles';
   return {
-    lines: [faceShape, ...(isA ? [curls] : [helmet, crest])],
+    lines: [faceShape, ...(isA ? [curls] : [helmet, crest, cheeks])],
     fine: [...m.fine, ...(isA ? [curlMarks] : [crestMarks, 'M-13 -8C-8 -12 8 -12 13 -8']), 'M0.4 1.6c1.6 1.2 1.6 2.6 -0.6 2.9'],
     washes: [
       { c: PAL.rose, o: 0.3, d: faceShape },
       ...m.washes,
-      ...(isA ? [{ c: PAL.ink, o: 0.62, d: curls }] : [{ c: PAL.grey, o: 0.8, d: helmet }, { c: PAL.slate, o: 0.35, d: helmet }, { c: PAL.red, o: 0.8, d: crest }]),
+      ...(isA ? [{ c: PAL.ink, o: 0.62, d: curls }] : [{ c: PAL.grey, o: 0.8, d: helmet }, { c: PAL.grey, o: 0.8, d: cheeks + 'Z' }, { c: PAL.slate, o: 0.35, d: helmet }, { c: PAL.red, o: 0.8, d: crest }]),
     ],
     whites: [],
     fills: m.fills,
@@ -344,6 +348,8 @@ const LEGS = {
   walk: [[[-7, -44, 10], [-12, -22, 9], [-17, -5, 8]], [[7, -44, 10], [12, -22, 9], [17, -5, 8]]],
   run: [[[-7, -44, 10], [-20, -28, 9], [-34, -20, 8]], [[7, -44, 10], [20, -28, 9], [20, -5, 8]]],
   sit: [[[-8, -36, 10], [-11, -28, 10], [-11, -5, 8]], [[8, -36, 10], [11, -28, 10], [11, -5, 8]]],
+  // curled up (for sleeping on his side): both knees drawn up to his left (+x)
+  curl: [[[-6, -44, 10], [16, -38, 9], [6, -16, 8]], [[6, -44, 10], [28, -32, 9], [18, -10, 8]]],
 };
 const foot = ([x, y], dir = 1) => oval(x + 2 * dir, y + 1.5, 6.5, 3.4);
 const straps = ([x, y]) => `M${f1(x - 4)} ${f1(y - 2)}l8 -5M${f1(x - 4)} ${f1(y - 8)}l8 -4`;
@@ -351,7 +357,7 @@ const straps = ([x, y]) => `M${f1(x - 4)} ${f1(y - 2)}l8 -5M${f1(x - 4)} ${f1(y 
 /**
  * A person, feet at y = 0, about 130 tall. who: 'androcles' | 'soldier'. mood: faces above. look:
  * the pupils' dx. tilt: head turn (deg). arms: [left, right] arm centrelines. legs: 'stand' | 'walk' |
- * 'run' | 'sit' | 'kneel' (kneeling, his right knee forward to the right, his left knee on the ground).
+ * 'run' | 'sit' | 'curl' | 'kneel' (kneeling, his right knee forward to the right, his left knee on the ground).
  */
 export function person({ who = 'androcles', mood = 'happy', look = 0, tilt = 0, arms = [ARMS.down, right(ARMS.down)], legs = 'stand' } = {}) {
   const tunicC = who === 'androcles' ? PAL.terracotta : PAL.red;
@@ -361,8 +367,8 @@ export function person({ who = 'androcles', mood = 'happy', look = 0, tilt = 0, 
   let legPts;
   if (kneel) {
     legPts = [
-      [[-7, -30, 10], [-6, -10, 9], [-24, -5, 8]],
-      [[7, -30, 10], [22, -30, 9], [24, -5, 8]],
+      [[-7, -30, 10], [-6, -7, 9], [-26, -5, 8]],
+      [[7, -30, 10], [24, -34, 9], [25, -5, 8]],
     ];
   } else legPts = LEGS[legs];
   const legPaths = legPts.map(limb);
@@ -370,6 +376,7 @@ export function person({ who = 'androcles', mood = 'happy', look = 0, tilt = 0, 
   const feet = ends.map((e, i) => (kneel && i === 0 ? oval(e[0] - 4, e[1] + 1.5, 6, 3.2) : foot(e, i ? 1 : -1))).join('');
   const armPaths = arms.map(limb);
   const hands = arms.map((a) => dot(...handOf(a), 4.6)).join('');
+  const sleeves = arms.map((a) => limb([a[0], [a[0][0] + (a[1][0] - a[0][0]) * 0.45, a[0][1] + (a[1][1] - a[0][1]) * 0.45, 9.5]]) + 'Z').join('');
   const legsPart = {
     lines: legPaths,
     fine: [ends.map(straps).join(''), feet],
@@ -380,7 +387,7 @@ export function person({ who = 'androcles', mood = 'happy', look = 0, tilt = 0, 
   };
   const torso = place(
     {
-      lines: [tunicShape, ...armPaths],
+      lines: [...armPaths, tunicShape],
       fine: [
         tunicHem,
         hands,
@@ -389,7 +396,8 @@ export function person({ who = 'androcles', mood = 'happy', look = 0, tilt = 0, 
         ...(who === 'soldier' ? ['M-19 -61l-2 16M-12 -60l-1 16M-5 -59l0 16M3 -59l0 16M10 -60l1 16M17 -61l2 16'] : []),
       ],
       washes: [
-        { c: tunicC, o: 0.78, d: tunicShape + armPaths.map(Z).join('') },
+        { c: tunicC, o: 0.78, d: tunicShape + sleeves },
+        { c: PAL.rose, o: 0.35, d: armPaths.map(Z).join('') },
         { c: PAL.rose, o: 0.5, d: hands },
         { c: who === 'androcles' ? PAL.ochre : PAL.terracotta, o: 0.8, d: belt },
       ],
@@ -432,25 +440,30 @@ export function rock(w = 60, h = 30) {
   };
 }
 
-/** Little crowd heads along an ellipse arc (centre cx, cy, radii rx, ry), from angle a0 to a1 (deg). */
-export function crowdRow(cx, cy, rx, ry, a0, a1, n, r = 3.2, seed = 1) {
+/**
+ * Little people in the crowd (a head and shoulders each, in many colours) along an ellipse arc
+ * (centre cx, cy, radii rx, ry), from angle a0 to a1 (deg); skip(x, y) leaves gaps.
+ */
+export function crowdRow(cx, cy, rx, ry, a0, a1, n, r = 3.2, seed = 1, skip = () => false) {
   const rand = rng(seed);
   const cols = [PAL.rose, PAL.ochre, PAL.sky, PAL.green, PAL.terracotta, PAL.grey];
   const byCol = cols.map(() => '');
   let ink = '';
+  let heads = '';
   for (let i = 0; i < n; i++) {
     const a = ((a0 + ((a1 - a0) * (i + 0.5)) / n) * Math.PI) / 180;
     const x = cx + Math.cos(a) * rx + (rand() - 0.5) * 2;
     const y = cy + Math.sin(a) * ry + (rand() - 0.5) * 2;
     const k = Math.floor(rand() * cols.length);
+    if (skip(x, y)) continue;
     const head = dot(x, y, r);
-    const shoulders = `M${f1(x - r * 1.5)} ${f1(y + r * 2.4)}Q${f1(x)} ${f1(y + r * 0.6)} ${f1(x + r * 1.5)} ${f1(y + r * 2.4)}`;
+    const shoulders = `M${f1(x - r * 1.7)} ${f1(y + r * 2.6)}Q${f1(x - r * 1.6)} ${f1(y + r * 0.8)} ${f1(x)} ${f1(y + r * 0.9)}Q${f1(x + r * 1.6)} ${f1(y + r * 0.8)} ${f1(x + r * 1.7)} ${f1(y + r * 2.6)}`;
     ink += head + shoulders;
     byCol[k] += `${shoulders}Z`;
+    heads += head;
   }
   return {
     fine: [ink],
-    washes: cols.map((c, i) => ({ c, o: 0.7, d: byCol[i] })).filter((w) => w.d),
-    heads: true,
+    washes: [{ c: PAL.rose, o: 0.45, d: heads }, ...cols.map((c, i) => ({ c, o: 0.9, d: byCol[i] })).filter((w) => w.d)],
   };
 }
