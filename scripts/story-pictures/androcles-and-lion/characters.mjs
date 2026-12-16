@@ -1,4 +1,4 @@
-import { PAL, rng, transformPath } from '../lib.mjs';
+import { PAL, rng } from '../lib.mjs';
 import { dot, f, limb, merge, oval, place } from '../stone-soup/characters.mjs';
 
 // Androcles and the Lion: the characters shared by the ten pictures, drawn once here and placed in

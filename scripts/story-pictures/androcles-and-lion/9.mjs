@@ -7,7 +7,7 @@ import { androcles, compose, crowdRow, lion, merge, place } from './characters.m
 const GROUND = 270;
 const WALL = 146;
 const rows = [];
-for (let k = 0; k < 5; k++) rows.push(crowdRow(200, 700, 520, 668 - k * 24, 246 - k * 0.6, 294 + k * 0.6, 24 + k, 3.8, 31 + k));
+for (let k = 0; k < 4; k++) rows.push(crowdRow(200, 1400, 1300, 1370 - k * 28, 260.6, 279.4, 22 + k, 4, 31 + k));
 const crowd = merge(...rows);
 const wall = `M0 ${WALL}L400 ${WALL}M0 ${WALL + 16}L400 ${WALL + 16}`;
 const sandTop = `M0 ${WALL + 16}L400 ${WALL + 16}L400 300L0 300Z`;
@@ -18,7 +18,7 @@ const LS = 1.35;
 const AS = 1.2;
 const AX = 252;
 const lick = [[-11, -88, 8], [14, -66, 7], [48, -54, 7]];
-const hug = [[11, -88, 8], [28, -104, 7], [40, -114, 7]];
+const hug = [[11, -88, 8], [26, -92, 7], [40, -86, 7]];
 
 export default compose({
   title: 'Friends again',
@@ -26,7 +26,7 @@ export default compose({
   washes: [
     { c: PAL.grey, o: 0.4, d: `M0 0L400 0L400 ${WALL}L0 ${WALL}Z` },
     { c: PAL.terracotta, o: 0.55, d: `M0 ${WALL}L400 ${WALL}L400 ${WALL + 16}L0 ${WALL + 16}Z` },
-    { c: PAL.ochre, o: 0.5, d: sandTop },
+    { c: PAL.ochre, o: 0.3, d: sandTop },
     { c: PAL.rose, o: 0.9, d: hearts },
   ],
   lines: [wall, hearts],

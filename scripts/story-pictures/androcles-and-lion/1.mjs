@@ -1,5 +1,5 @@
 import { PAL, hatch, rays, tufts } from '../lib.mjs';
-import { ARMS, androcles, compose, dot, lion, place, right, rock } from './characters.mjs';
+import { ARMS, androcles, compose, lion, place, right, rock } from './characters.mjs';
 
 // Androcles and the Lion, 1 (cover): friends at last. Androcles and the big Lion sit side by side at
 // the mouth of the Lion's cave and look across at the sun going down behind the far hills; Androcles
