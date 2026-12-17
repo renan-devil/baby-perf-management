@@ -1,4 +1,4 @@
-import { PAL, hatch, tufts } from '../lib.mjs';
+import { PAL, hatch } from '../lib.mjs';
 import { compose, frog, oval, peekingFrog, place, WATER_Y } from './characters.mjs';
 
 // The Frogs Who Wanted a King, 1 (cover): lots of little frogs sit in a row on a big old log floating
