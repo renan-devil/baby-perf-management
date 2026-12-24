@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+<title>Peck, peck, peck: corn for breakfast</title>
+<defs>
+<filter id="grain" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="300" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="9402"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.42 0 0 0 0 0.36 0 0 0 0 0.28 0.16 0 0 0 -0.05"/>
+</filter>
+<filter id="pen" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="340" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="3" seed="9403" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<filter id="pen2" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="340" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.07" numOctaves="2" seed="9409" result="n"/>
+<feDisplacementMap in="SourceGraphic" in2="n" scale="6.5" xChannelSelector="G" yChannelSelector="B"/>
+</filter>
+<filter id="w0" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="340" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9404" result="warp"/>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="12" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="0.7" result="soft"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="9424" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.3" result="grainA"/>
+<feComposite in="soft" in2="grainA" operator="in" result="tex"/>
+<feMorphology in="soft" operator="erode" radius="1.7" result="inner"/>
+<feComposite in="soft" in2="inner" operator="out" result="rim"/>
+<feMerge><feMergeNode in="tex"/><feMergeNode in="rim"/></feMerge>
+</filter>
+<filter id="w1" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="340" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9407" result="warp"/>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="14" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="0.7" result="soft"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="9427" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.3" result="grainA"/>
+<feComposite in="soft" in2="grainA" operator="in" result="tex"/>
+<feMorphology in="soft" operator="erode" radius="1.7" result="inner"/>
+<feComposite in="soft" in2="inner" operator="out" result="rim"/>
+<feMerge><feMergeNode in="tex"/><feMergeNode in="rim"/></feMerge>
+</filter>
+<filter id="w2" filterUnits="userSpaceOnUse" x="-20" y="-20" width="440" height="340" color-interpolation-filters="sRGB">
+<feTurbulence type="fractalNoise" baseFrequency="0.022" numOctaves="3" seed="9411" result="warp"/>
+<feDisplacementMap in="SourceGraphic" in2="warp" scale="11" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+<feGaussianBlur in="shape" stdDeviation="0.7" result="soft"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="2" seed="9431" result="grain"/>
+<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -1.1 1.3" result="grainA"/>
+<feComposite in="soft" in2="grainA" operator="in" result="tex"/>
+<feMorphology in="soft" operator="erode" radius="1.7" result="inner"/>
+<feComposite in="soft" in2="inner" operator="out" result="rim"/>
+<feMerge><feMergeNode in="tex"/><feMergeNode in="rim"/></feMerge>
+</filter>
+<g id="lines"><path d="M 340 220.8 L 404 220.8 L 399.2 248 L 344.8 248 Z"/><path d="M0 249C80 245 170 251 250 247C320 244 360 249 400 246"/><path d="M 53.2 232.8 L 59.6 221.6 L 72.4 221.6 L 78.8 232.8 L 66 244 Z"/><path d="M 91.44 233.44 L 104.56 234.56 M 81.36 251.68 L 84.08 255.2 M 62.96 255.36 L 61.68 264.8 M 43.6 245.92 L 35.6 251.2 M 42.96 228.48 L 34 227.52 M 52.72 211.04 L 49.84 206.72 M 71.92 208 L 73.36 202.24 M 87.92 215.52 L 96.24 209.6"/><path d="M 206.46 172.63 C 221.25 157.15 237.77 166.09 246.37 185.7 C 251.88 197.23 263.58 199.29 276.31 195.5 C 291.27 187.59 305.21 185.52 312.43 195.84 C 319.66 206.17 317.6 217.86 306.07 223.37 C 294.55 228.88 282.85 226.82 274.94 237.48 C 258.42 254.17 230.55 258.31 207.84 233.19 C 187.54 211.52 190.46 186.4 206.46 172.63 Z"/><path d="M 221.6 172.29 C 257.03 142.35 266.66 104.84 240.68 89.71 C 225.37 82.48 204.72 96.94 193.55 117.58 C 214.36 110.7 235.35 111.38 240.34 125.83 C 244.13 138.56 229.33 154.05 206.46 172.63 Z"/><path d="M 207.66 174.35 C 231.4 142.35 227.09 106.91 195.43 98.31 C 182.02 97.46 167.74 110.02 162.23 124.12 C 181.33 118.44 201.8 122.05 206.79 136.51 C 210.58 149.24 205.08 163.34 195.45 175.22 Z"/><path d="M 197.85 178.66 C 201.29 150.61 180.99 128.94 154.32 134.79 C 171.36 140.81 182.71 153.37 185.12 182.44 Z"/><path d="M 301.77 187.93 C 309.68 177.26 319.66 180.53 315.19 188.79 C 325.51 181.56 333.25 188.96 324.13 197.91 C 333.94 193.6 336.52 204.61 323.79 208.4 C 324.48 213.05 318.11 214.94 315.71 211.5 Z"/><path d="M 297.3 221.82 C 288.01 223.2 282.33 229.74 287.67 233.7 C 291.8 235.93 298.68 231.11 302.63 225.78 Z"/><path d="M 311.75 216.83 L 334.12 226.81 L 309 223.89 M 304.35 224.58 L 311.75 242.47 L 297.99 226.47"/><path d="M 202.33 221.67 L 189.09 228.38 M 183.06 219.78 L 193.91 235.26 M 213.17 237.15 L 202.34 247.3 M 196.31 238.7 L 207.16 254.18"/></g>
+<g id="fine"><path d="M 343.2 224 C 356 222.4 388 225.6 400.8 224"/><path d="M 348 230.4 L 392.8 230.4 M 349.6 238.4 L 391.2 238.4"/><path d="M 344.8 248 L 342.4 252.8 M 399.2 248 L 401.6 252.8"/><path d="M16.9 286.8l-6.1 1.3M51.8 287.2l-5.4 1.1M85 285.5l-6.7 1.4M120.3 285.8l-5.1 1.1M144.1 285.8l-5.7 1.2M189.1 286.7l-5.9 1.3M220.1 288l-6.3 1.3M252.4 286.5l-4.9 1M280.4 287.3l-6.7 1.4M307.5 288.2l-6.2 1.3M336.8 287.1l-6.5 1.4M377.7 287.5l-6 1.3"/><path d="M25 251C43.3 226.8 116.7 226.8 135 251"/><path d="M31 240.6l5.8 -6.1M96.1 248.8l-6.1 -6.7M69.9 240.4l10.6 -6.7M46.2 247.7l-6.5 -8.3M65.9 249.6l8.7 -5.5M39.6 243.9l11.6 -6.7M53.6 240.9l-0.9 -6.6M38.8 242.8l1.6 -9.8M61.6 246.7l5 -8.5M47 238.8l13.3 -7.4M54 236.9l3.5 -9.4M56.2 244.9l-7.8 -6.4"/><path d="M 48.4 245.6 C 48.4 232.8 83.6 232.8 83.6 245.6 C 83.6 255.2 48.4 255.2 48.4 245.6 Z M 54.8 245.6 C 54.8 239.2 77.2 239.2 77.2 245.6 C 77.2 250.4 54.8 250.4 54.8 245.6 Z"/><path d="M 53.2 232.8 L 78.8 232.8 M 59.6 221.6 L 62.8 232.8 L 66 244 M 72.4 221.6 L 69.2 232.8"/><path d="M306.4 248.6a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM331.2 243.7a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM331.1 242.1a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM321.4 243.8a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM316.4 238.2a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM322.5 237.7a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323 238.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.1 237.5a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM315.1 238.9a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM322.9 232.8a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM326 233.6a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM321.4 233.3a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM324.6 232.5a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM326.7 232.2a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM325.8 233.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM320.3 232.3a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.1 228.1a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.6 227.1a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.8 227.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM324.2 228.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM322.8 227.3a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.4 227.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0Z"/><path d="M 209.38 198.78 Q 206.63 205.84 212.48 206.87 Q 209.73 213.92 215.58 214.95 Q 212.83 222.01 218.68 223.04 Q 215.93 230.09 223.5 229.92"/><path d="M 273.55 202.56 L 272.01 211.33 M 274.93 211.85 L 270.46 220.11 M 276.31 221.14 L 273.56 228.19"/><path d="M 298.23 201.18 A 5.88 5.88 55 1 0 304.97 210.81 A 5.88 5.88 55 1 0 298.23 201.18 Z"/><path d="M 219.53 183.99 C 239.49 190.52 250.5 213.57 244.48 230.61 C 224.7 231.64 206.81 213.41 205.77 193.62 C 208.52 186.57 213.68 182.95 219.53 183.99 Z"/><path d="M344 222l8 -5M348 234l9 -1M338 212l3 -8"/><path d="M15 250q-1 -3.8 -4 -5.7M18 250q1 -4.4 0 -7.2M21 250q2 -3.2 5 -5M177 250q-1 -6.3 -4 -9.5M180 250q1 -7.4 0 -12.1M183 250q2 -5.3 5 -8.4M389 248q-1 -5.5 -4 -8.3M392 248q1 -6.4 0 -10.6M395 248q2 -4.6 5 -7.3"/></g>
+
+</defs>
+<rect width="400" height="300" fill="#fbf6ea"/>
+<rect width="400" height="300" filter="url(#grain)"/>
+<g filter="url(#w0)" opacity="0.55" fill="#d9774a" style="mix-blend-mode:multiply"><path d="M 340 220.8 L 404 220.8 L 399.2 248 L 344.8 248 Z"/></g>
+<g filter="url(#w1)" opacity="0.35" fill="#a9a39a" style="mix-blend-mode:multiply"><path d="M 340 220.8 L 404 220.8 L 399.2 248 L 344.8 248 Z"/></g>
+<g filter="url(#w2)" opacity="0.7" fill="#8ec5e6" style="mix-blend-mode:multiply"><path d="M 342.4 220.8 L 401.6 220.8 L 400.8 224.8 C 388 226.4 356 223.2 343.2 224.8 Z"/></g>
+<g filter="url(#w0)" opacity="0.35" fill="#8fb36a" style="mix-blend-mode:multiply"><path d="M0 245C80 241 170 247 250 243C320 240 360 245 400 242L400 300L0 300Z"/></g>
+<g filter="url(#w1)" opacity="0.25" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M0 245C80 241 170 247 250 243C320 240 360 245 400 242L400 300L0 300Z"/></g>
+<g filter="url(#w2)" opacity="0.6" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M25 251C43.3 226.8 116.7 226.8 135 251Z"/></g>
+<g filter="url(#w0)" opacity="0.9" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M 48.4 245.6 C 48.4 232.8 83.6 232.8 83.6 245.6 C 83.6 255.2 48.4 255.2 48.4 245.6 Z M 54.8 245.6 C 54.8 239.2 77.2 239.2 77.2 245.6 C 77.2 250.4 54.8 250.4 54.8 245.6 Z" fill-rule="evenodd"/></g>
+<g filter="url(#w1)" opacity="0.95" fill="#d9483b" style="mix-blend-mode:multiply"><path d="M 53.2 232.8 L 59.6 221.6 L 72.4 221.6 L 78.8 232.8 L 66 244 Z"/></g>
+<g filter="url(#w2)" opacity="0.5" fill="#e58f8f" style="mix-blend-mode:multiply"><path d="M 59.6 221.6 L 72.4 221.6 L 69.2 232.8 L 62.8 232.8 Z"/></g>
+<g filter="url(#w0)" opacity="0.95" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M306.4 248.6a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM331.2 243.7a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM331.1 242.1a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM321.4 243.8a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM316.4 238.2a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM322.5 237.7a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323 238.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.1 237.5a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM315.1 238.9a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM322.9 232.8a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM326 233.6a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM321.4 233.3a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM324.6 232.5a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM326.7 232.2a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM325.8 233.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM320.3 232.3a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.1 228.1a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.6 227.1a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.8 227.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM324.2 228.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM322.8 227.3a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0ZM323.4 227.4a2.6 2 0 1 0 5.2 0a2.6 2 0 1 0 -5.2 0Z"/></g>
+<g filter="url(#w1)" opacity="0.75" fill="#8fb36a" style="mix-blend-mode:multiply"><path d="M 221.6 172.29 C 257.03 142.35 266.66 104.84 240.68 89.71 C 225.37 82.48 204.72 96.94 193.55 117.58 C 214.36 110.7 235.35 111.38 240.34 125.83 C 244.13 138.56 229.33 154.05 206.46 172.63 Z M 207.66 174.35 C 231.4 142.35 227.09 106.91 195.43 98.31 C 182.02 97.46 167.74 110.02 162.23 124.12 C 181.33 118.44 201.8 122.05 206.79 136.51 C 210.58 149.24 205.08 163.34 195.45 175.22 Z M 197.85 178.66 C 201.29 150.61 180.99 128.94 154.32 134.79 C 171.36 140.81 182.71 153.37 185.12 182.44 Z"/></g>
+<g filter="url(#w2)" opacity="0.25" fill="#6b7a8f" style="mix-blend-mode:multiply"><path d="M 207.66 174.35 C 231.4 142.35 227.09 106.91 195.43 98.31 C 182.02 97.46 167.74 110.02 162.23 124.12 C 181.33 118.44 201.8 122.05 206.79 136.51 C 210.58 149.24 205.08 163.34 195.45 175.22 Z"/></g>
+<g filter="url(#w0)" opacity="0.8" fill="#d9774a" style="mix-blend-mode:multiply"><path d="M 206.46 172.63 C 221.25 157.15 237.77 166.09 246.37 185.7 C 251.88 197.23 263.58 199.29 276.31 195.5 C 291.27 187.59 305.21 185.52 312.43 195.84 C 319.66 206.17 317.6 217.86 306.07 223.37 C 294.55 228.88 282.85 226.82 274.94 237.48 C 258.42 254.17 230.55 258.31 207.84 233.19 C 187.54 211.52 190.46 186.4 206.46 172.63 Z"/></g>
+<g filter="url(#w1)" opacity="0.85" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M 276.31 195.5 C 266.67 207.38 267.02 222.52 274.94 237.48 C 282.85 226.82 294.55 228.88 306.07 223.37 C 294.89 218.38 285.25 204.62 276.31 195.5 Z"/></g>
+<g filter="url(#w2)" opacity="0.5" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M 219.53 183.99 C 239.49 190.52 250.5 213.57 244.48 230.61 C 224.7 231.64 206.81 213.41 205.77 193.62 C 208.52 186.57 213.68 182.95 219.53 183.99 Z"/></g>
+<g filter="url(#w0)" opacity="0.9" fill="#d9483b" style="mix-blend-mode:multiply"><path d="M 301.77 187.93 C 309.68 177.26 319.66 180.53 315.19 188.79 C 325.51 181.56 333.25 188.96 324.13 197.91 C 333.94 193.6 336.52 204.61 323.79 208.4 C 324.48 213.05 318.11 214.94 315.71 211.5 Z M 297.3 221.82 C 288.01 223.2 282.33 229.74 287.67 233.7 C 291.8 235.93 298.68 231.11 302.63 225.78 Z"/></g>
+<g filter="url(#w1)" opacity="0.95" fill="#e0a43a" style="mix-blend-mode:multiply"><path d="M 311.75 216.83 L 334.12 226.81 L 309 223.89 Z M 304.35 224.58 L 311.75 242.47 L 297.99 226.47 Z"/></g>
+<path fill="#fbf6ea" filter="url(#pen)" d="M 298.23 201.18 A 5.88 5.88 55 1 0 304.97 210.81 A 5.88 5.88 55 1 0 298.23 201.18 Z"/>
+<g fill="none" stroke="#2b2622" stroke-linecap="round" stroke-linejoin="round">
+<use href="#lines" filter="url(#pen)" stroke-width="2.1"/>
+<use href="#lines" filter="url(#pen2)" stroke-width="1.05" opacity="0.7" stroke-dasharray="46 3 30 4 60 2" transform="translate(1.7 -1.3)"/>
+<use href="#fine" filter="url(#pen)" stroke-width="1.25"/>
+<use href="#fine" filter="url(#pen2)" stroke-width="0.7" opacity="0.55" transform="translate(1 0.9)"/>
+<g filter="url(#pen)" stroke-width="1.6"></g>
+</g>
+<g fill="#2b2622" filter="url(#pen)"><path d="M 300.74 204.03 A 3.36 3.36 55 1 0 304.59 209.54 A 3.36 3.36 55 1 0 300.74 204.03 Z"/></g>
+<g fill="#fbf6ea"><path d="M 59.92 227.2 A 2.08 2.08 0 1 0 64.08 227.2 A 2.08 2.08 0 1 0 59.92 227.2 Z"/><path d="M 303.58 205.89 A 1.05 1.05 55 1 0 304.78 207.61 A 1.05 1.05 55 1 0 303.58 205.89 Z"/></g>
+</svg>
